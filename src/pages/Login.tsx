@@ -174,7 +174,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   input: {
     width: "100%",
     padding: "12px",
-    border: "2px solid " + colors.gray300,
+    border: "2px solid ${colors.gray300}",
     borderRadius: "8px",
     fontSize: typography.fontSize.base,
     transition: "border 0.3s",
