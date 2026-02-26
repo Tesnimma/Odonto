@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "Odonto",
+    "subtitle": "Plateforme de diagnostic dentaire propulsée par l'IA"
+  },
+  "login": {
+    "title": "Connexion",
+    "email": "Email",
+    "password": "Mot de passe",
+    "submit": "Connexion",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "register": "S'inscrire",
+    "enterEmail": "Entrez votre email",
+    "enterPassword": "Entrez votre mot de passe",
+    "loginFailed": "Échec de la connexion"
+  },
+  "dashboard": {
+    "logout": "Se déconnecter",
+    "welcome": "Bienvenue, {{firstName}} {{lastName}} !",
+    "role": "Rôle",
+    "patients": "Patients",
+    "appointments": "Rendez-vous",
+    "radiographs": "Radiographies",
+    "aiDiagnoses": "Diagnostics IA",
+    "authWorking": "Authentification opérationnelle !",
+    "nextSteps": "Votre frontend est connecté avec succès au backend. Suivant : construire les fonctionnalités Patients, Rendez-vous et Radiographies !"
+  }
+  ,
+  "register": {
+    "title": "Créer un compte",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Email",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "assistantQuestion": "Avez-vous une assistante médicale ?",
+    "assistantInfo": "Informations sur l'assistante",
+    "assistantFirstName": "Prénom de l'assistante",
+    "assistantLastName": "Nom de l'assistante",
+    "assistantEmail": "Email de l'assistante",
+    "assistantPassword": "Mot de passe de l'assistante",
+    "yes": "Oui",
+    "no": "Non",
+    "creating": "Création du compte...",
+    "submit": "S'inscrire",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "login": "Connexion",
+    "passwordsMismatch": "Les mots de passe ne correspondent pas",
+    "registrationFailed": "Échec de l'inscription"
+  }
+}
