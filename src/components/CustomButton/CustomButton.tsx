@@ -1,5 +1,5 @@
 import React from "react";
-import * as S from "./CustomButton.styles";
+import { Button, ButtonContent, LoadingSpinner } from "./CustomButton.styles";
 
 type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean;
@@ -18,15 +18,15 @@ export default function CustomButton({
   ...rest
 }: Props) {
   return (
-    <S.Btn {...rest} isLoading={loading} disabled={disabled || loading}>
+    <Button {...rest} isLoading={loading} disabled={disabled || loading}>
       {loading ? (
-        <S.ButtonContent>
-          <S.LoadingSpinner />
+        <ButtonContent>
+          <LoadingSpinner />
           {loadingText}
-        </S.ButtonContent>
+        </ButtonContent>
       ) : (
         children
       )}
-    </S.Btn>
+    </Button>
   );
 }

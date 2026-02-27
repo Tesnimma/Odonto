@@ -2,11 +2,12 @@ import { useState, type FormEvent, type ChangeEvent } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import type { RegisterData } from "../../types/auth.types";
-import * as S from "./Register.styles";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 import CustomInput from "../../components/CustomInput/CustomInput";
 import CustomButton from "../../components/CustomButton/CustomButton";
+import RadioGroup from "../../components/RadioGroup/RadioGroup";
+import { AssistantTitle, Card, Container, ErrorMessage, EyeIcon, FormEl, Header, InputGroup, LinkText, Logo, Row, Subtitle, Title } from "./Register.styles";
 
 interface AssistantData {
   firstName: string;
@@ -84,20 +85,20 @@ function Register() {
   };
 
   return (
-    <S.Container>
-      <S.Card>
-        <S.Header>
-          <S.Logo>{t("app.name")}</S.Logo>
-          <S.Subtitle>{t("app.subtitle")}</S.Subtitle>
-        </S.Header>
+    <Container>
+      <Card>
+        <Header>
+          <Logo>{t("app.name")}</Logo>
+          <Subtitle>{t("app.subtitle")}</Subtitle>
+        </Header>
 
-        <S.FormEl onSubmit={handleSubmit}>
-          <S.Title>{t("register.title")}</S.Title>
+        <FormEl onSubmit={handleSubmit}>
+          <Title>{t("register.title")}</Title>
 
-          {error && <S.ErrorMessage>{error}</S.ErrorMessage>}
+          {error && <ErrorMessage>{error}</ErrorMessage>}
 
           {/* Dentist Information */}
-          <S.Row>
+          <Row>
             <CustomInput
               label={t("register.firstName")}
               name="firstName"
@@ -113,7 +114,7 @@ function Register() {
               onChange={handleChange}
               required
             />
-          </S.Row>
+          </Row>
 
           <CustomInput
             label={t("register.email")}
@@ -133,9 +134,9 @@ function Register() {
             minLength={8}
             required
             suffix={
-              <S.EyeIcon onClick={() => setShowPassword(!showPassword)}>
+              <EyeIcon onClick={() => setShowPassword(!showPassword)}>
                 {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-              </S.EyeIcon>
+              </EyeIcon>
             }
           />
 
@@ -147,49 +148,35 @@ function Register() {
             onChange={handleChange}
             required
             suffix={
-              <S.EyeIcon
+              <EyeIcon
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               >
                 {showConfirmPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-              </S.EyeIcon>
+              </EyeIcon>
             }
           />
 
           {/* Assistant Question */}
-          <S.InputGroup>
-            <S.Label>{t("register.assistantQuestion")}</S.Label>
-            <S.RadioGroup>
-              <label>
-                <input
-                  type="radio"
-                  name="hasAssistant"
-                  value="true"
-                  checked={hasAssistant === true}
-                  onChange={() => setHasAssistant(true)}
-                  required
-                />
-                {t("register.yes")}
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="hasAssistant"
-                  value="false"
-                  checked={hasAssistant === false}
-                  onChange={() => setHasAssistant(false)}
-                  required
-                />
-                {t("register.no")}
-              </label>
-            </S.RadioGroup>
-          </S.InputGroup>
+          <InputGroup>
+            <RadioGroup
+              label={t("register.assistantQuestion")}
+              name="hasAssistant"
+              value={hasAssistant}
+              onChange={setHasAssistant}
+              required
+              options={[
+                { label: t("register.yes"), value: true },
+                { label: t("register.no"), value: false },
+              ]}
+            />
+          </InputGroup>
 
           {/* Assistant Information */}
           {hasAssistant === true && (
             <div>
-              <S.AssistantTitle>{t("register.assistantInfo")}</S.AssistantTitle>
+              <AssistantTitle>{t("register.assistantInfo")}</AssistantTitle>
 
-              <S.Row>
+              <Row>
                 <CustomInput
                   label={t("register.assistantFirstName")}
                   name="firstName"
@@ -205,7 +192,7 @@ function Register() {
                   onChange={handleAssistantChange}
                   required
                 />
-              </S.Row>
+              </Row>
 
               <CustomInput
                 label={t("register.assistantEmail")}
@@ -225,7 +212,7 @@ function Register() {
                 minLength={8}
                 required
                 suffix={
-                  <S.EyeIcon
+                  <EyeIcon
                     onClick={() =>
                       setShowAssistantPassword(!showAssistantPassword)
                     }
@@ -235,7 +222,7 @@ function Register() {
                     ) : (
                       <AiFillEye />
                     )}
-                  </S.EyeIcon>
+                  </EyeIcon>
                 }
               />
             </div>
@@ -251,13 +238,13 @@ function Register() {
           </CustomButton>
 
           {/* Login Link */}
-          <S.LinkText>
+          <LinkText>
             {t("register.haveAccount")}{" "}
             <Link to="/login">{t("register.login")}</Link>
-          </S.LinkText>
-        </S.FormEl>
-      </S.Card>
-    </S.Container>
+          </LinkText>
+        </FormEl>
+      </Card>
+    </Container>
   );
 }
 

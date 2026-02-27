@@ -2,7 +2,7 @@ import styled from "styled-components";
 import colors from "../../constants/colors";
 import typography from "../../constants/typography";
 
-export const Btn = styled.button<{ isLoading?: boolean }>`
+export const Button = styled.button<{ isLoading?: boolean }>`
   width: 100%;
   padding: 14px;
   border-radius: 8px;

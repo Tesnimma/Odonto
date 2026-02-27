@@ -108,25 +108,6 @@ export const EyeIcon = styled.span`
   align-items: center;
 `;
 
-export const RadioGroup = styled.div`
-  display: flex;
-  gap: 20px;
-
-  label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    color: ${colors.textDark};
-    font-size: ${typography.fontSize.sm};
-
-    input[type="radio"] {
-      cursor: pointer;
-      accent-color: ${colors.primary};
-    }
-  }
-`;
-
 export const AssistantTitle = styled.h3`
   font-size: ${typography.fontSize.base};
   color: ${colors.textDark};
@@ -160,61 +141,3 @@ export const LinkText = styled.p`
     }
   }
 `;
-
-// Inline styles for compatibility with CustomInput/CustomButton
-export const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "12px",
-  border: `2px solid ${colors.gray300}`,
-  borderRadius: "8px",
-  fontSize: typography.fontSize.sm,
-  boxSizing: "border-box",
-};
-
-export const inputGroupStyle: React.CSSProperties = {
-  marginBottom: "20px",
-  flex: 1,
-};
-
-export const labelStyle: React.CSSProperties = {
-  display: "block",
-  marginBottom: "8px",
-  color: colors.textGray,
-  fontSize: typography.fontSize.sm,
-  fontWeight: typography.fontWeight.medium,
-};
-
-export const buttonStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "14px",
-  backgroundColor: colors.primary,
-  color: colors.white,
-  border: "none",
-  borderRadius: "8px",
-  fontSize: typography.fontSize.base,
-  fontWeight: typography.fontWeight.semibold,
-  cursor: "pointer",
-  marginTop: "10px",
-};
-
-export const linkStyle: React.CSSProperties = {
-  textAlign: "center",
-  marginTop: "20px",
-  color: colors.textGray,
-  fontSize: typography.fontSize.sm,
-};
-
-export const linkTextStyle: React.CSSProperties = {
-  color: colors.primary,
-  textDecoration: "none",
-  fontWeight: typography.fontWeight.semibold,
-};
-
-export const errorStyle: React.CSSProperties = {
-  backgroundColor: colors.bgMain,
-  color: colors.error,
-  padding: "12px",
-  borderRadius: "8px",
-  marginBottom: "20px",
-  fontSize: typography.fontSize.sm,
-};

@@ -1,5 +1,5 @@
 import React from "react";
-import * as S from "./CustomInput.styles";
+import { Group, InputEl, Label, Suffix } from "./CustomInput.styles";
 
 type Props = {
   label?: React.ReactNode;
@@ -31,9 +31,9 @@ export default function CustomInput({
   suffix,
 }: Props) {
   return (
-    <S.Group hasSuffix={!!suffix}>
-      {label && <S.Label htmlFor={name}>{label}</S.Label>}
-      <S.InputEl
+    <Group hasSuffix={!!suffix}>
+      {label && <Label htmlFor={name}>{label}</Label>}
+      <InputEl
         id={name}
         name={name}
         type={type}
@@ -46,7 +46,7 @@ export default function CustomInput({
         disabled={disabled}
         autoComplete={autoComplete}
       />
-      {suffix && <S.Suffix>{suffix}</S.Suffix>}
-    </S.Group>
+      {suffix && <Suffix>{suffix}</Suffix>}
+    </Group>
   );
 }
