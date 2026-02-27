@@ -132,7 +132,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   card: {
     backgroundColor: "white",
     borderRadius: "12px",
-    boxShadow: "0 10px 40px rgba(0,0,0,0.1)",
+    boxShadow: "0 10px 40px ${colors.shadow}",
     width: "100%",
     maxWidth: "400px",
     padding: "40px",
@@ -148,7 +148,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
   subtitle: {
     color: colors.textGray,
-    fontSize: "14px",
+    fontSize: typography.fontSize.sm,
     margin: 0,
   },
   form: {
@@ -174,7 +174,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   input: {
     width: "100%",
     padding: "12px",
-    border: "2px solid #e0e0e0",
+    border: "2px solid ${colors.gray300}",
     borderRadius: "8px",
     fontSize: typography.fontSize.base,
     transition: "border 0.3s",
@@ -184,7 +184,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     width: "100%",
     padding: "14px",
     backgroundColor: colors.primary,
-    color: "white",
+    color: colors.white,
     border: "none",
     borderRadius: "8px",
     fontSize: typography.fontSize.base,
@@ -194,7 +194,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     marginTop: "10px",
   },
   error: {
-    backgroundColor: "#fee",
+    backgroundColor: colors.white,
     color: colors.error,
     padding: "12px",
     borderRadius: "8px",
