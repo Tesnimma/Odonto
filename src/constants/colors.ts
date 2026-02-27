@@ -18,6 +18,7 @@ export const colors = {
   black: "#000000",
 
   bgMain: "#f5f7fa",
+  shadow: "rgba(0, 0, 0, 0.1)",
 
   textDark: "#111827",
   textGray: "#6b7280",

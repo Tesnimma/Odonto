@@ -1,0 +1,51 @@
+import styled from "styled-components";
+import colors from "../../constants/colors";
+import typography from "../../constants/typography";
+
+export const Group = styled.div<{ hasSuffix?: boolean }>`
+  position: ${(p) => (p.hasSuffix ? "relative" : "static")};
+  margin-bottom: 20px;
+  flex: 1;
+`;
+
+export const Label = styled.label`
+  display: block;
+  margin-bottom: 8px;
+  color: ${colors.gray800};
+  font-size: ${typography.fontSize.sm};
+  font-weight: ${typography.fontWeight.medium};
+`;
+
+export const InputEl = styled.input`
+  width: 100%;
+  padding: 12px;
+  border: 2px solid ${colors.gray300};
+  border-radius: 8px;
+  font-size: ${typography.fontSize.base};
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: ${colors.primary};
+  }
+
+  &::placeholder {
+    color: ${colors.gray300};
+  }
+
+  &:disabled {
+    background-color: ${colors.gray100};
+    cursor: not-allowed;
+  }
+`;
+
+export const Suffix = styled.div`
+  position: absolute;
+  right: 10px;
+  top: 66%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+`;

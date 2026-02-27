@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "Odonto",
+    "subtitle": "AI-Powered Dental Diagnosis Platform"
+  },
+  "login": {
+    "title": "Login",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Login",
+    "noAccount": "Don't have an account?",
+    "register": "Register",
+    "enterEmail": "Enter your email",
+    "enterPassword": "Enter your password",
+    "loginFailed": "Login failed"
+  },
+  "dashboard": {
+    "logout": "Logout",
+    "welcome": "Welcome, {{firstName}} {{lastName}}!",
+    "role": "Role",
+    "patients": "Patients",
+    "appointments": "Appointments",
+    "radiographs": "Radiographs",
+    "aiDiagnoses": "AI Diagnoses",
+    "authWorking": "Authentication Working!",
+    "nextSteps": "Your frontend is successfully connected to the backend. Next: Build Patients, Appointments, and Radiographs features!"
+  }
+  ,
+  "register": {
+    "title": "Create Account",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "assistantQuestion": "Do you have a medical assistant?",
+    "assistantInfo": "Assistant Information",
+    "assistantFirstName": "Assistant First Name",
+    "assistantLastName": "Assistant Last Name",
+    "assistantEmail": "Assistant Email",
+    "assistantPassword": "Assistant Password",
+    "yes": "Yes",
+    "no": "No",
+    "creating": "Creating Account...",
+    "submit": "Register",
+    "haveAccount": "Already have an account?",
+    "login": "Login",
+    "passwordsMismatch": "Passwords do not match",
+    "registrationFailed": "Registration failed"
+  }
+}
