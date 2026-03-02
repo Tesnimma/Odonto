@@ -2,36 +2,23 @@ import styled from "styled-components";
 import colors from "../../constants/colors";
 import typography from "../../constants/typography";
 
-export const Button = styled.button<{ isLoading?: boolean }>`
+export const Button = styled.button<{ $isLoading?: boolean }>`
   width: 100%;
   padding: 14px;
   border-radius: 8px;
   font-size: ${typography.fontSize.base};
   font-weight: ${typography.fontWeight.bold};
-  cursor: ${(p) => (p.isLoading || p.disabled ? "not-allowed" : "pointer")};
+  cursor: ${(p) => (p.$isLoading || p.disabled ? "not-allowed" : "pointer")};
   border: none;
   color: ${colors.white};
   background-color: ${colors.primary};
-  transition: all 0.3s ease;
-  opacity: ${(p) => (p.isLoading || p.disabled ? 0.6 : 1)};
+  transition: all 0.2s ease;
+  opacity: ${(p) => (p.$isLoading || p.disabled ? 0.6 : 1)};
 
   &:hover:not(:disabled) {
     background-color: ${colors.secondary};
-    transform: translateY(-1px);
+
     box-shadow: 0 4px 12px ${colors.shadow};
-  }
-
-  &:active:not(:disabled) {
-    transform: translateY(0);
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-  }
-
-  &:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
   }
 `;
 

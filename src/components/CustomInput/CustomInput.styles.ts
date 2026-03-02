@@ -2,8 +2,8 @@ import styled from "styled-components";
 import colors from "../../constants/colors";
 import typography from "../../constants/typography";
 
-export const Group = styled.div<{ hasSuffix?: boolean }>`
-  position: ${(p) => (p.hasSuffix ? "relative" : "static")};
+export const Group = styled.div<{ $hasSuffix?: boolean }>`
+  position: ${(p) => (p.$hasSuffix ? "relative" : "static")};
   margin-bottom: 20px;
   flex: 1;
 `;

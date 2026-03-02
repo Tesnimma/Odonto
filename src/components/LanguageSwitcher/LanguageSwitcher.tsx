@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
       <Button
         onClick={() => change("en")}
         aria-pressed={current === "en"}
-        active={current === "en"}
+        $active={current === "en"}
       >
         EN
       </Button>
@@ -26,7 +26,7 @@ export default function LanguageSwitcher() {
       <Button
         onClick={() => change("fr")}
         aria-pressed={current === "fr"}
-        active={current === "fr"}
+        $active={current === "fr"}
       >
         FR
       </Button>

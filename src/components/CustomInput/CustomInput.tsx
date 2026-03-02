@@ -31,7 +31,7 @@ export default function CustomInput({
   suffix,
 }: Props) {
   return (
-    <Group hasSuffix={!!suffix}>
+    <Group $hasSuffix={!!suffix}>
       {label && <Label htmlFor={name}>{label}</Label>}
       <InputEl
         id={name}

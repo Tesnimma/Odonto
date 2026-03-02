@@ -8,11 +8,15 @@
     "email": "Email",
     "password": "Mot de passe",
     "submit": "Connexion",
-    "noAccount": "Vous n'avez pas de compte ?",
+    "submitting": "Connexion en cours...",
+    "noAccount": "Vous n'avez pas de compte?",
     "register": "S'inscrire",
     "enterEmail": "Entrez votre email",
     "enterPassword": "Entrez votre mot de passe",
-    "loginFailed": "Échec de la connexion"
+    "loginFailed": "Échec de la connexion",
+    "rememberMe": "Se souvenir de moi",
+    "forgotPassword": "Mot de passe oublié?"
+
   },
   "dashboard": {
     "logout": "Se déconnecter",
@@ -47,5 +51,26 @@
     "login": "Connexion",
     "passwordsMismatch": "Les mots de passe ne correspondent pas",
     "registrationFailed": "Échec de l'inscription"
+  },
+  "forgotPassword": {
+    "title": "Mot de passe oublié",
+    "description": "Entrez votre email et nous vous enverrons un lien de réinitialisation.",
+    "email": "Email",
+    "submit": "Envoyer le lien de réinitialisation",
+    "submitting": "Envoi en cours...",
+    "backToLogin": "Retour à la connexion",
+    "successMessage": "Lien de réinitialisation envoyé ! Vérifiez votre boîte de réception."
+  },
+  "resetPassword": {
+    "title": "Réinitialiser le mot de passe",
+    "description": "Entrez votre nouveau mot de passe ci-dessous.",
+    "newPassword": "Nouveau mot de passe",
+    "confirmNewPassword": "Confirmer le nouveau mot de passe",
+    "submit": "Réinitialiser le mot de passe",
+    "submitting": "Réinitialisation en cours...",
+    "backToLogin": "Retour à la connexion",
+    "passwordsMismatch": "Les mots de passe ne correspondent pas",
+    "resetFailed": "Échec de la réinitialisation du mot de passe"
   }
+
 }

@@ -7,7 +7,8 @@ import { useTranslation } from "react-i18next";
 import CustomInput from "../../components/CustomInput/CustomInput";
 import CustomButton from "../../components/CustomButton/CustomButton";
 import RadioGroup from "../../components/RadioGroup/RadioGroup";
-import { AssistantTitle, Card, Container, ErrorMessage, EyeIcon, FormEl, Header, InputGroup, LinkText, Logo, Row, Subtitle, Title } from "./Register.styles";
+import {Container, ErrorMessage, EyeIcon, FormEl, Header, InputGroup, LinkText, Logo, Subtitle, Title } from "../../components/Form.styles";
+import { AssistantTitle, Row, Card } from "./Register.styles";
 
 interface AssistantData {
   firstName: string;
