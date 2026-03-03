@@ -7,7 +7,18 @@ import { useTranslation } from "react-i18next";
 import CustomInput from "../../components/CustomInput/CustomInput";
 import CustomButton from "../../components/CustomButton/CustomButton";
 import RadioGroup from "../../components/RadioGroup/RadioGroup";
-import {Container, ErrorMessage, EyeIcon, FormEl, Header, InputGroup, LinkText, Logo, Subtitle, Title } from "../../components/Form.styles";
+import {
+  Container,
+  ErrorMessage,
+  EyeIcon,
+  FormEl,
+  Header,
+  InputGroup,
+  LinkText,
+  Logo,
+  Subtitle,
+  Title,
+} from "../../components/Form.styles";
 import { AssistantTitle, Row, Card } from "./Register.styles";
 
 interface AssistantData {
@@ -38,7 +49,7 @@ function Register() {
   const [loading, setLoading] = useState<boolean>(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [hasAssistant, setHasAssistant] = useState<boolean | null>(null);
+  const [hasAssistant, setHasAssistant] = useState<boolean>(false);
   const [showAssistantPassword, setShowAssistantPassword] = useState(false);
 
   const { register } = useAuth();
@@ -73,10 +84,16 @@ function Register() {
     }
 
     try {
-      await register({
+      // Only include assistant if dentist has one
+      const payload: RegisterData & { assistant?: AssistantData } = {
         ...formData,
-        assistant: hasAssistant ? assistantData : null,
-      } as any);
+      };
+
+      if (hasAssistant) {
+        payload.assistant = { ...assistantData };
+      }
+
+      await register(payload);
       navigate("/dashboard");
     } catch (err: any) {
       setError(err.response?.data?.message || t("register.registrationFailed"));
@@ -95,7 +112,6 @@ function Register() {
 
         <FormEl onSubmit={handleSubmit}>
           <Title>{t("register.title")}</Title>
-
           {error && <ErrorMessage>{error}</ErrorMessage>}
 
           {/* Dentist Information */}
@@ -107,7 +123,6 @@ function Register() {
               onChange={handleChange}
               required
             />
-
             <CustomInput
               label={t("register.lastName")}
               name="lastName"
@@ -163,7 +178,7 @@ function Register() {
               label={t("register.assistantQuestion")}
               name="hasAssistant"
               value={hasAssistant}
-              onChange={setHasAssistant}
+              onChange={(val) => setHasAssistant(Boolean(val))}
               required
               options={[
                 { label: t("register.yes"), value: true },
@@ -173,10 +188,9 @@ function Register() {
           </InputGroup>
 
           {/* Assistant Information */}
-          {hasAssistant === true && (
-            <div>
+          {hasAssistant && (
+            <>
               <AssistantTitle>{t("register.assistantInfo")}</AssistantTitle>
-
               <Row>
                 <CustomInput
                   label={t("register.assistantFirstName")}
@@ -185,7 +199,6 @@ function Register() {
                   onChange={handleAssistantChange}
                   required
                 />
-
                 <CustomInput
                   label={t("register.assistantLastName")}
                   name="lastName"
@@ -226,10 +239,9 @@ function Register() {
                   </EyeIcon>
                 }
               />
-            </div>
+            </>
           )}
 
-          {/* Submit Button */}
           <CustomButton
             type="submit"
             loading={loading}
@@ -238,7 +250,6 @@ function Register() {
             {t("register.submit")}
           </CustomButton>
 
-          {/* Login Link */}
           <LinkText>
             {t("register.haveAccount")}{" "}
             <Link to="/login">{t("register.login")}</Link>

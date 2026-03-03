@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { type InternalAxiosRequestConfig } from 'axios';
 
 const api = axios.create({
     baseURL: 'http://localhost/api',
@@ -9,41 +9,39 @@ const api = axios.create({
     }
 });
 
-// Add token to requests automatically
 api.interceptors.request.use(
-    (config) => {
+    (config: InternalAxiosRequestConfig) => {
         const token = localStorage.getItem('token');
+
         if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
+            config.headers.set('Authorization', `Bearer ${token}`);
         }
+
         return config;
-    },
-    (error) => Promise.reject(error)
+    }
 );
 
-// Handle expired access tokens automatically
 api.interceptors.response.use(
-    (response) => response, // if response is fine, do nothing
+    (response) => response,
     async (error) => {
-        const originalRequest = error.config;
+        const originalRequest = error.config as any;
 
-        // If 401 and we haven't retried yet
         if (error.response?.status === 401 && !originalRequest._retry) {
-            originalRequest._retry = true; // prevent infinite loop
+            originalRequest._retry = true;
 
             try {
-                // Ask backend for a new access token using the refresh_token cookie
                 const { data } = await api.post('/auth/refresh');
 
-                // Save the new access token
                 localStorage.setItem('token', data.access_token);
 
-                // Update the failed request's header and retry it
-                originalRequest.headers.Authorization = `Bearer ${data.access_token}`;
+                originalRequest.headers.set(
+                    'Authorization',
+                    `Bearer ${data.access_token}`
+                );
+
                 return api(originalRequest);
 
             } catch (refreshError) {
-                // If refresh token fails, redirect to login
                 localStorage.removeItem('token');
                 window.location.href = '/login';
                 return Promise.reject(refreshError);

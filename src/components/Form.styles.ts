@@ -60,6 +60,17 @@ export const ErrorMessage = styled.div`
   border-left: 4px solid ${colors.error};
 `;
 
+export const SuccessMessage = styled.p`
+  background-color: ${colors.bgMain};
+  color: ${colors.success};
+  font-size: ${typography.fontSize.sm};
+
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid ${colors.success};
+`;
+
 export const InputGroup = styled.div`
   margin-bottom: 20px;
   flex: 1;
