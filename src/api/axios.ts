@@ -1,4 +1,7 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios';
+import { ENDPOINTS } from '../constants/endpoints';
+import { STORAGE_KEYS } from '../constants/storageKeys';
+import { ROUTES } from '../constants/routes';
 
 const api = axios.create({
     baseURL: 'http://localhost/api',
@@ -11,7 +14,7 @@ const api = axios.create({
 
 api.interceptors.request.use(
     (config: InternalAxiosRequestConfig) => {
-        const token = localStorage.getItem('token');
+        const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
 
         if (token) {
             config.headers.set('Authorization', `Bearer ${token}`);
@@ -30,9 +33,9 @@ api.interceptors.response.use(
             originalRequest._retry = true;
 
             try {
-                const { data } = await api.post('/auth/refresh');
+                const { data } = await api.post(ENDPOINTS.AUTH.REFRESH);
 
-                localStorage.setItem('token', data.access_token);
+                localStorage.setItem(STORAGE_KEYS.TOKEN, data.access_token);
 
                 originalRequest.headers.set(
                     'Authorization',
@@ -42,8 +45,8 @@ api.interceptors.response.use(
                 return api(originalRequest);
 
             } catch (refreshError) {
-                localStorage.removeItem('token');
-                window.location.href = '/login';
+                localStorage.removeItem(STORAGE_KEYS.TOKEN);
+                window.location.href = ROUTES.LOGIN;
                 return Promise.reject(refreshError);
             }
         }

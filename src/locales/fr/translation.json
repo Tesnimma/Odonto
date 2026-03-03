@@ -71,6 +71,12 @@
     "backToLogin": "Retour à la connexion",
     "passwordsMismatch": "Les mots de passe ne correspondent pas",
     "resetFailed": "Échec de la réinitialisation du mot de passe"
+  },
+  "validation": {
+    "emailRequired": "Ce champ est obligatoire",
+    "invalidEmail": "Veuillez entrer une adresse email valide",
+    "passwordMinLength": "Le mot de passe doit avoir au moins 6 caractères",
+    "passwordsMustMatch": "Les mots de passe doivent correspondre"
   }
 
 }

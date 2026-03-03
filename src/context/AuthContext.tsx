@@ -7,6 +7,8 @@ import {
 } from "react";
 import api from "../api/axios";
 import type { User, RegisterData, LoginData } from "../types/auth.types";
+import { STORAGE_KEYS } from "../constants/storageKeys";
+import { ENDPOINTS } from "../constants/endpoints";
 
 interface AuthContextType {
   user: User | null;
@@ -27,47 +29,46 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    const checkAuth = async () => {
+      const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+      if (token) {
+        try {
+          const response = await api.get(ENDPOINTS.USER.GET);
+          setUser(response.data);
+        } catch (error) {
+          localStorage.removeItem(STORAGE_KEYS.TOKEN);
+          setUser(null);
+        }
+      }
+      setLoading(false);
+    };
     checkAuth();
   }, []);
 
-  const checkAuth = async () => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      try {
-        const response = await api.get("/user");
-        setUser(response.data);
-      } catch (error) {
-        localStorage.removeItem("token");
-        setUser(null);
-      }
-    }
-    setLoading(false);
-  };
-
   const login = async (data: LoginData) => {
-    const response = await api.post("/auth/login", data);
+    const response = await api.post(ENDPOINTS.AUTH.LOGIN, data);
 
     const token = response.data.data.access_token;
     const user = response.data.data.user;
 
-    localStorage.setItem("token", token);
+    localStorage.setItem(STORAGE_KEYS.TOKEN, token);
     setUser(user);
   };
 
-  const register = async (userData: RegisterData): Promise<void> => {
-    const response = await api.post("/auth/register", userData);
-    localStorage.setItem("token", response.data.access_token);
+  const register = async (userData: RegisterData): Promise<any> => {
+    const response = await api.post(ENDPOINTS.AUTH.REGISTER, userData);
+    localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.access_token);
     setUser(response.data.user);
     return response.data;
   };
 
   const logout = async () => {
     try {
-      await api.post("/auth/logout");
+      await api.post(ENDPOINTS.AUTH.LOGOUT);
     } catch (error) {
       console.error("Logout error:", error);
     }
-    localStorage.removeItem("token");
+    localStorage.removeItem(STORAGE_KEYS.TOKEN);
     setUser(null);
   };
 

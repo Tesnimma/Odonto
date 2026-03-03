@@ -1,5 +1,6 @@
-import { useState, type FormEvent, type ChangeEvent } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useForm, Controller } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
@@ -24,42 +25,42 @@ import {
   Checkbox,
   ForgotPasswordLink,
 } from "./Login.styles";
+import { ROUTES } from "../../constants/routes";
+
+type LoginFormData = {
+  email: string;
+  password: string;
+  rememberMe: boolean;
+};
 
 function Login() {
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-    rememberMe: false,
-  });
-  const [error, setError] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
+  const [serverError, setServerError] = useState<string>("");
   const [showPassword, setShowPassword] = useState(false);
 
   const { login } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value, type, checked } = e.target;
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormData>({
+    defaultValues: {
+      email: "",
+      password: "",
+      rememberMe: false,
+    },
+  });
 
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value,
-    });
-  };
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-
+  const onSubmit = async (data: LoginFormData) => {
+    setServerError("");
     try {
-      await login(formData);
-      navigate("/dashboard");
+      await login(data);
+      navigate(ROUTES.DASHBOARD);
     } catch (err: any) {
-      setError(err.response?.data?.message || t("login.loginFailed"));
-    } finally {
-      setLoading(false);
+      setServerError(err.response?.data?.message || t("login.loginFailed"));
     }
   };
 
@@ -71,56 +72,69 @@ function Login() {
           <Subtitle>{t("app.subtitle")}</Subtitle>
         </Header>
 
-        <FormEl onSubmit={handleSubmit}>
+        <FormEl onSubmit={handleSubmit(onSubmit)}>
           <Title>{t("login.title")}</Title>
-          {error && <ErrorMessage>{error}</ErrorMessage>}
+          {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
 
           <InputGroup>
             <CustomInput
               label={t("login.email")}
-              name="email"
               type="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
+              error={errors.email?.message}
+              {...register("email", {
+                required: t("validation.emailRequired"),
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: t("validation.emailInvalid"),
+                },
+              })}
             />
           </InputGroup>
 
           <InputGroup>
             <CustomInput
               label={t("login.password")}
-              name="password"
               type={showPassword ? "text" : "password"}
-              value={formData.password}
-              onChange={handleChange}
-              required
+              error={errors.password?.message}
               suffix={
                 <EyeIcon onClick={() => setShowPassword(!showPassword)}>
                   {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
                 </EyeIcon>
               }
+              {...register("password", {
+                required: t("validation.passwordRequired"),
+                minLength: {
+                  value: 8,
+                  message: t("validation.passwordMinLength"),
+                },
+              })}
             />
           </InputGroup>
 
           <OptionsRow>
             <RememberMeWrapper>
-              <Checkbox
-                type="checkbox"
+              <Controller
                 name="rememberMe"
-                checked={formData.rememberMe}
-                onChange={handleChange}
+                control={control}
+                render={({ field }) => (
+                  <Checkbox
+                    type="checkbox"
+                    checked={field.value}
+                    onChange={field.onChange}
+                  />
+                )}
               />
               {t("login.rememberMe")}
             </RememberMeWrapper>
 
-            <ForgotPasswordLink onClick={() => navigate("/forgot-password")}>
+            <ForgotPasswordLink onClick={() => navigate(ROUTES.FORGOT_PASSWORD)}>
               {t("login.forgotPassword")}
             </ForgotPasswordLink>
           </OptionsRow>
 
           <CustomButton
             type="submit"
-            loading={loading}
+            loading={isSubmitting}
             loadingText={t("login.submitting")}
           >
             {t("login.submit")}
@@ -128,7 +142,7 @@ function Login() {
 
           <LinkText>
             {t("login.noAccount")}{" "}
-            <Link to="/register">{t("login.register")}</Link>
+            <Link to={ROUTES.REGISTER}>{t("login.register")}</Link>
           </LinkText>
         </FormEl>
       </Card>

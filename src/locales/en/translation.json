@@ -70,5 +70,11 @@
     "successMessage": "Password reset successfully!",
     "failed": "Reset failed. The link may have expired.",
     "invalidLink": "Invalid or missing reset link."
+  },
+  "validation": {
+    "emailRequired": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "passwordsMustMatch": "Passwords must match"
   }
 }

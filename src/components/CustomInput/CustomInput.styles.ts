@@ -16,7 +16,7 @@ export const Label = styled.label`
   font-weight: ${typography.fontWeight.medium};
 `;
 
-export const InputEl = styled.input`
+export const InputEl = styled.input<{ $hasError?: boolean }>`
   width: 100%;
   padding: 12px;
   border: 2px solid ${colors.gray300};
@@ -38,6 +38,8 @@ export const InputEl = styled.input`
     background-color: ${colors.gray100};
     cursor: not-allowed;
   }
+  border-color: ${({ $hasError }) =>
+    $hasError ? "red" : "your-default-border-color"};
 `;
 
 export const Suffix = styled.div`
@@ -48,4 +50,10 @@ export const Suffix = styled.div`
   display: flex;
   align-items: center;
   pointer-events: auto;
+`;
+
+export const ErrorText = styled.span`
+  color: red;
+  font-size: 0.75rem;
+  margin-top: 4px;
 `;

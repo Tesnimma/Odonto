@@ -5,22 +5,23 @@ import Dashboard from "../pages/Dashboard";
 import ProtectedRoute from "./ProtectedRoute";
 import ForgotPassword from "../pages/ForgotPassword/ForgotPassword";
 import ResetPassword from "../pages/ResetPassword/ResetPassword";
+import { ROUTES } from "../constants/routes";
 
 const AppRoutes = () => (
   <Routes>
-    <Route path="/login" element={<Login />} />
-    <Route path="/register" element={<Register />} />
-    <Route path="/forgot-password" element={<ForgotPassword />} />
-    <Route path="/reset-password" element={<ResetPassword />} />
+    <Route path={ROUTES.LOGIN} element={<Login />} />
+    <Route path={ROUTES.REGISTER} element={<Register />} />
+    <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
+    <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
     <Route
-      path="/dashboard"
+      path={ROUTES.DASHBOARD}
       element={
         <ProtectedRoute>
           <Dashboard />
         </ProtectedRoute>
       }
     />
-    <Route path="/" element={<Navigate to="/login" />} />
+    <Route path="/" element={<Navigate to={ROUTES.LOGIN} />} />
   </Routes>
 );
 

@@ -1,5 +1,6 @@
-import { useState, type FormEvent, type ChangeEvent } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import CustomInput from "../../components/CustomInput/CustomInput";
@@ -11,7 +12,6 @@ import {
   Logo,
   Subtitle,
   FormEl,
- 
   ErrorMessage,
   InputGroup,
   LinkText,
@@ -19,28 +19,36 @@ import {
 } from "../../components/Form.styles";
 
 import api from "../../api/axios";
+import { ENDPOINTS } from "../../constants/endpoints";
+import { ROUTES } from "../../constants/routes";
+
+type ForgotPasswordFormData = {
+  email: string;
+};
 
 function ForgotPassword() {
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState<string>("");
+  const [serverError, setServerError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
 
   const { t } = useTranslation();
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError("");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ForgotPasswordFormData>({
+    defaultValues: { email: "" },
+  });
+
+  const onSubmit = async (data: ForgotPasswordFormData) => {
+    setServerError("");
     setSuccess("");
-    setLoading(true);
 
     try {
-      await api.post("/auth/forgot-password", { email });
+      await api.post(ENDPOINTS.AUTH.FORGOT_PASSWORD, data);
       setSuccess(t("forgotPassword.successMessage"));
     } catch (err: any) {
-      setError(err.response?.data?.message || t("forgotPassword.failed"));
-    } finally {
-      setLoading(false);
+      setServerError(err.response?.data?.message || t("forgotPassword.failed"));
     }
   };
 
@@ -52,33 +60,36 @@ function ForgotPassword() {
           <Subtitle>{t("app.subtitle")}</Subtitle>
         </Header>
 
-        <FormEl onSubmit={handleSubmit}>
-
-          {error && <ErrorMessage>{error}</ErrorMessage>}
+        <FormEl onSubmit={handleSubmit(onSubmit)}>
+          {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
           {success && <SuccessMessage>{success}</SuccessMessage>}
 
           <InputGroup>
             <CustomInput
               label={t("forgotPassword.description")}
-              name="email"
               type="email"
-              value={email}
               placeholder={t("forgotPassword.email")}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-              required
+              error={errors.email?.message}
+              {...register("email", {
+                required: t("validation.emailRequired"),
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: t("validation.emailInvalid"),
+                },
+              })}
             />
           </InputGroup>
 
           <CustomButton
             type="submit"
-            loading={loading}
+            loading={isSubmitting}
             loadingText={t("forgotPassword.submitting")}
           >
             {t("forgotPassword.submit")}
           </CustomButton>
 
           <LinkText>
-            <Link to="/login">{t("forgotPassword.backToLogin")}</Link>
+            <Link to={ROUTES.LOGIN}>{t("forgotPassword.backToLogin")}</Link>
           </LinkText>
         </FormEl>
       </Card>
