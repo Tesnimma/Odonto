@@ -8,11 +8,14 @@
     "email": "Email",
     "password": "Password",
     "submit": "Login",
+    "submitting": "Logging in...",
     "noAccount": "Don't have an account?",
     "register": "Register",
     "enterEmail": "Enter your email",
     "enterPassword": "Enter your password",
-    "loginFailed": "Login failed"
+    "loginFailed": "Login failed",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?"
   },
   "dashboard": {
     "logout": "Logout",
@@ -24,8 +27,7 @@
     "aiDiagnoses": "AI Diagnoses",
     "authWorking": "Authentication Working!",
     "nextSteps": "Your frontend is successfully connected to the backend. Next: Build Patients, Appointments, and Radiographs features!"
-  }
-  ,
+  },
   "register": {
     "title": "Create Account",
     "firstName": "First Name",
@@ -47,5 +49,32 @@
     "login": "Login",
     "passwordsMismatch": "Passwords do not match",
     "registrationFailed": "Registration failed"
+  },
+  "forgotPassword": {
+    "title": "Forgot Password",
+    "description": "Enter your email and we'll send you a reset link.",
+    "email": "Email",
+    "submit": "Send Reset Link",
+    "submitting": "Sending...",
+    "backToLogin": "Back to login",
+    "successMessage": "Reset link sent! Check your inbox.",
+    "failed": "Something went wrong. Please try again."
+  },
+  "resetPassword": {
+    "title": "Reset Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm Password",
+    "submit": "Reset Password",
+    "submitting": "Resetting...",
+    "backToLogin": "Back to login",
+    "successMessage": "Password reset successfully!",
+    "failed": "Reset failed. The link may have expired.",
+    "invalidLink": "Invalid or missing reset link."
+  },
+  "validation": {
+    "emailRequired": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "passwordsMustMatch": "Passwords must match"
   }
 }

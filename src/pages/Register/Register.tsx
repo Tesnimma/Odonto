@@ -1,5 +1,6 @@
-import { useState, type FormEvent, type ChangeEvent } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useForm, Controller } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext";
 import type { RegisterData } from "../../types/auth.types";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
@@ -7,80 +8,88 @@ import { useTranslation } from "react-i18next";
 import CustomInput from "../../components/CustomInput/CustomInput";
 import CustomButton from "../../components/CustomButton/CustomButton";
 import RadioGroup from "../../components/RadioGroup/RadioGroup";
-import { AssistantTitle, Card, Container, ErrorMessage, EyeIcon, FormEl, Header, InputGroup, LinkText, Logo, Row, Subtitle, Title } from "./Register.styles";
+import {
+  Container,
+  ErrorMessage,
+  EyeIcon,
+  FormEl,
+  Header,
+  InputGroup,
+  LinkText,
+  Logo,
+  Subtitle,
+  Title,
+} from "../../components/Form.styles";
+import { AssistantTitle, Row, Card } from "./Register.styles";
+import { ROUTES } from "../../constants/routes";
 
-interface AssistantData {
+type AssistantData = {
   firstName: string;
   lastName: string;
   email: string;
   password: string;
-}
+};
+
+type RegisterFormData = RegisterData & {
+  password_confirmation: string;
+  hasAssistant: boolean;
+  assistant?: AssistantData;
+};
 
 function Register() {
-  const [formData, setFormData] = useState<RegisterData>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    password_confirmation: "",
-    role: "dentist",
-  });
-
-  const [assistantData, setAssistantData] = useState<AssistantData>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-  });
-
-  const [error, setError] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
+  const [serverError, setServerError] = useState<string>("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [hasAssistant, setHasAssistant] = useState<boolean | null>(null);
   const [showAssistantPassword, setShowAssistantPassword] = useState(false);
 
-  const { register } = useAuth();
+  const { register: registerUser } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const {
+    register,
+    handleSubmit,
+    control,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterFormData>({
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      password: "",
+      password_confirmation: "",
+      role: "dentist",
+      hasAssistant: false,
+      assistant: {
+        firstName: "",
+        lastName: "",
+        email: "",
+        password: "",
+      },
+    },
+  });
 
-  const handleAssistantChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setAssistantData({
-      ...assistantData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const hasAssistant = watch("hasAssistant");
+  const password = watch("password");
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
-
-    if (formData.password !== formData.password_confirmation) {
-      setError(t("register.passwordsMismatch"));
-      setLoading(false);
-      return;
-    }
-
+  const onSubmit = async (data: RegisterFormData) => {
+    setServerError("");
     try {
-      await register({
-        ...formData,
-        assistant: hasAssistant ? assistantData : null,
-      } as any);
-      navigate("/dashboard");
+      const payload: RegisterData & { assistant?: AssistantData } = {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        password: data.password,
+        password_confirmation: data.password_confirmation,
+        role: data.role,
+        ...(data.hasAssistant && { assistant: data.assistant }),
+      };
+
+      await registerUser(payload);
+      navigate(ROUTES.DASHBOARD);
     } catch (err: any) {
-      setError(err.response?.data?.message || t("register.registrationFailed"));
-    } finally {
-      setLoading(false);
+      setServerError(err.response?.data?.message || t("register.registrationFailed"));
     }
   };
 
@@ -92,155 +101,144 @@ function Register() {
           <Subtitle>{t("app.subtitle")}</Subtitle>
         </Header>
 
-        <FormEl onSubmit={handleSubmit}>
+        <FormEl onSubmit={handleSubmit(onSubmit)}>
           <Title>{t("register.title")}</Title>
+          {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
 
-          {error && <ErrorMessage>{error}</ErrorMessage>}
-
-          {/* Dentist Information */}
           <Row>
             <CustomInput
               label={t("register.firstName")}
-              name="firstName"
-              value={formData.firstName}
-              onChange={handleChange}
-              required
+              error={errors.firstName?.message}
+              {...register("firstName", { required: t("validation.firstNameRequired") })}
             />
-
             <CustomInput
               label={t("register.lastName")}
-              name="lastName"
-              value={formData.lastName}
-              onChange={handleChange}
-              required
+              error={errors.lastName?.message}
+              {...register("lastName", { required: t("validation.lastNameRequired") })}
             />
           </Row>
 
           <CustomInput
             label={t("register.email")}
-            name="email"
             type="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
+            error={errors.email?.message}
+            {...register("email", {
+              required: t("validation.emailRequired"),
+              pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: t("validation.emailInvalid"),
+              },
+            })}
           />
 
           <CustomInput
             label={t("register.password")}
-            name="password"
             type={showPassword ? "text" : "password"}
-            value={formData.password}
-            onChange={handleChange}
-            minLength={8}
-            required
+            error={errors.password?.message}
             suffix={
               <EyeIcon onClick={() => setShowPassword(!showPassword)}>
                 {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
               </EyeIcon>
             }
+            {...register("password", {
+              required: t("validation.passwordRequired"),
+              minLength: { value: 8, message: t("validation.passwordMinLength") },
+            })}
           />
 
           <CustomInput
             label={t("register.confirmPassword")}
-            name="password_confirmation"
             type={showConfirmPassword ? "text" : "password"}
-            value={formData.password_confirmation}
-            onChange={handleChange}
-            required
+            error={errors.password_confirmation?.message}
             suffix={
-              <EyeIcon
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
+              <EyeIcon onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
                 {showConfirmPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
               </EyeIcon>
             }
+            {...register("password_confirmation", {
+              required: t("validation.confirmPasswordRequired"),
+              validate: (value) =>
+                value === password || t("register.passwordsMismatch"),
+            })}
           />
 
-          {/* Assistant Question */}
           <InputGroup>
-            <RadioGroup
-              label={t("register.assistantQuestion")}
+            <Controller
               name="hasAssistant"
-              value={hasAssistant}
-              onChange={setHasAssistant}
-              required
-              options={[
-                { label: t("register.yes"), value: true },
-                { label: t("register.no"), value: false },
-              ]}
+              control={control}
+              render={({ field }) => (
+                <RadioGroup
+                  label={t("register.assistantQuestion")}
+                  name="hasAssistant"
+                  value={field.value}
+                  onChange={(val) => field.onChange(Boolean(val))}
+                  required
+                  options={[
+                    { label: t("register.yes"), value: true },
+                    { label: t("register.no"), value: false },
+                  ]}
+                />
+              )}
             />
           </InputGroup>
 
-          {/* Assistant Information */}
-          {hasAssistant === true && (
-            <div>
+          {hasAssistant && (
+            <>
               <AssistantTitle>{t("register.assistantInfo")}</AssistantTitle>
-
               <Row>
                 <CustomInput
                   label={t("register.assistantFirstName")}
-                  name="firstName"
-                  value={assistantData.firstName}
-                  onChange={handleAssistantChange}
-                  required
+                  error={errors.assistant?.firstName?.message}
+                  {...register("assistant.firstName", { required: t("validation.firstNameRequired") })}
                 />
-
                 <CustomInput
                   label={t("register.assistantLastName")}
-                  name="lastName"
-                  value={assistantData.lastName}
-                  onChange={handleAssistantChange}
-                  required
+                  error={errors.assistant?.lastName?.message}
+                  {...register("assistant.lastName", { required: t("validation.lastNameRequired") })}
                 />
               </Row>
 
               <CustomInput
                 label={t("register.assistantEmail")}
-                name="email"
                 type="email"
-                value={assistantData.email}
-                onChange={handleAssistantChange}
-                required
+                error={errors.assistant?.email?.message}
+                {...register("assistant.email", {
+                  required: t("validation.emailRequired"),
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: t("validation.emailInvalid"),
+                  },
+                })}
               />
 
               <CustomInput
                 label={t("register.assistantPassword")}
-                name="password"
                 type={showAssistantPassword ? "text" : "password"}
-                value={assistantData.password}
-                onChange={handleAssistantChange}
-                minLength={8}
-                required
+                error={errors.assistant?.password?.message}
                 suffix={
-                  <EyeIcon
-                    onClick={() =>
-                      setShowAssistantPassword(!showAssistantPassword)
-                    }
-                  >
-                    {showAssistantPassword ? (
-                      <AiFillEyeInvisible />
-                    ) : (
-                      <AiFillEye />
-                    )}
+                  <EyeIcon onClick={() => setShowAssistantPassword(!showAssistantPassword)}>
+                    {showAssistantPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
                   </EyeIcon>
                 }
+                {...register("assistant.password", {
+                  required: t("validation.passwordRequired"),
+                  minLength: { value: 8, message: t("validation.passwordMinLength") },
+                })}
               />
-            </div>
+            </>
           )}
 
-          {/* Submit Button */}
           <CustomButton
             type="submit"
-            loading={loading}
+            loading={isSubmitting}
             loadingText={t("register.creating")}
           >
             {t("register.submit")}
           </CustomButton>
 
-          {/* Login Link */}
           <LinkText>
             {t("register.haveAccount")}{" "}
-            <Link to="/login">{t("register.login")}</Link>
+            <Link to={ROUTES.LOGIN}>{t("register.login")}</Link>
           </LinkText>
         </FormEl>
       </Card>

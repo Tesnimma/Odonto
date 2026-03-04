@@ -1,12 +1,12 @@
 import React from "react";
-import { Group, InputEl, Label, Suffix } from "./CustomInput.styles";
+import { Group, InputEl, Label, Suffix, ErrorText } from "./CustomInput.styles";
 
 type Props = {
   label?: React.ReactNode;
   name: string;
   type?: string;
-  value: string | number;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  value?: string | number;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
   required?: boolean;
   minLength?: number;
@@ -14,9 +14,10 @@ type Props = {
   disabled?: boolean;
   autoComplete?: string;
   suffix?: React.ReactNode;
+  error?: string;
 };
 
-export default function CustomInput({
+const CustomInput = React.forwardRef<HTMLInputElement, Props>(({
   label,
   name,
   type = "text",
@@ -29,9 +30,10 @@ export default function CustomInput({
   disabled,
   autoComplete,
   suffix,
-}: Props) {
+  error,
+}, ref) => {
   return (
-    <Group hasSuffix={!!suffix}>
+    <Group $hasSuffix={!!suffix}>
       {label && <Label htmlFor={name}>{label}</Label>}
       <InputEl
         id={name}
@@ -45,8 +47,15 @@ export default function CustomInput({
         maxLength={maxLength}
         disabled={disabled}
         autoComplete={autoComplete}
+        ref={ref}
+        $hasError={!!error}
       />
       {suffix && <Suffix>{suffix}</Suffix>}
+      {error && <ErrorText>{error}</ErrorText>}
     </Group>
   );
-}
+});
+
+CustomInput.displayName = "CustomInput";
+
+export default CustomInput;

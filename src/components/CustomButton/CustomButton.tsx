@@ -18,7 +18,7 @@ export default function CustomButton({
   ...rest
 }: Props) {
   return (
-    <Button {...rest} isLoading={loading} disabled={disabled || loading}>
+    <Button {...rest} $isLoading={loading} disabled={disabled || loading}>
       {loading ? (
         <ButtonContent>
           <LoadingSpinner />

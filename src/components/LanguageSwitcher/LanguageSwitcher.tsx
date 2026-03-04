@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button, Wrapper } from "./LanguageSwitcher.styles";
+import { STORAGE_KEYS } from "../../constants/storageKeys";
 
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();
@@ -9,7 +10,7 @@ export default function LanguageSwitcher() {
   const change = (lng: string) => {
     void i18n.changeLanguage(lng);
     try {
-      localStorage.setItem("i18nextLng", lng);
+      localStorage.setItem(STORAGE_KEYS.I18N_LANGUAGE, lng);
     } catch {}
   };
 
@@ -18,7 +19,7 @@ export default function LanguageSwitcher() {
       <Button
         onClick={() => change("en")}
         aria-pressed={current === "en"}
-        active={current === "en"}
+        $active={current === "en"}
       >
         EN
       </Button>
@@ -26,7 +27,7 @@ export default function LanguageSwitcher() {
       <Button
         onClick={() => change("fr")}
         aria-pressed={current === "fr"}
-        active={current === "fr"}
+        $active={current === "fr"}
       >
         FR
       </Button>
