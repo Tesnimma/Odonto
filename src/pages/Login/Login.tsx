@@ -25,7 +25,7 @@ import {
   Checkbox,
   ForgotPasswordLink,
 } from "./Login.styles";
-import { ROUTES } from "../../constants/routes";
+import { ROUTES } from "../../config/constants/routes";
 
 type LoginFormData = {
   email: string;
@@ -127,7 +127,9 @@ function Login() {
               {t("login.rememberMe")}
             </RememberMeWrapper>
 
-            <ForgotPasswordLink onClick={() => navigate(ROUTES.FORGOT_PASSWORD)}>
+            <ForgotPasswordLink
+              onClick={() => navigate(ROUTES.FORGOT_PASSWORD)}
+            >
               {t("login.forgotPassword")}
             </ForgotPasswordLink>
           </OptionsRow>

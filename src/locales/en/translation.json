@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Odonto",
-    "subtitle": "AI-Powered Dental Diagnosis Platform"
+    "subtitle": "AI-Powered Dental Diagnosis Platform",
+    "tagline": "Smart Clinic"
   },
   "login": {
     "title": "Login",
@@ -19,14 +20,16 @@
   },
   "dashboard": {
     "logout": "Logout",
-    "welcome": "Welcome, {{firstName}} {{lastName}}!",
+    "welcome": "Welcome",
     "role": "Role",
+    "dashboard": "Dashboard",
     "patients": "Patients",
     "appointments": "Appointments",
     "radiographs": "Radiographs",
-    "aiDiagnoses": "AI Diagnoses",
-    "authWorking": "Authentication Working!",
-    "nextSteps": "Your frontend is successfully connected to the backend. Next: Build Patients, Appointments, and Radiographs features!"
+    "diagnoses": "Diagnoses",
+    "reports": "Reports",
+    "analytics": "Analytics",
+    "settings": "Settings"
   },
   "register": {
     "title": "Create Account",

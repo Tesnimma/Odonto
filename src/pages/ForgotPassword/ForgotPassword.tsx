@@ -19,8 +19,8 @@ import {
 } from "../../components/Form.styles";
 
 import api from "../../api/axios";
-import { ENDPOINTS } from "../../constants/endpoints";
-import { ROUTES } from "../../constants/routes";
+import { ENDPOINTS } from "../../config/constants/endpoints";
+import { ROUTES } from "../../config/constants/routes";
 
 type ForgotPasswordFormData = {
   email: string;
