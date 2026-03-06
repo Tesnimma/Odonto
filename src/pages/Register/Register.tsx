@@ -21,7 +21,7 @@ import {
   Title,
 } from "../../components/Form.styles";
 import { AssistantTitle, Row, Card } from "./Register.styles";
-import { ROUTES } from "../../constants/routes";
+import { ROUTES } from "../../config/constants/routes";
 
 type AssistantData = {
   firstName: string;
@@ -89,7 +89,9 @@ function Register() {
       await registerUser(payload);
       navigate(ROUTES.DASHBOARD);
     } catch (err: any) {
-      setServerError(err.response?.data?.message || t("register.registrationFailed"));
+      setServerError(
+        err.response?.data?.message || t("register.registrationFailed"),
+      );
     }
   };
 
@@ -109,12 +111,16 @@ function Register() {
             <CustomInput
               label={t("register.firstName")}
               error={errors.firstName?.message}
-              {...register("firstName", { required: t("validation.firstNameRequired") })}
+              {...register("firstName", {
+                required: t("validation.firstNameRequired"),
+              })}
             />
             <CustomInput
               label={t("register.lastName")}
               error={errors.lastName?.message}
-              {...register("lastName", { required: t("validation.lastNameRequired") })}
+              {...register("lastName", {
+                required: t("validation.lastNameRequired"),
+              })}
             />
           </Row>
 
@@ -142,7 +148,10 @@ function Register() {
             }
             {...register("password", {
               required: t("validation.passwordRequired"),
-              minLength: { value: 8, message: t("validation.passwordMinLength") },
+              minLength: {
+                value: 8,
+                message: t("validation.passwordMinLength"),
+              },
             })}
           />
 
@@ -151,7 +160,9 @@ function Register() {
             type={showConfirmPassword ? "text" : "password"}
             error={errors.password_confirmation?.message}
             suffix={
-              <EyeIcon onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+              <EyeIcon
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              >
                 {showConfirmPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
               </EyeIcon>
             }
@@ -189,12 +200,16 @@ function Register() {
                 <CustomInput
                   label={t("register.assistantFirstName")}
                   error={errors.assistant?.firstName?.message}
-                  {...register("assistant.firstName", { required: t("validation.firstNameRequired") })}
+                  {...register("assistant.firstName", {
+                    required: t("validation.firstNameRequired"),
+                  })}
                 />
                 <CustomInput
                   label={t("register.assistantLastName")}
                   error={errors.assistant?.lastName?.message}
-                  {...register("assistant.lastName", { required: t("validation.lastNameRequired") })}
+                  {...register("assistant.lastName", {
+                    required: t("validation.lastNameRequired"),
+                  })}
                 />
               </Row>
 
@@ -216,13 +231,24 @@ function Register() {
                 type={showAssistantPassword ? "text" : "password"}
                 error={errors.assistant?.password?.message}
                 suffix={
-                  <EyeIcon onClick={() => setShowAssistantPassword(!showAssistantPassword)}>
-                    {showAssistantPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
+                  <EyeIcon
+                    onClick={() =>
+                      setShowAssistantPassword(!showAssistantPassword)
+                    }
+                  >
+                    {showAssistantPassword ? (
+                      <AiFillEyeInvisible />
+                    ) : (
+                      <AiFillEye />
+                    )}
                   </EyeIcon>
                 }
                 {...register("assistant.password", {
                   required: t("validation.passwordRequired"),
-                  minLength: { value: 8, message: t("validation.passwordMinLength") },
+                  minLength: {
+                    value: 8,
+                    message: t("validation.passwordMinLength"),
+                  },
                 })}
               />
             </>

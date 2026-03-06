@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import { typography } from "../../constants/typography";
-import { colors } from "../../constants/colors";
+import typography from "../../config/constants/typography";
+import colors from "../../config/constants/colors";
 
 export const OptionsRow = styled.div`
   display: flex;

@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Odonto",
-    "subtitle": "Plateforme de diagnostic dentaire propulsée par l'IA"
+    "subtitle": "Plateforme de diagnostic dentaire propulsée par l'IA",
+    "tagline": "Cabinet Intelligent"
   },
   "login": {
     "title": "Connexion",
@@ -16,20 +17,20 @@
     "loginFailed": "Échec de la connexion",
     "rememberMe": "Se souvenir de moi",
     "forgotPassword": "Mot de passe oublié?"
-
   },
   "dashboard": {
     "logout": "Se déconnecter",
-    "welcome": "Bienvenue, {{firstName}} {{lastName}} !",
+    "welcome": "Bienvenue",
     "role": "Rôle",
+    "dashboard": "Tableau de bord",
     "patients": "Patients",
     "appointments": "Rendez-vous",
     "radiographs": "Radiographies",
-    "aiDiagnoses": "Diagnostics IA",
-    "authWorking": "Authentification opérationnelle !",
-    "nextSteps": "Votre frontend est connecté avec succès au backend. Suivant : construire les fonctionnalités Patients, Rendez-vous et Radiographies !"
-  }
-  ,
+    "diagnoses": "Diagnostics",
+    "reports": "Rapports",
+    "analytics": "Analyses",
+    "settings": "Paramètres"
+  },
   "register": {
     "title": "Créer un compte",
     "firstName": "Prénom",
@@ -78,5 +79,4 @@
     "passwordMinLength": "Le mot de passe doit avoir au moins 6 caractères",
     "passwordsMustMatch": "Les mots de passe doivent correspondre"
   }
-
 }

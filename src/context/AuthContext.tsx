@@ -7,8 +7,8 @@ import {
 } from "react";
 import api from "../api/axios";
 import type { User, RegisterData, LoginData } from "../types/auth.types";
-import { STORAGE_KEYS } from "../constants/storageKeys";
-import { ENDPOINTS } from "../constants/endpoints";
+import { STORAGE_KEYS } from "../config/constants/storageKeys";
+import { ENDPOINTS } from "../config/constants/endpoints";
 
 interface AuthContextType {
   user: User | null;

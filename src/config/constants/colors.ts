@@ -7,6 +7,7 @@ export const colors = {
   gray100: "#f3f4f6",
   gray200: "#e5e7eb",
   gray300: "#d1d5db",
+  gray400: "#9ca3af",
   gray600: "#4b5563",
   gray800: "#1f2937",
 
@@ -18,7 +19,10 @@ export const colors = {
   black: "#000000",
 
   bgMain: "#f5f7fa",
+  shadow: "rgba(255, 255, 255, 0.1)",
+  shadowHover: "rgba(0, 0, 0, 0.06)",
 
+  textLight: "rgba(255, 255, 255, 0.65)",
   textDark: "#111827",
   textGray: "#6b7280",
 

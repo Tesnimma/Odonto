@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button, Wrapper } from "./LanguageSwitcher.styles";
-import { STORAGE_KEYS } from "../../constants/storageKeys";
+import { STORAGE_KEYS } from "../../config/constants/storageKeys";
 
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();

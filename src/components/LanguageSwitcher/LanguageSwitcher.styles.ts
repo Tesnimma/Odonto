@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import { colors } from "../../constants/colors";
-import { typography } from "../../constants/typography";
+import colors from "../../config/constants/colors";
+import typography from "../../config/constants/typography";
 
 export const Wrapper = styled.div`
   display: inline-flex;

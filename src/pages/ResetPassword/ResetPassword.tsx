@@ -21,8 +21,8 @@ import {
   SuccessMessage,
 } from "../../components/Form.styles";
 import api from "../../api/axios";
-import { ENDPOINTS } from "../../constants/endpoints";
-import { ROUTES } from "../../constants/routes";
+import { ENDPOINTS } from "../../config/constants/endpoints";
+import { ROUTES } from "../../config/constants/routes";
 
 type ResetPasswordFormData = {
   password: string;
@@ -106,7 +106,10 @@ function ResetPassword() {
               }
               {...register("password", {
                 required: t("validation.passwordRequired"),
-                minLength: { value: 8, message: t("validation.passwordMinLength") },
+                minLength: {
+                  value: 8,
+                  message: t("validation.passwordMinLength"),
+                },
               })}
             />
           </InputGroup>

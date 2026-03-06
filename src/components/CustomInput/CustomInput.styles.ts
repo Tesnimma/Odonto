@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import colors from "../../constants/colors";
-import typography from "../../constants/typography";
+import colors from "../../config/constants/colors";
+import typography from "../../config/constants/typography";
 
 export const Group = styled.div<{ $hasSuffix?: boolean }>`
   position: ${(p) => (p.$hasSuffix ? "relative" : "static")};

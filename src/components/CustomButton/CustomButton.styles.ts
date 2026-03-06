@@ -1,6 +1,7 @@
 import styled from "styled-components";
-import colors from "../../constants/colors";
-import typography from "../../constants/typography";
+import typography from "../../config/constants/typography";
+import colors from "../../config/constants/colors";
+
 
 export const Button = styled.button<{ $isLoading?: boolean }>`
   width: 100%;

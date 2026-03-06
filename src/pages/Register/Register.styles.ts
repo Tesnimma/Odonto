@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import colors from "../../constants/colors";
-import typography from "../../constants/typography";
+import colors from "../../config/constants/colors";
+import typography from "../../config/constants/typography";
 import { Card as BaseCard } from "../../components/Form.styles";
 
 export const Card = styled(BaseCard)`
