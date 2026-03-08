@@ -1,1 +1,1 @@
-export { default } from "../../features/layout/DashboardLayout";
+export { default } from "../../features/dashboardLayout/DashboardLayout";

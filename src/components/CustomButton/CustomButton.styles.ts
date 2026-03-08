@@ -1,26 +1,94 @@
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import typography from "../../config/constants/typography";
 import colors from "../../config/constants/colors";
 
+export type ButtonVariant = "primary" | "outline" | "danger";
+export type ButtonSize = "sm" | "md" | "lg";
 
-export const Button = styled.button<{ $isLoading?: boolean }>`
-  width: 100%;
-  padding: 14px;
+const sizeStyles = {
+  sm: css`
+    padding: 8px 16px;
+    font-size: ${typography.fontSize.sm};
+  `,
+  md: css`
+    padding: 14px 24px;
+    font-size: ${typography.fontSize.base};
+  `,
+  lg: css`
+    padding: 16px 32px;
+    font-size: ${typography.fontSize.lg};
+  `,
+};
+
+const variantStyles = {
+  primary: css`
+    background-color: ${colors.primary};
+    color: ${colors.white};
+    border: 2px solid transparent;
+
+    &:hover:not(:disabled) {
+      background-color: ${colors.secondary};
+      box-shadow: 0 4px 12px ${colors.shadow};
+    }
+  `,
+  outline: css`
+    background-color: ${colors.white};
+    color: ${colors.textGray};
+    border: 2px solid ${colors.gray200};
+
+    &:hover:not(:disabled) {
+      border-color: ${colors.primary};
+      color: ${colors.primary};
+    }
+  `,
+  danger: css`
+    background-color: ${colors.error};
+    color: ${colors.white};
+    border: 2px solid transparent;
+
+    &:hover:not(:disabled) {
+      background-color: ${colors.error};
+      box-shadow: 0 4px 12px ${colors.shadow};
+    }
+  `,
+};
+
+export const Button = styled.button<{
+  $isLoading?: boolean;
+  $fullWidth?: boolean;
+  $variant: ButtonVariant;
+  $size: ButtonSize;
+  $active?: boolean;
+}>`
+  width: ${(p) => (p.$fullWidth ? "100%" : "auto")};
   border-radius: 8px;
-  font-size: ${typography.fontSize.base};
   font-weight: ${typography.fontWeight.bold};
+  font-family: ${typography.fontFamily.primary};
   cursor: ${(p) => (p.$isLoading || p.disabled ? "not-allowed" : "pointer")};
-  border: none;
-  color: ${colors.white};
-  background-color: ${colors.primary};
-  transition: all 0.2s ease;
   opacity: ${(p) => (p.$isLoading || p.disabled ? 0.6 : 1)};
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
 
-  &:hover:not(:disabled) {
-    background-color: ${colors.secondary};
+  ${(p) => sizeStyles[p.$size]}
+  ${(p) => variantStyles[p.$variant]}
 
-    box-shadow: 0 4px 12px ${colors.shadow};
-  }
+  ${(p) =>
+    p.$active &&
+    css`
+      background-color: ${colors.primary};
+      border-color: ${colors.primary};
+      color: ${colors.white};
+
+      &:hover:not(:disabled) {
+        background-color: ${colors.primary};
+        color: ${colors.white};
+      }
+    `}
 `;
 
 export const LoadingSpinner = styled.span`

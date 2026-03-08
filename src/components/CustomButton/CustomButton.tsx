@@ -1,24 +1,36 @@
 import React from "react";
-import { Button, ButtonContent, LoadingSpinner } from "./CustomButton.styles";
+import { Button, ButtonContent, LoadingSpinner, type ButtonSize, type ButtonVariant } from "./CustomButton.styles";
 
 type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean;
   loadingText?: React.ReactNode;
-  variant?: "primary" | "secondary" | "danger";
+  size?: ButtonSize;
+   variant?: ButtonVariant;
   fullWidth?: boolean;
+  active?: boolean; 
 };
 
 export default function CustomButton({
-  children,
+  variant = "primary",
+  size = "md",
+  fullWidth = true,
+  active = false,
   loading = false,
   loadingText = "Loading...",
   disabled,
-  variant = "primary",
-  fullWidth = true,
+  children,
   ...rest
 }: Props) {
   return (
-    <Button {...rest} $isLoading={loading} disabled={disabled || loading}>
+    <Button
+      {...rest}
+      $isLoading={loading}
+      $fullWidth={fullWidth}
+      $variant={variant}
+      $size={size}
+      $active={active}
+      disabled={disabled || loading}
+    >
       {loading ? (
         <ButtonContent>
           <LoadingSpinner />

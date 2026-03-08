@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../../../context/AuthContext";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
-import CustomInput from "../../components/CustomInput/CustomInput";
-import CustomButton from "../../components/CustomButton/CustomButton";
+import CustomInput from "../../../../components/CustomInput/CustomInput";
+import CustomButton from "../../../../components/CustomButton/CustomButton";
 import {
   Container,
   Card,
@@ -18,14 +18,14 @@ import {
   InputGroup,
   LinkText,
   EyeIcon,
-} from "../../components/Form.styles";
+} from "../../../../components/Form.styles";
 import {
   OptionsRow,
   RememberMeWrapper,
   Checkbox,
   ForgotPasswordLink,
 } from "./Login.styles";
-import { ROUTES } from "../../config/constants/routes";
+import { ROUTES } from "../../../../config/constants/routes";
 
 type LoginFormData = {
   email: string;
