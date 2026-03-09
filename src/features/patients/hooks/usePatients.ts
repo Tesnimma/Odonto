@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { patientService } from "../../../utils/services/patient.service";
 import useDebounce from "../../../hooks/useDebounce";
 import type { Patient, PatientFilters } from "../../../types/patient.types";
@@ -17,6 +17,7 @@ interface UsePatientsReturn {
   setMinAge: (value: string) => void;
   setMaxAge: (value: string) => void;
   clearFilters: () => void;
+  refetch: () => void;
   currentPage: number;
   lastPage: number;
   total: number;
@@ -27,6 +28,7 @@ function usePatients(): UsePatientsReturn {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [fetchTrigger, setFetchTrigger] = useState(0);
 
   const [search, setSearchRaw] = useState("");
   const [sortBy, setSortByRaw] = useState("created_at_desc");
@@ -42,10 +44,23 @@ function usePatients(): UsePatientsReturn {
   const debouncedMaxAge = useDebounce(maxAge, 600);
 
   // Reset to page 1 on every filter change
-  const setSearch = (value: string) => { setSearchRaw(value); setCurrentPage(1); };
-  const setSortBy = (value: string) => { setSortByRaw(value); setCurrentPage(1); };
-  const setMinAge = (value: string) => { setMinAgeRaw(value); setCurrentPage(1); };
-  const setMaxAge = (value: string) => { setMaxAgeRaw(value); setCurrentPage(1); };
+  const setSearch = (value: string) => {
+    setSearchRaw(value);
+    setCurrentPage(1);
+  };
+  const setSortBy = (value: string) => {
+    setSortByRaw(value);
+    setCurrentPage(1);
+  };
+  const setMinAge = (value: string) => {
+    setMinAgeRaw(value);
+    setCurrentPage(1);
+  };
+  const setMaxAge = (value: string) => {
+    setMaxAgeRaw(value);
+    setCurrentPage(1);
+  };
+  const refetch = useCallback(() => setFetchTrigger((n) => n + 1), []);
 
   const clearFilters = () => {
     setSearchRaw("");
@@ -59,7 +74,9 @@ function usePatients(): UsePatientsReturn {
     const lastUnderscore = value.lastIndexOf("_");
     return {
       sort_by: value.substring(0, lastUnderscore) as PatientFilters["sort_by"],
-      sort_order: value.substring(lastUnderscore + 1) as PatientFilters["sort_order"],
+      sort_order: value.substring(
+        lastUnderscore + 1,
+      ) as PatientFilters["sort_order"],
     };
   };
 
@@ -100,7 +117,14 @@ function usePatients(): UsePatientsReturn {
     };
 
     fetchPatients();
-  }, [debouncedSearch, sortBy, debouncedMinAge, debouncedMaxAge, currentPage]);
+  }, [
+    debouncedSearch,
+    sortBy,
+    debouncedMinAge,
+    debouncedMaxAge,
+    currentPage,
+    fetchTrigger,
+  ]);
 
   return {
     patients,
@@ -116,6 +140,7 @@ function usePatients(): UsePatientsReturn {
     setMinAge,
     setMaxAge,
     clearFilters,
+    refetch,
     currentPage,
     lastPage,
     total,

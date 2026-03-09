@@ -100,5 +100,32 @@
     "minAge": "Âge min",
     "maxAge": "Âge max",
     "clear": "Effacer les filtres"
+  },
+  "form": {
+    "createTitle": "Créer un patient",
+    "editTitle": "Modifier le patient",
+    "personalInfo": "Informations personnelles",
+    "medicalHistory": "Historique médical",
+    "fullName": "Nom complet",
+    "dateOfBirth": "Date de naissance",
+    "email": "Email",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "bloodType": "Type de sang",
+    "selectBloodType": "Choisissez le type de sang",
+    "smoker": "Fumeur",
+    "pregnant": "Enceinte",
+    "yes": "Oui",
+    "no": "Non",
+    "allergies": "Allergies",
+    "medications": "Médicaments",
+    "chronicDiseases": "Maladies chroniques",
+    "tagPlaceholder": "Taper et appuyer sur Entrer...",
+    "tagHint": "Appuyer sur Entrer pour ajouter",
+    "cancel": "Annuler",
+    "save": "Enregistrer les modifications",
+    "saving": "Enregistrement en cours...",
+    "create": "Créer un patient",
+    "creating": "Création en cours..."
   }
 }

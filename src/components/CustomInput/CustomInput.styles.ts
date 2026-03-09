@@ -19,9 +19,9 @@ export const Label = styled.label`
 export const InputEl = styled.input<{ $hasError?: boolean }>`
   width: 100%;
   padding: 12px;
-  border: 2px solid ${colors.gray300};
+  border: 2px solid ${colors.gray100};
   border-radius: 8px;
-  font-size: ${typography.fontSize.base};
+  font-size: ${typography.fontSize.sm};
   box-sizing: border-box;
   transition: border-color 0.3s ease;
 
@@ -53,7 +53,8 @@ export const Suffix = styled.div`
 `;
 
 export const ErrorText = styled.span`
-  color: red;
-  font-size: 0.75rem;
   margin-top: 4px;
+  font-size: ${typography.fontSize.xs};
+  font-family: ${typography.fontFamily.primary};
+  color: ${colors.error};
 `;

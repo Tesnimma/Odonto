@@ -25,6 +25,7 @@ export const CardName = styled.h3`
   font-family: ${typography.fontFamily.primary};
   color: ${colors.textDark};
   margin: 0;
+  text-transform: capitalize;
 `;
 
 export const CardInfoList = styled.div`

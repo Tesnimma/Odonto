@@ -101,5 +101,32 @@
   "minAge": "Min Age",
   "maxAge": "Max Age",
   "clear": "Clear Filters"
+},
+"form": {
+  "createTitle": "Add New Patient",
+  "editTitle": "Edit Patient",
+  "personalInfo": "Personal Information",
+  "medicalHistory": "Medical History",
+  "fullName": "Full Name",
+  "dateOfBirth": "Date of Birth",
+  "email": "Email",
+  "phone": "Phone",
+  "address": "Address",
+  "bloodType": "Blood Type",
+  "selectBloodType": "Select blood type",
+  "smoker": "Smoker",
+  "pregnant": "Pregnant",
+  "yes": "Yes",
+  "no": "No",
+  "allergies": "Allergies",
+  "medications": "Medications",
+  "chronicDiseases": "Chronic Diseases",
+  "tagPlaceholder": "Type and press Enter...",
+  "tagHint": "Press Enter to add",
+  "cancel": "Cancel",
+  "save": "Save Changes",
+  "saving": "Saving...",
+  "create": "Create Patient",
+  "creating": "Creating..."
 }
 }

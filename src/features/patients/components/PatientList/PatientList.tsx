@@ -18,6 +18,10 @@ import SearchBar from "../../../../components/SearchBar/SearchBar";
 import PageHeader from "../../../../components/PageHeader/PageHeader";
 import EmptyState from "../../../../components/EmptyState/EmptyState";
 import Pagination from "../../../../components/Pagination/Pagination";
+import Modal from "../../../../components/Modal/Modal";
+import PatientForm from "../PatientForm/PatientForm";
+import { useState } from "react";
+import type { Patient } from "../../../../types/patient.types";
 
 function PatientListSkeleton() {
   return (
@@ -39,6 +43,10 @@ function PatientListSkeleton() {
 
 function PatientList() {
   const { t } = useTranslation();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedPatient, setSelectedPatient] = useState<Patient | undefined>(
+    undefined,
+  );
   const {
     patients,
     loading,
@@ -53,12 +61,32 @@ function PatientList() {
     minAge,
     maxAge,
     hasActiveFilters,
-
     setSortBy,
     setMinAge,
     setMaxAge,
     clearFilters,
+    refetch,
   } = usePatients();
+
+  const openCreateModal = () => {
+    setSelectedPatient(undefined);
+    setModalOpen(true);
+  };
+
+  const openEditModal = (patient: Patient) => {
+    setSelectedPatient(patient);
+    setModalOpen(true);
+  };
+
+  const handleClose = () => {
+    setModalOpen(false);
+    setSelectedPatient(undefined);
+  };
+
+  const handleSuccess = () => {
+    handleClose();
+    refetch();
+  };
 
   return (
     <PageWrapper>
@@ -67,7 +95,7 @@ function PatientList() {
         title={t("patients.title")}
         subtitle={t("patients.subtitle")}
         action={
-          <CustomButton fullWidth={false} onClick={() => {}}>
+          <CustomButton fullWidth={false} onClick={openCreateModal}>
             <Plus size={16} /> {t("patients.addNew")}
           </CustomButton>
         }
@@ -90,6 +118,7 @@ function PatientList() {
         onMaxAgeChange={setMaxAge}
         onClearFilters={clearFilters}
       />
+
       {(() => {
         if (loading) return <PatientListSkeleton />;
 
@@ -118,7 +147,7 @@ function PatientList() {
                 <PatientCard
                   key={patient.id}
                   patient={patient}
-                  onClick={() => {}}
+                  onClick={() => openEditModal(patient)}
                 />
               ))}
             </PatientsGrid>
@@ -133,6 +162,22 @@ function PatientList() {
           </>
         );
       })()}
+
+      <Modal
+        isOpen={modalOpen}
+        onClose={handleClose}
+        title={
+          selectedPatient
+            ? t("form.editTitle")
+            : t("form.createTitle")
+        }
+      >
+        <PatientForm
+          patient={selectedPatient}
+          onSuccess={handleSuccess}
+          onCancel={handleClose}
+        />
+      </Modal>
     </PageWrapper>
   );
 }
