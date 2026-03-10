@@ -90,53 +90,49 @@ function PatientList() {
         onMaxAgeChange={setMaxAge}
         onClearFilters={clearFilters}
       />
+      {(() => {
+        if (loading) return <PatientListSkeleton />;
 
-      {/* Total count */}
-      {!loading && !error && (
-        <TotalCount>
-          {total} {t("patients.results")}
-        </TotalCount>
-      )}
+        if (error) return <ErrorMessage>{error}</ErrorMessage>;
 
-      {/* Error */}
-      {error && <ErrorMessage>{error}</ErrorMessage>}
-
-      {/* Loading skeleton */}
-      {loading && <PatientListSkeleton />}
-
-      {/* Empty state */}
-      {!loading && !error && patients.length === 0 && (
-        <EmptyState
-          message={
-            hasActiveFilters
-              ? t("patients.noResultsWithFilters")
-              : t("patients.noPatients")
-          }
-          icon={""}
-        />
-      )}
-
-      {/* Patient cards */}
-      {!loading && !error && patients.length > 0 && (
-        <PatientsGrid>
-          {patients.map((patient) => (
-            <PatientCard
-              key={patient.id}
-              patient={patient}
-              onClick={() => {}}
+        if (patients.length === 0)
+          return (
+            <EmptyState
+              message={
+                hasActiveFilters
+                  ? t("patients.noResultsWithFilters")
+                  : t("patients.noPatients")
+              }
+              icon={""}
             />
-          ))}
-        </PatientsGrid>
-      )}
+          );
 
-      {/* Pagination */}
-      {!loading && lastPage > 1 && (
-        <Pagination
-          currentPage={currentPage}
-          lastPage={lastPage}
-          onPageChange={setPage}
-        />
-      )}
+        return (
+          <>
+            <TotalCount>
+              {total} {t("patients.results")}
+            </TotalCount>
+
+            <PatientsGrid>
+              {patients.map((patient) => (
+                <PatientCard
+                  key={patient.id}
+                  patient={patient}
+                  onClick={() => {}}
+                />
+              ))}
+            </PatientsGrid>
+
+            {lastPage > 1 && (
+              <Pagination
+                currentPage={currentPage}
+                lastPage={lastPage}
+                onPageChange={setPage}
+              />
+            )}
+          </>
+        );
+      })()}
     </PageWrapper>
   );
 }
