@@ -20,9 +20,9 @@ import {
   EyeIcon,
   SuccessMessage,
 } from "../../../../components/Form.styles";
-import api from "../../../../api/axios";
-import { ENDPOINTS } from "../../../../config/constants/endpoints";
 import { ROUTES } from "../../../../config/constants/routes";
+import { useResetPasswordMutation } from "../../../../redux/api/authApi";
+import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
 
 type ResetPasswordFormData = {
   password: string;
@@ -38,6 +38,7 @@ function ResetPassword() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const [resetPassword, { isLoading }] = useResetPasswordMutation();
 
   const token = searchParams.get("token");
   const email = searchParams.get("email");
@@ -46,12 +47,9 @@ function ResetPassword() {
     register,
     handleSubmit,
     watch,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ResetPasswordFormData>({
-    defaultValues: {
-      password: "",
-      password_confirmation: "",
-    },
+    defaultValues: { password: "", password_confirmation: "" },
   });
 
   const password = watch("password");
@@ -66,17 +64,16 @@ function ResetPassword() {
     }
 
     try {
-      await api.post(ENDPOINTS.AUTH.RESET_PASSWORD, {
+      await resetPassword({
         token,
         email,
         password: data.password,
         password_confirmation: data.password_confirmation,
-      });
-
+      }).unwrap();
       setSuccess(t("resetPassword.successMessage"));
       setTimeout(() => navigate(ROUTES.LOGIN), 2000);
-    } catch (err: any) {
-      setServerError(err.response?.data?.message || t("resetPassword.failed"));
+    } catch (err) {
+      setServerError(getErrorMessage(err));
     }
   };
 
@@ -106,10 +103,7 @@ function ResetPassword() {
               }
               {...register("password", {
                 required: t("validation.passwordRequired"),
-                minLength: {
-                  value: 8,
-                  message: t("validation.passwordMinLength"),
-                },
+                minLength: { value: 8, message: t("validation.passwordMinLength") },
               })}
             />
           </InputGroup>
@@ -126,15 +120,14 @@ function ResetPassword() {
               }
               {...register("password_confirmation", {
                 required: t("validation.confirmPasswordRequired"),
-                validate: (value) =>
-                  value === password || t("register.passwordsMismatch"),
+                validate: (value) => value === password || t("register.passwordsMismatch"),
               })}
             />
           </InputGroup>
 
           <CustomButton
             type="submit"
-            loading={isSubmitting}
+            loading={isLoading}
             loadingText={t("resetPassword.submitting")}
           >
             {t("resetPassword.submit")}

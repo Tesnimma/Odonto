@@ -90,8 +90,8 @@
   "allergies": "Allergies",
   "none": "None",
   "noPatients": "No patients yet",
-  "noSearchResults": "No patients match your search"
-
+  "noSearchResults": "No patients match your search",
+    "noResultsWithFilters": "No patients match your search and filter criteria"
 },
 "filters": {
   "newest": "Newest First",

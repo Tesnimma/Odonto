@@ -89,7 +89,9 @@
     "allergies": "Allergies",
     "none": "Aucune",
     "noPatients": "Aucun patient encore",
-    "noSearchResults": "Aucun patient correspondant à votre recherche"
+    "noSearchResults": "Aucun patient correspondant à votre recherche",
+    "noResultsWithFilters": "Aucun patient correspondant à vos critères de recherche et de filtrage"
+
   },
   "filters": {
    

@@ -19,10 +19,13 @@ import {
   Footer,
   ErrorBanner,
 } from "./PatientForm.styles";
-import { patientService } from "../../../../utils/services/patient.service";
 import RadioGroup from "../../../../components/RadioGroup/RadioGroup";
-
-const BLOOD_TYPES = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"] as const;
+import { BLOOD_TYPES } from "../../../../config/constants/medicalConstants";
+import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
+import {
+  useCreatePatientMutation,
+  useUpdatePatientMutation,
+} from "../../../../redux/api/patientApi";
 
 interface PatientFormProps {
   patient?: Patient;
@@ -35,11 +38,15 @@ function PatientForm({ patient, onSuccess, onCancel }: PatientFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const isEditing = !!patient;
 
+  const [createPatient, { isLoading: isCreating }] = useCreatePatientMutation();
+  const [updatePatient, { isLoading: isUpdating }] = useUpdatePatientMutation();
+  const isSubmitting = isCreating || isUpdating;
+
   const {
     register,
     handleSubmit,
     control,
-    formState: { errors, isSubmitting },
+    formState: { errors},
   } = useForm<PatientFormData>({
     resolver: zodResolver(patientSchema),
     defaultValues: {
@@ -66,16 +73,13 @@ function PatientForm({ patient, onSuccess, onCancel }: PatientFormProps) {
     setServerError(null);
     try {
       if (isEditing) {
-        await patientService.updatePatient(patient.id, data);
+        await updatePatient({ id: patient.id, payload: data }).unwrap();
       } else {
-        await patientService.createPatient(data);
+        await createPatient(data).unwrap();
       }
       onSuccess();
-    } catch (err: any) {
-      setServerError(
-        err.response?.data?.message ??
-          "Something went wrong. Please try again.",
-      );
+    } catch (err) {
+      setServerError(getErrorMessage(err));
     }
   };
 
