@@ -90,7 +90,11 @@
     "none": "Aucune",
     "noPatients": "Aucun patient encore",
     "noSearchResults": "Aucun patient correspondant à votre recherche",
-    "noResultsWithFilters": "Aucun patient correspondant à vos critères de recherche et de filtrage"
+    "noResultsWithFilters": "Aucun patient correspondant à vos critères de recherche et de filtrage",
+    "deleteTitle": "Supprimer le patient",
+    "deleteMessage": "Êtes-vous sûr de vouloir supprimer {{name}} ? Cette action est irréversible.",
+    "deleteConfirm": "Supprimer",
+    "deleteCancel": "Annuler"
 
   },
   "filters": {
