@@ -1,8 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import Login from "../pages/Login/Login";
-import Register from "../pages/Register/Register";
-import ForgotPassword from "../pages/ForgotPassword/ForgotPassword";
-import ResetPassword from "../pages/ResetPassword/ResetPassword";
+import Login from "../features/auth/components/login/Login";
+import Register from "../features/auth/components/register/Register";
+import ForgotPassword from "../features/auth/components/forgot-password/ForgotPassword";
+import ResetPassword from "../features/auth/components/reset-password/ResetPassword";
 import DashboardPage from "../pages/Dashboard/DashboardPage";
 import DashboardHomePage from "../pages/DashboardHome/DashboardHomePage";
 import PatientsPage from "../pages/Patients/PatientsPage";

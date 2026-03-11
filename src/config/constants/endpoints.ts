@@ -10,4 +10,11 @@ export const ENDPOINTS = {
   USER: {
     GET: "/user",
   },
+  PATIENTS: {
+    LIST: "/patients/search",
+    CREATE: "/patients",
+    GET: (id: number) => `/patients/${id}`,
+    UPDATE: (id: number) => `/patients/${id}`,
+    DELETE: (id: number) => `/patients/${id}`,
+  },
 } as const;

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
-import { useAuth } from "../../context/AuthContext";
-import type { RegisterData } from "../../types/auth.types";
+import { useAuth } from "../../../../context/AuthContext";
+import type { RegisterData } from "../../../../types/auth.types";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
-import CustomInput from "../../components/CustomInput/CustomInput";
-import CustomButton from "../../components/CustomButton/CustomButton";
-import RadioGroup from "../../components/RadioGroup/RadioGroup";
+import CustomInput from "../../../../components/CustomInput/CustomInput";
+import CustomButton from "../../../../components/CustomButton/CustomButton";
+import RadioGroup from "../../../../components/RadioGroup/RadioGroup";
 import {
   Container,
   ErrorMessage,
@@ -19,9 +19,9 @@ import {
   Logo,
   Subtitle,
   Title,
-} from "../../components/Form.styles";
+} from "../../../../components/Form.styles";
 import { AssistantTitle, Row, Card } from "./Register.styles";
-import { ROUTES } from "../../config/constants/routes";
+import { ROUTES } from "../../../../config/constants/routes";
 
 type AssistantData = {
   firstName: string;

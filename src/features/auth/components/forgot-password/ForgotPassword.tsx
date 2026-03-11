@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import CustomInput from "../../components/CustomInput/CustomInput";
-import CustomButton from "../../components/CustomButton/CustomButton";
+import CustomInput from "../../../../components/CustomInput/CustomInput";
+import CustomButton from "../../../../components/CustomButton/CustomButton";
 import {
   Container,
   Card,
@@ -16,11 +16,11 @@ import {
   InputGroup,
   LinkText,
   SuccessMessage,
-} from "../../components/Form.styles";
+} from "../../../../components/Form.styles";
 
-import api from "../../api/axios";
-import { ENDPOINTS } from "../../config/constants/endpoints";
-import { ROUTES } from "../../config/constants/routes";
+import api from "../../../../api/axios";
+import { ENDPOINTS } from "../../../../config/constants/endpoints";
+import { ROUTES } from "../../../../config/constants/routes";
 
 type ForgotPasswordFormData = {
   email: string;

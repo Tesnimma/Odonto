@@ -78,5 +78,27 @@
     "invalidEmail": "Veuillez entrer une adresse email valide",
     "passwordMinLength": "Le mot de passe doit avoir au moins 6 caractères",
     "passwordsMustMatch": "Les mots de passe doivent correspondre"
+  },
+  "patients": {
+    "title": "Patients",
+    "subtitle": "Gestion de vos enregistrements de patients et de leurs informations",
+    "addNew": "Ajouter un nouveau patient",
+    "searchPlaceholder": "Rechercher des patients...",
+    "results": "patients trouvés",
+    "bloodType": "Type de sang",
+    "allergies": "Allergies",
+    "none": "Aucune",
+    "noPatients": "Aucun patient encore",
+    "noSearchResults": "Aucun patient correspondant à votre recherche"
+  },
+  "filters": {
+   
+    "newest": "Plus récent",
+    "oldest": "Plus ancien",
+    "nameAZ": "Nom A-Z",
+    "nameZA": "Nom Z-A",
+    "minAge": "Âge min",
+    "maxAge": "Âge max",
+    "clear": "Effacer les filtres"
   }
 }

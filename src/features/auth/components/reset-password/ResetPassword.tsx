@@ -4,8 +4,8 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 
-import CustomInput from "../../components/CustomInput/CustomInput";
-import CustomButton from "../../components/CustomButton/CustomButton";
+import CustomInput from "../../../../components/CustomInput/CustomInput";
+import CustomButton from "../../../../components/CustomButton/CustomButton";
 import {
   Container,
   Card,
@@ -19,10 +19,10 @@ import {
   LinkText,
   EyeIcon,
   SuccessMessage,
-} from "../../components/Form.styles";
-import api from "../../api/axios";
-import { ENDPOINTS } from "../../config/constants/endpoints";
-import { ROUTES } from "../../config/constants/routes";
+} from "../../../../components/Form.styles";
+import api from "../../../../api/axios";
+import { ENDPOINTS } from "../../../../config/constants/endpoints";
+import { ROUTES } from "../../../../config/constants/routes";
 
 type ResetPasswordFormData = {
   password: string;

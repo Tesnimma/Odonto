@@ -79,5 +79,27 @@
     "invalidEmail": "Please enter a valid email address",
     "passwordMinLength": "Password must be at least 6 characters",
     "passwordsMustMatch": "Passwords must match"
-  }
+  },
+  "patients": {
+  "title": "Patients",
+  "subtitle": "Manage your patient records and information",
+  "addNew": "Add New Patient",
+  "searchPlaceholder": "Search patients...",
+  "results": "patients found",
+  "bloodType": "Blood Type",
+  "allergies": "Allergies",
+  "none": "None",
+  "noPatients": "No patients yet",
+  "noSearchResults": "No patients match your search"
+
+},
+"filters": {
+  "newest": "Newest First",
+  "oldest": "Oldest First",
+  "nameAZ": "Name A-Z",
+  "nameZA": "Name Z-A",
+  "minAge": "Min Age",
+  "maxAge": "Max Age",
+  "clear": "Clear Filters"
+}
 }
