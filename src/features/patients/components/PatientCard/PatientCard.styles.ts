@@ -25,6 +25,7 @@ export const CardName = styled.h3`
   font-family: ${typography.fontFamily.primary};
   color: ${colors.textDark};
   margin: 0;
+  text-transform: capitalize;
 `;
 
 export const CardInfoList = styled.div`
@@ -77,4 +78,31 @@ export const CardMetaValue = styled.span`
   font-weight: ${typography.fontWeight.normal};
   font-family: ${typography.fontFamily.primary};
   color: ${colors.light};
+`;
+
+export const CardHeader = styled.div`
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+`;
+
+export const DeleteButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: ${colors.gray300};
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: ${colors.bgMain};
+    color: ${colors.error};
+  }
 `;

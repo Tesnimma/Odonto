@@ -17,10 +17,9 @@ import {
   LinkText,
   SuccessMessage,
 } from "../../../../components/Form.styles";
-
-import api from "../../../../api/axios";
-import { ENDPOINTS } from "../../../../config/constants/endpoints";
 import { ROUTES } from "../../../../config/constants/routes";
+import { useForgotPasswordMutation } from "../../../../redux/api/authApi";
+import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
 
 type ForgotPasswordFormData = {
   email: string;
@@ -29,13 +28,13 @@ type ForgotPasswordFormData = {
 function ForgotPassword() {
   const [serverError, setServerError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
-
   const { t } = useTranslation();
+  const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ForgotPasswordFormData>({
     defaultValues: { email: "" },
   });
@@ -43,12 +42,11 @@ function ForgotPassword() {
   const onSubmit = async (data: ForgotPasswordFormData) => {
     setServerError("");
     setSuccess("");
-
     try {
-      await api.post(ENDPOINTS.AUTH.FORGOT_PASSWORD, data);
+      await forgotPassword(data).unwrap();
       setSuccess(t("forgotPassword.successMessage"));
-    } catch (err: any) {
-      setServerError(err.response?.data?.message || t("forgotPassword.failed"));
+    } catch (err) {
+      setServerError(getErrorMessage(err));
     }
   };
 
@@ -82,7 +80,7 @@ function ForgotPassword() {
 
           <CustomButton
             type="submit"
-            loading={isSubmitting}
+            loading={isLoading}
             loadingText={t("forgotPassword.submitting")}
           >
             {t("forgotPassword.submit")}

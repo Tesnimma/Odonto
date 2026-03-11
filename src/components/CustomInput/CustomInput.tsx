@@ -5,7 +5,7 @@ type Props = {
   label?: React.ReactNode;
   name: string;
   type?: string;
-  value?: string | number;
+  value?: string | number | readonly string[];
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
   required?: boolean;

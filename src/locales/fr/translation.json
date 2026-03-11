@@ -89,7 +89,13 @@
     "allergies": "Allergies",
     "none": "Aucune",
     "noPatients": "Aucun patient encore",
-    "noSearchResults": "Aucun patient correspondant à votre recherche"
+    "noSearchResults": "Aucun patient correspondant à votre recherche",
+    "noResultsWithFilters": "Aucun patient correspondant à vos critères de recherche et de filtrage",
+    "deleteTitle": "Supprimer le patient",
+    "deleteMessage": "Êtes-vous sûr de vouloir supprimer {{name}} ? Cette action est irréversible.",
+    "deleteConfirm": "Supprimer",
+    "deleteCancel": "Annuler"
+
   },
   "filters": {
    
@@ -100,5 +106,32 @@
     "minAge": "Âge min",
     "maxAge": "Âge max",
     "clear": "Effacer les filtres"
+  },
+  "form": {
+    "createTitle": "Créer un patient",
+    "editTitle": "Modifier le patient",
+    "personalInfo": "Informations personnelles",
+    "medicalHistory": "Historique médical",
+    "fullName": "Nom complet",
+    "dateOfBirth": "Date de naissance",
+    "email": "Email",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "bloodType": "Type de sang",
+    "selectBloodType": "Choisissez le type de sang",
+    "smoker": "Fumeur",
+    "pregnant": "Enceinte",
+    "yes": "Oui",
+    "no": "Non",
+    "allergies": "Allergies",
+    "medications": "Médicaments",
+    "chronicDiseases": "Maladies chroniques",
+    "tagPlaceholder": "Taper et appuyer sur Entrer...",
+    "tagHint": "Appuyer sur Entrer pour ajouter",
+    "cancel": "Annuler",
+    "save": "Enregistrer les modifications",
+    "saving": "Enregistrement en cours...",
+    "create": "Créer un patient",
+    "creating": "Création en cours..."
   }
 }

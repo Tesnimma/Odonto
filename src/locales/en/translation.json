@@ -81,25 +81,56 @@
     "passwordsMustMatch": "Passwords must match"
   },
   "patients": {
-  "title": "Patients",
-  "subtitle": "Manage your patient records and information",
-  "addNew": "Add New Patient",
-  "searchPlaceholder": "Search patients...",
-  "results": "patients found",
-  "bloodType": "Blood Type",
-  "allergies": "Allergies",
-  "none": "None",
-  "noPatients": "No patients yet",
-  "noSearchResults": "No patients match your search"
-
-},
-"filters": {
-  "newest": "Newest First",
-  "oldest": "Oldest First",
-  "nameAZ": "Name A-Z",
-  "nameZA": "Name Z-A",
-  "minAge": "Min Age",
-  "maxAge": "Max Age",
-  "clear": "Clear Filters"
-}
+    "title": "Patients",
+    "subtitle": "Manage your patient records and information",
+    "addNew": "Add New Patient",
+    "searchPlaceholder": "Search patients...",
+    "results": "patients found",
+    "bloodType": "Blood Type",
+    "allergies": "Allergies",
+    "none": "None",
+    "noPatients": "No patients yet",
+    "noSearchResults": "No patients match your search",
+    "noResultsWithFilters": "No patients match your search and filter criteria",
+    "deleteTitle": "Delete Patient",
+    "deleteMessage": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+    "deleteConfirm": "Delete",
+    "deleteCancel": "Cancel"
+  },
+  "filters": {
+    "newest": "Newest First",
+    "oldest": "Oldest First",
+    "nameAZ": "Name A-Z",
+    "nameZA": "Name Z-A",
+    "minAge": "Min Age",
+    "maxAge": "Max Age",
+    "clear": "Clear Filters"
+  },
+  "form": {
+    "createTitle": "Add New Patient",
+    "editTitle": "Edit Patient",
+    "personalInfo": "Personal Information",
+    "medicalHistory": "Medical History",
+    "fullName": "Full Name",
+    "dateOfBirth": "Date of Birth",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "bloodType": "Blood Type",
+    "selectBloodType": "Select blood type",
+    "smoker": "Smoker",
+    "pregnant": "Pregnant",
+    "yes": "Yes",
+    "no": "No",
+    "allergies": "Allergies",
+    "medications": "Medications",
+    "chronicDiseases": "Chronic Diseases",
+    "tagPlaceholder": "Type and press Enter...",
+    "tagHint": "Press Enter to add",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "saving": "Saving...",
+    "create": "Create Patient",
+    "creating": "Creating..."
+  }
 }

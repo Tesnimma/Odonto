@@ -6,6 +6,7 @@ import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 import CustomInput from "../../../../components/CustomInput/CustomInput";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
+import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
 import {
   Container,
   Card,
@@ -36,6 +37,8 @@ type LoginFormData = {
 function Login() {
   const [serverError, setServerError] = useState<string>("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -45,7 +48,7 @@ function Login() {
     register,
     handleSubmit,
     control,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<LoginFormData>({
     defaultValues: {
       email: "",
@@ -54,15 +57,18 @@ function Login() {
     },
   });
 
-  const onSubmit = async (data: LoginFormData) => {
-    setServerError("");
-    try {
-      await login(data);
-      navigate(ROUTES.DASHBOARD);
-    } catch (err: any) {
-      setServerError(err.response?.data?.message || t("login.loginFailed"));
-    }
-  };
+const onSubmit = async (data: LoginFormData) => {
+  setServerError("");
+  setIsLoading(true);
+  try {
+    await login(data);
+    navigate(ROUTES.DASHBOARD);
+  } catch (err) {
+    setServerError(getErrorMessage(err));
+  } finally {
+    setIsLoading(false);
+  }
+};
 
   return (
     <Container>
@@ -136,7 +142,7 @@ function Login() {
 
           <CustomButton
             type="submit"
-            loading={isSubmitting}
+            loading={isLoading}
             loadingText={t("login.submitting")}
           >
             {t("login.submit")}

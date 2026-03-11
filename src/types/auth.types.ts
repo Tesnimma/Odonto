@@ -22,8 +22,12 @@ export interface LoginData {
 }
 
 export interface AuthResponse {
+    status: boolean;
     message: string;
-    user: User;
-    access_token: string;
-    token_type: string;
+    data: {
+        user: User;
+        access_token: string;
+        token_type: string;
+        expires_in: number;
+    };
 }

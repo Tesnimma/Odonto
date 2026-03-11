@@ -5,16 +5,20 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import api from "../api/axios";
 import type { User, RegisterData, LoginData } from "../types/auth.types";
 import { STORAGE_KEYS } from "../config/constants/storageKeys";
-import { ENDPOINTS } from "../config/constants/endpoints";
+import {
+  useLoginMutation,
+  useLogoutMutation,
+  useRegisterMutation,
+  useGetUserQuery,
+} from "../redux/api/authApi";
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (data: LoginData) => Promise<any>;
-  register: (userData: RegisterData) => Promise<any>;
+  login: (data: LoginData) => Promise<void>;
+  register: (userData: RegisterData) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -26,54 +30,52 @@ interface AuthProviderProps {
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [initialized, setInitialized] = useState(false);
+
+  const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+
+  const { data: userData, isLoading } = useGetUserQuery(undefined, {
+    skip: !token,
+  });
+
+  const [loginMutation] = useLoginMutation();
+  const [logoutMutation] = useLogoutMutation();
+  const [registerMutation] = useRegisterMutation();
 
   useEffect(() => {
-    const checkAuth = async () => {
-      const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
-      if (token) {
-        try {
-          const response = await api.get(ENDPOINTS.USER.GET);
-          setUser(response.data);
-        } catch (error) {
-          localStorage.removeItem(STORAGE_KEYS.TOKEN);
-          setUser(null);
-        }
+    if (!isLoading) {
+      if (userData) {
+        setUser(userData as User);
       }
-      setLoading(false);
-    };
-    checkAuth();
-  }, []);
+      setInitialized(true);
+    }
+  }, [userData, isLoading]);
 
   const login = async (data: LoginData) => {
-    const response = await api.post(ENDPOINTS.AUTH.LOGIN, data);
-
-    const token = response.data.data.access_token;
-    const user = response.data.data.user;
-
-    localStorage.setItem(STORAGE_KEYS.TOKEN, token);
-    setUser(user);
-  };
-
-  const register = async (userData: RegisterData): Promise<any> => {
-    const response = await api.post(ENDPOINTS.AUTH.REGISTER, userData);
+    const response = await loginMutation(data).unwrap();
     localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.access_token);
     setUser(response.data.user);
-    return response.data;
+  };
+
+  const register = async (userData: RegisterData) => {
+    const response = await registerMutation(userData).unwrap();
+    localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.access_token);
+    setUser(response.data.user);
   };
 
   const logout = async () => {
     try {
-      await api.post(ENDPOINTS.AUTH.LOGOUT);
-    } catch (error) {
-      console.error("Logout error:", error);
+      await logoutMutation().unwrap();
+    } catch {
     }
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+    <AuthContext.Provider
+      value={{ user, login, register, logout, loading: !initialized }}
+    >
       {children}
     </AuthContext.Provider>
   );

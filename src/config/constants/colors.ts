@@ -21,6 +21,7 @@ export const colors = {
   bgMain: "#f5f7fa",
   shadow: "rgba(255, 255, 255, 0.1)",
   shadowHover: "rgba(0, 0, 0, 0.06)",
+  overlay: "rgba(0, 0, 0, 0.45)",
 
   textLight: "rgba(255, 255, 255, 0.65)",
   textDark: "#111827",

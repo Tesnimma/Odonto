@@ -1,47 +1,41 @@
-import { useState, useEffect } from "react";
-import { patientService } from "../../../utils/services/patient.service";
+import { useState } from "react";
+import { useGetPatientsQuery } from "../../../redux/api/patientApi";
 import useDebounce from "../../../hooks/useDebounce";
-import type { Patient, PatientFilters } from "../../../types/patient.types";
+import type { PatientFilters } from "../../../types/patient.types";
 
-interface UsePatientsReturn {
-  patients: Patient[];
-  loading: boolean;
-  error: string | null;
-  search: string;
-  sortBy: string;
-  minAge: string;
-  maxAge: string;
-  hasActiveFilters: boolean;
-  setSearch: (value: string) => void;
-  setSortBy: (value: string) => void;
-  setMinAge: (value: string) => void;
-  setMaxAge: (value: string) => void;
-  clearFilters: () => void;
-  currentPage: number;
-  lastPage: number;
-  total: number;
-  setPage: (page: number) => void;
-}
-
-function usePatients(): UsePatientsReturn {
-  const [patients, setPatients] = useState<Patient[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
+function usePatients() {
   const [search, setSearchRaw] = useState("");
   const [sortBy, setSortByRaw] = useState("created_at_desc");
   const [minAge, setMinAgeRaw] = useState("");
   const [maxAge, setMaxAgeRaw] = useState("");
-
   const [currentPage, setCurrentPage] = useState(1);
-  const [lastPage, setLastPage] = useState(1);
-  const [total, setTotal] = useState(0);
 
   const debouncedSearch = useDebounce(search, 400);
   const debouncedMinAge = useDebounce(minAge, 600);
   const debouncedMaxAge = useDebounce(maxAge, 600);
 
-  // Reset to page 1 on every filter change
+  const parseSortBy = (value: string) => {
+    const lastUnderscore = value.lastIndexOf("_");
+    return {
+      sort_by: value.substring(0, lastUnderscore) as PatientFilters["sort_by"],
+      sort_order: value.substring(lastUnderscore + 1) as PatientFilters["sort_order"],
+    };
+  };
+
+  const { sort_by, sort_order } = parseSortBy(sortBy);
+
+  const filters: PatientFilters = {
+    search: debouncedSearch || undefined,
+    min_age: debouncedMinAge ? Number(debouncedMinAge) : undefined,
+    max_age: debouncedMaxAge ? Number(debouncedMaxAge) : undefined,
+    sort_by,
+    sort_order,
+    page: currentPage,
+    per_page: 12,
+  };
+
+  const { data, isLoading, isError, refetch } = useGetPatientsQuery(filters);
+
   const setSearch = (value: string) => { setSearchRaw(value); setCurrentPage(1); };
   const setSortBy = (value: string) => { setSortByRaw(value); setCurrentPage(1); };
   const setMinAge = (value: string) => { setMinAgeRaw(value); setCurrentPage(1); };
@@ -55,57 +49,12 @@ function usePatients(): UsePatientsReturn {
     setCurrentPage(1);
   };
 
-  const parseSortBy = (value: string) => {
-    const lastUnderscore = value.lastIndexOf("_");
-    return {
-      sort_by: value.substring(0, lastUnderscore) as PatientFilters["sort_by"],
-      sort_order: value.substring(lastUnderscore + 1) as PatientFilters["sort_order"],
-    };
-  };
-
-  const hasActiveFilters =
-    search !== "" ||
-    sortBy !== "created_at_desc" ||
-    minAge !== "" ||
-    maxAge !== "";
-
-  useEffect(() => {
-    const fetchPatients = async () => {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const { sort_by, sort_order } = parseSortBy(sortBy);
-
-        const filters: PatientFilters = {
-          search: debouncedSearch || undefined,
-          min_age: debouncedMinAge ? Number(debouncedMinAge) : undefined,
-          max_age: debouncedMaxAge ? Number(debouncedMaxAge) : undefined,
-          sort_by,
-          sort_order,
-          page: currentPage,
-          per_page: 12,
-        };
-
-        const response = await patientService.getPatients(filters);
-        setPatients(response.data);
-        setCurrentPage(response.current_page);
-        setLastPage(response.last_page);
-        setTotal(response.total);
-      } catch (err: any) {
-        setError(err.response?.data?.message ?? "Failed to load patients");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPatients();
-  }, [debouncedSearch, sortBy, debouncedMinAge, debouncedMaxAge, currentPage]);
+  const hasActiveFilters = search !== "" || sortBy !== "created_at_desc" || minAge !== "" || maxAge !== "";
 
   return {
-    patients,
-    loading,
-    error,
+    patients: data?.data ?? [],
+    loading: isLoading,
+    error: isError ? "Failed to load patients." : null,
     search,
     sortBy,
     minAge,
@@ -116,9 +65,10 @@ function usePatients(): UsePatientsReturn {
     setMinAge,
     setMaxAge,
     clearFilters,
+    refetch,
     currentPage,
-    lastPage,
-    total,
+    lastPage: data?.last_page ?? 1,
+    total: data?.total ?? 0,
     setPage: setCurrentPage,
   };
 }
