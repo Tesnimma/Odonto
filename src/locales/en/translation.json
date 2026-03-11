@@ -132,5 +132,9 @@
     "saving": "Saving...",
     "create": "Create Patient",
     "creating": "Creating..."
-  }
+  },
+  "header": {
+  "settings": "Settings",
+  "logout": "Logout"
+}
 }
