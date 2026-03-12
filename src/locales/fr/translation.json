@@ -134,8 +134,34 @@
     "create": "Créer un patient",
     "creating": "Création en cours..."
   },
-  "header": {
-    "settings": "Paramètres",
-    "logout": "Se déconnecter"
+  "appointments": {
+  "title": "Rendez-vous",
+  "subtitle": "Gérez votre emploi du temps de rendez-vous",
+  "addNew": "Nouveau Rendez-vous",
+  "listComingSoon": "Liste des rendez-vous à venir",
+  "status": {
+    "pending": "En attente",
+    "confirmed": "Confirmé",
+    "completed": "Terminé",
+    "cancelled": "Annulé"
+  },
+  "form": {
+    "createTitle": "Nouveau Rendez-vous",
+    "editTitle": "Modifier le Rendez-vous",
+    "patient": "Patient",
+    "searchPatient": "Rechercher un patient par nom...",
+    "searching": "Recherche en cours...",
+    "noPatients": "Aucun patient trouvé",
+    "date": "Date",
+    "time": "Heure",
+    "status": "Statut",
+    "notes": "Notes",
+    "notesPlaceholder": "Ajouter des notes pertinentes...",
+    "cancel": "Annuler",
+    "save": "Enregistrer les modifications",
+    "saving": "Enregistrement en cours...",
+    "create": "Créer un rendez-vous",
+    "creating": "Création en cours..."
   }
+}
 }
