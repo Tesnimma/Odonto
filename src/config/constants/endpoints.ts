@@ -17,4 +17,11 @@ export const ENDPOINTS = {
     UPDATE: (id: number) => `/patients/${id}`,
     DELETE: (id: number) => `/patients/${id}`,
   },
+  APPOINTMENTS: {
+    LIST: "/appointments",
+    CREATE: "/appointments",
+    GET: (id: number) => `/appointments/${id}`,
+    UPDATE: (id: number) => `/appointments/${id}`,
+    DELETE: (id: number) => `/appointments/${id}`,
+  },
 } as const;
