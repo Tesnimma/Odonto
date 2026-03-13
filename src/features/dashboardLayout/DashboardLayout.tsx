@@ -81,7 +81,7 @@ function DashboardLayout() {
           firstName={user?.firstName}
           lastName={user?.lastName}
           role={user?.role}
-          onAvatarClick={handleLogout}
+          onLogout={handleLogout}
         />
         <PageContent>
           <Outlet />

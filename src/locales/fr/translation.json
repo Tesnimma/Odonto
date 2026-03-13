@@ -133,5 +133,9 @@
     "saving": "Enregistrement en cours...",
     "create": "Créer un patient",
     "creating": "Création en cours..."
+  },
+  "header": {
+    "settings": "Paramètres",
+    "logout": "Se déconnecter"
   }
 }

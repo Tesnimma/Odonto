@@ -94,3 +94,6 @@ export const AvatarButton = styled.button`
     background: ${colors.primaryDark};
   }
 `;
+export const AvatarWrapper = styled.div`
+  position: relative;
+`;
