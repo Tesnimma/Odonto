@@ -133,33 +133,72 @@
     "creating": "Création en cours..."
   },
   "appointments": {
-    "title": "Rendez-vous",
-    "subtitle": "Gérez votre emploi du temps de rendez-vous",
-    "addNew": "Nouveau Rendez-vous",
-    "listComingSoon": "Liste des rendez-vous à venir",
-    "status": {
-      "pending": "En attente",
-      "confirmed": "Confirmé",
-      "completed": "Terminé",
-      "cancelled": "Annulé"
-    },
-    "form": {
+  "title": "Rendez-vous",
+  "subtitle": "Gérez votre emploi du temps de rendez-vous",
+  "addNew": "Nouveau Rendez-vous",
+  "listComingSoon": "Liste des rendez-vous à venir",
+  "status": {
+    "pending": "En attente",
+    "confirmed": "Confirmé",
+    "completed": "Terminé",
+    "cancelled": "Annulé"
+  },
+  "filters": {
+    "upcoming": "À venir",
+    "past": "Passés",
+    "status": "Statut",
+    "clear": "Effacer les filtres",
+    "allStatuses": "Tous les statuts",
+    "from": "De",
+    "to": "À"
+  },
+  "table": {
+    "patient": "Patient",
+    "dateTime": "Date & Heure",
+    "status": "Statut",
+    "notes": "Notes",
+     "actions": "Actions"
+  },
+  "detail": {
+    "patient": "Patient",
+    "status": "Statut",
+    "date": "Date",
+    "time": "Heure",
+    "phone": "Téléphone",
+    "notes": "Notes",
+    "email": "Email",
+      "close": "Fermer",
+      "edit": "Modifier le rendez-vous"
+  },
+  "form": {
       "createTitle": "Nouveau Rendez-vous",
       "editTitle": "Modifier le Rendez-vous",
       "patient": "Patient",
-      "searchPatient": "Rechercher un patient par nom...",
-      "searching": "Recherche en cours...",
-      "noPatients": "Aucun patient trouvé",
       "date": "Date",
       "time": "Heure",
       "status": "Statut",
       "notes": "Notes",
-      "notesPlaceholder": "Ajouter des notes pertinentes...",
       "cancel": "Annuler",
       "save": "Enregistrer les modifications",
       "saving": "Enregistrement en cours...",
       "create": "Créer un rendez-vous",
-      "creating": "Création en cours..."
-    }
+      "creating": "Création en cours...",
+      "searchPatient": "Rechercher un patient...",
+      "notesPlaceholder": "Détails supplémentaires ou instructions pour le rendez-vous",
+      "noPatients": "Aucun patient sélectionné"
+    },
+  "viewList": "Liste",
+    "viewCalendar": "Calendrier",
+    "noAppointments": "Aucun rendez-vous pour le moment",
+    "noResultsWithFilters": "Aucun rendez-vous ne correspond à vos filtres",
+    "errorLoading": "Échec du chargement des rendez-vous",
+    "deleteTitle": "Supprimer le rendez-vous",
+    "deleteMessage": "Êtes-vous sûr de vouloir supprimer ce rendez-vous?",
+    "deleteConfirm": "Supprimer",
+    "deleteCancel": "Annuler"
+
+
   }
+
+
 }

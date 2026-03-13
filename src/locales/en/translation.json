@@ -144,23 +144,55 @@
       "completed": "Completed",
       "cancelled": "Cancelled"
     },
+    "filters": {
+      "allStatuses": "All Statuses",
+      "from": "From",
+      "to": "To",
+      "clear": "Clear Filters"
+    },
+    "table": {
+      "patient": "Patient",
+      "dateTime": "Date & Time",
+      "status": "Status",
+      "notes": "Notes",
+      "actions": "Actions"
+    },
+    "detail": {
+      "patient": "Patient",
+      "status": "Status",
+      "date": "Date",
+      "time": "Time",
+      "phone": "Phone",
+      "email": "Email",
+      "notes": "Notes",
+      "close": "Close",
+      "edit": "Edit"
+    },
     "form": {
       "createTitle": "New Appointment",
       "editTitle": "Edit Appointment",
       "patient": "Patient",
-      "searchPatient": "Search patient by name...",
-      "searching": "Searching...",
-      "noPatients": "No patients found",
       "date": "Date",
       "time": "Time",
       "status": "Status",
       "notes": "Notes",
-      "notesPlaceholder": "Add any relevant notes...",
       "cancel": "Cancel",
       "save": "Save Changes",
       "saving": "Saving...",
       "create": "Create Appointment",
-      "creating": "Creating..."
-    }
+      "creating": "Creating...",
+      "searchPatient": "Search patient...",
+      "notesPlaceholder": "Additional details or instructions for the appointment",
+      "noPatients": "No patient selected"
+    },
+    "viewList": "List",
+    "viewCalendar": "Calendar",
+    "noAppointments": "No appointments yet",
+    "noResultsWithFilters": "No appointments match your filters",
+    "errorLoading": "Failed to load appointments",
+    "deleteTitle": "Delete Appointment",
+    "deleteMessage": "Are you sure you want to delete this appointment?",
+    "deleteConfirm": "Delete",
+    "deleteCancel": "Cancel"
   }
 }

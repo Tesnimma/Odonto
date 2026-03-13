@@ -20,6 +20,8 @@ export interface AppointmentFilters {
   page?: number;
   per_page?: number;
   status?: AppointmentStatus;
+  date_from?: string;
+  date_to?: string;
   sort_by?: string;
   sort_order?: "asc" | "desc";
 }
