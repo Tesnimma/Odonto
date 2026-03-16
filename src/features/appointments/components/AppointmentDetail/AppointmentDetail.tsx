@@ -12,10 +12,19 @@ import {
   Footer,
 } from "./AppointmentDetail.styles";
 import { APPOINTMENT_STATUS_VARIANT } from "../../../../config/enums/appointment.enums";
-import i18n from "../../../../i18n";
 
 
-function formatDate(dateStr: string) {
+
+
+interface AppointmentDetailProps {
+  appointment: Appointment;
+  onEdit: () => void;
+  onClose: () => void;
+}
+
+function AppointmentDetail({ appointment, onEdit, onClose }: AppointmentDetailProps) {
+  const { t, i18n} = useTranslation();
+  function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString(i18n.language, {
     weekday: "long",
     year: "numeric",
@@ -30,15 +39,6 @@ function formatTime(dateStr: string) {
     minute: "2-digit",
   });
 }
-
-interface AppointmentDetailProps {
-  appointment: Appointment;
-  onEdit: () => void;
-  onClose: () => void;
-}
-
-function AppointmentDetail({ appointment, onEdit, onClose }: AppointmentDetailProps) {
-  const { t} = useTranslation();
 
   return (
     <Wrapper>

@@ -133,6 +133,10 @@
     "create": "Create Patient",
     "creating": "Creating..."
   },
+  "header": {
+    "logout": "Logout",
+    "settings": "Settings"
+  },
   "appointments": {
     "title": "Appointments",
     "subtitle": "Manage your appointments schedule",
@@ -183,7 +187,18 @@
       "creating": "Creating...",
       "searchPatient": "Search patient...",
       "notesPlaceholder": "Additional details or instructions for the appointment",
-      "noPatients": "No patient selected"
+      "noPatients": "No patient selected",
+      "selectTime": "Select a time",
+      "taken": "taken"
+    },
+    "validation": {
+      "patientRequired": "Please select a patient",
+      "dateRequired": "Appointment date is required",
+      "noSundays": "Appointments are not available on Sundays",
+      "timeRequired": "Appointment time is required",
+      "timeHalfHour": "Appointments must start on the hour or half hour",
+      "notesMaxLength": "Notes must be less than 1000 characters",
+      "workingHours": "Appointments must be between 08:00–18:00 (Mon–Fri) or 08:00–13:00 (Sat)"
     },
     "viewList": "List",
     "viewCalendar": "Calendar",

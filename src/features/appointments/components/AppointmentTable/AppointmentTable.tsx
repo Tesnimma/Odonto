@@ -19,7 +19,6 @@ import {
   TLine,
 } from "./AppointmentTable.styles";
 import { APPOINTMENT_STATUS_VARIANT } from "../../../../config/enums/appointment.enums";
-import i18n from "../../../../i18n";
 
 interface AppointmentTableProps {
   appointments: Appointment[];
@@ -28,30 +27,29 @@ interface AppointmentTableProps {
   onDelete: (appointment: Appointment) => void;
 }
 
-function formatDate(dateStr: string) {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString(i18n.language, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
-
-function formatTime(dateStr: string) {
-  const date = new Date(dateStr);
-  return date.toLocaleTimeString(i18n.language, {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
 function AppointmentTable({
   appointments,
   onView,
   onEdit,
   onDelete,
 }: AppointmentTableProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  function formatDate(dateStr: string) {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString(i18n.language, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  }
+
+  function formatTime(dateStr: string) {
+    const date = new Date(dateStr);
+    return date.toLocaleTimeString(i18n.language, {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
 
   return (
     <TableWrapper>

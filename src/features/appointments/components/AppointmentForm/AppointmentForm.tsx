@@ -3,11 +3,12 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import {
-  appointmentSchema,
+  createAppointmentSchema,
   type AppointmentFormData,
 } from "../../schemas/appointment.schema";
 import {
   useCreateAppointmentMutation,
+  useGetAppointmentsByDateQuery,
   useUpdateAppointmentMutation,
 } from "../../../../redux/api/appointmentApi";
 import type { Appointment } from "../../../../types/appointment.types";
@@ -34,6 +35,19 @@ interface AppointmentFormProps {
   onCancel: () => void;
 }
 
+function generateTimeSlots(date: string): string[] {
+  const day = date ? new Date(date).getDay() : 1;
+  const endHour = day === 6 ? 13 : 18;
+  const slots: string[] = [];
+
+  for (let h = 8; h < endHour; h++) {
+    slots.push(`${String(h).padStart(2, "0")}:00`);
+    slots.push(`${String(h).padStart(2, "0")}:30`);
+  }
+
+  return slots;
+}
+
 function AppointmentForm({
   appointment,
   onSuccess,
@@ -53,13 +67,24 @@ function AppointmentForm({
     ? appointment.appointmentDate.substring(11, 16)
     : "";
 
+  const schema = createAppointmentSchema({
+    patientRequired: t("appointments.validation.patientRequired"),
+    dateRequired: t("appointments.validation.dateRequired"),
+    noSundays: t("appointments.validation.noSundays"),
+    timeRequired: t("appointments.validation.timeRequired"),
+    timeHalfHour: t("appointments.validation.timeHalfHour"),
+    notesMaxLength: t("appointments.validation.notesMaxLength"),
+    workingHours: t("appointments.validation.workingHours"),
+  });
+
   const {
     register,
     handleSubmit,
     control,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<AppointmentFormData>({
-    resolver: zodResolver(appointmentSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       patient_id: appointment?.patient_id ?? (undefined as unknown as number),
       appointmentDate: existingDate,
@@ -69,12 +94,26 @@ function AppointmentForm({
     },
   });
 
+  const appointmentDate = watch("appointmentDate");
+  const { data: appointmentsOnDate } = useGetAppointmentsByDateQuery(
+    appointmentDate,
+    { skip: !appointmentDate },
+  );
+
+  const takenSlots = new Set(
+    (appointmentsOnDate ?? [])
+      .filter((a) => !isEditing || a.id !== appointment?.id)
+      .map((a) => a.appointmentDate.substring(11, 16)),
+  );
+  const timeSlots = generateTimeSlots(appointmentDate);
+
   const onSubmit = async (data: AppointmentFormData) => {
     setServerError(null);
     try {
-      // Merge date + time into ISO datetime string
-      const appointmentDate = `${data.appointmentDate}T${data.appointmentTime}:00`;
-
+      const localDate = new Date(
+        `${data.appointmentDate}T${data.appointmentTime}:00`,
+      );
+      const appointmentDate = localDate.toISOString();
       const payload = {
         patient_id: data.patient_id,
         appointmentDate,
@@ -123,11 +162,21 @@ function AppointmentForm({
             {...register("appointmentDate")}
           />
           <FormField
+            as="select"
             label={t("appointments.form.time")}
-            type="time"
             error={errors.appointmentTime?.message}
             {...register("appointmentTime")}
-          />
+          >
+            <option value="">{t("appointments.form.selectTime")}</option>
+            {timeSlots.map((slot) => (
+              <option key={slot} value={slot} disabled={takenSlots.has(slot)}>
+                {slot}{" "}
+                {takenSlots.has(slot)
+                  ? `(${t("appointments.form.taken")})`
+                  : ""}
+              </option>
+            ))}
+          </FormField>
         </Row>
 
         {/* Status */}

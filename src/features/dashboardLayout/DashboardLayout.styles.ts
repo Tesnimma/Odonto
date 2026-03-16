@@ -1,7 +1,9 @@
 import styled from "styled-components";
-import { colors } from "../../config/constants/colors";
-import { typography } from "../../config/constants/typography";
+import colors from "../../config/constants/colors";
+import typography from "../../config/constants/typography";
 
+const SIDEBAR_WIDTH = "260px";
+const BREAKPOINT = "768px";
 
 export const ShellWrapper = styled.div`
   display: flex;
@@ -12,14 +14,48 @@ export const ShellWrapper = styled.div`
 
 export const MainArea = styled.div`
   flex: 1;
-  margin-left: 260px;
+  margin-left: ${SIDEBAR_WIDTH};
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  transition: margin-left 0.3s ease;
+
+  @media (max-width: ${BREAKPOINT}) {
+    margin-left: 0;
+  }
 `;
 
 export const PageContent = styled.main`
   flex: 1;
   padding: 36px;
   background-color: ${colors.bgMain};
+
+  @media (max-width: ${BREAKPOINT}) {
+    padding: 20px 16px;
+  }
+`;
+
+export const Overlay = styled.div<{ $isOpen: boolean }>`
+  display: none;
+
+  @media (max-width: ${BREAKPOINT}) {
+    display: ${({ $isOpen }) => ($isOpen ? "block" : "none")};
+    position: fixed;
+    inset: 0;
+    background: ${colors.overlay};
+    z-index: 99;
+  }
+`;
+
+export const MenuButton = styled.button`
+  display: none;
+
+  @media (max-width: ${BREAKPOINT}) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
 `;
