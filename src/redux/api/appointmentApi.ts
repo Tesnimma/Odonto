@@ -3,16 +3,10 @@ import { ENDPOINTS } from "../../config/constants/endpoints";
 import type {
   Appointment,
   AppointmentFilters,
+  AppointmentPayload,
   PaginatedAppointments,
 } from "../../types/appointment.types";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
-
-interface AppointmentPayload {
-  patient_id: number;
-  appointmentDate: string; 
-  status?: string;
-  notes?: string;
-}
 
 export const appointmentApi = createApi({
   reducerPath: "appointmentApi",
@@ -40,7 +34,7 @@ export const appointmentApi = createApi({
       invalidatesTags: ["Appointment"],
     }),
 
-    updateAppointment: builder.mutation<Appointment,{ id: number; payload: AppointmentPayload }>({
+    updateAppointment: builder.mutation<Appointment, { id: number; payload: AppointmentPayload }>({
       query: ({ id, payload }) => ({
         url: ENDPOINTS.APPOINTMENTS.UPDATE(id),
         method: "PUT",

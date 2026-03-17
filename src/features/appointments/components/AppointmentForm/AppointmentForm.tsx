@@ -10,7 +10,7 @@ import {
   useCreateAppointmentMutation,
   useUpdateAppointmentMutation,
 } from "../../../../redux/api/appointmentApi";
-import type { Appointment } from "../../../../types/appointment.types";
+import type { Appointment, AppointmentPayload } from "../../../../types/appointment.types";
 import FormField from "../../../../components/FormField/FormField";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import PatientSearchInput from "../PatientSearchInput/PatientSearchInput";
@@ -27,6 +27,7 @@ import {
 } from "./AppointmentForm.styles";
 import { APPOINTMENT_STATUSES } from "../../../../config/enums/appointment.enums";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
+import { encodeString } from "../../../../utils/helpers/encodePayload";
 
 interface AppointmentFormProps {
   appointment?: Appointment;
@@ -69,30 +70,31 @@ function AppointmentForm({
     },
   });
 
-  const onSubmit = async (data: AppointmentFormData) => {
-    setServerError(null);
-    try {
-      // Merge date + time into ISO datetime string
-      const appointmentDate = `${data.appointmentDate}T${data.appointmentTime}:00`;
+ const onSubmit = async (data: AppointmentFormData) => {
+  setServerError(null);
+  try {
+    const appointmentDate = new Date(
+      `${data.appointmentDate}T${data.appointmentTime}:00`
+    ).toISOString();
 
-      const payload = {
-        patient_id: data.patient_id,
-        appointmentDate,
-        status: data.status,
-        notes: data.notes || undefined,
-      };
+    const appointmentPayload: AppointmentPayload = {
+      patient_id: data.patient_id,
+      appointmentDate,
+      status: data.status,
+      notes: encodeString(data.notes),
+    };
 
-      if (isEditing) {
-        await updateAppointment({ id: appointment.id, payload }).unwrap();
-      } else {
-        await createAppointment(payload).unwrap();
-      }
-
-      onSuccess();
-    } catch (err) {
-      setServerError(getErrorMessage(err));
+    if (isEditing) {
+      await updateAppointment({ id: appointment.id, payload: appointmentPayload }).unwrap();
+    } else {
+      await createAppointment(appointmentPayload).unwrap();
     }
-  };
+
+    onSuccess();
+  } catch (err) {
+    setServerError(getErrorMessage(err));
+  }
+};
 
   return (
     <Form onSubmit={handleSubmit(onSubmit, (e) => console.log(e))}>

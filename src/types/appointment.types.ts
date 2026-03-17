@@ -31,3 +31,10 @@ export interface PaginatedAppointments {
   per_page: number;
   total: number;
 }
+
+export interface AppointmentPayload {
+  patient_id: number;
+  appointmentDate: string;
+  status: string;
+  notes?: string;
+}
