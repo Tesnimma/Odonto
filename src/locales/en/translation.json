@@ -133,8 +133,34 @@
     "create": "Create Patient",
     "creating": "Creating..."
   },
-  "header": {
-  "settings": "Settings",
-  "logout": "Logout"
+  "appointments": {
+  "title": "Appointments",
+  "subtitle": "Manage your appointments schedule",
+  "addNew": "New Appointment",
+  "listComingSoon": "Appointment list coming soon",
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "form": {
+    "createTitle": "New Appointment",
+    "editTitle": "Edit Appointment",
+    "patient": "Patient",
+    "searchPatient": "Search patient by name...",
+    "searching": "Searching...",
+    "noPatients": "No patients found",
+    "date": "Date",
+    "time": "Time",
+    "status": "Status",
+    "notes": "Notes",
+    "notesPlaceholder": "Add any relevant notes...",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "saving": "Saving...",
+    "create": "Create Appointment",
+    "creating": "Creating..."
+  }
 }
 }
