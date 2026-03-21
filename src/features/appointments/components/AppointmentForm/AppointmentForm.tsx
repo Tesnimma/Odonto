@@ -11,7 +11,10 @@ import {
   useGetAppointmentsByDateQuery,
   useUpdateAppointmentMutation,
 } from "../../../../redux/api/appointmentApi";
-import type { Appointment } from "../../../../types/appointment.types";
+import type {
+  Appointment,
+  AppointmentPayload,
+} from "../../../../types/appointment.types";
 import FormField from "../../../../components/FormField/FormField";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import PatientSearchInput from "../PatientSearchInput/PatientSearchInput";
@@ -28,6 +31,7 @@ import {
 } from "./AppointmentForm.styles";
 import { APPOINTMENT_STATUSES } from "../../../../config/enums/appointment.enums";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
+import { encodeString } from "../../../../utils/helpers/encodePayload";
 
 interface AppointmentFormProps {
   appointment?: Appointment;
@@ -110,21 +114,24 @@ function AppointmentForm({
   const onSubmit = async (data: AppointmentFormData) => {
     setServerError(null);
     try {
-      const localDate = new Date(
+      const appointmentDate = new Date(
         `${data.appointmentDate}T${data.appointmentTime}:00`,
-      );
-      const appointmentDate = localDate.toISOString();
-      const payload = {
+      ).toISOString();
+
+      const appointmentPayload: AppointmentPayload = {
         patient_id: data.patient_id,
         appointmentDate,
         status: data.status,
-        notes: data.notes || undefined,
+        notes: encodeString(data.notes),
       };
 
       if (isEditing) {
-        await updateAppointment({ id: appointment.id, payload }).unwrap();
+        await updateAppointment({
+          id: appointment.id,
+          payload: appointmentPayload,
+        }).unwrap();
       } else {
-        await createAppointment(payload).unwrap();
+        await createAppointment(appointmentPayload).unwrap();
       }
 
       onSuccess();

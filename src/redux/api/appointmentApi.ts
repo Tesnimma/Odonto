@@ -3,16 +3,10 @@ import { ENDPOINTS } from "../../config/constants/endpoints";
 import type {
   Appointment,
   AppointmentFilters,
+  AppointmentPayload,
   PaginatedAppointments,
 } from "../../types/appointment.types";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
-
-interface AppointmentPayload {
-  patient_id: number;
-  appointmentDate: string;
-  status?: string;
-  notes?: string;
-}
 
 export const appointmentApi = createApi({
   reducerPath: "appointmentApi",
