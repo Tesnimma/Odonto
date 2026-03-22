@@ -1,0 +1,199 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { Patient } from "../../../../types/patient.types";
+import CustomButton from "../../../../components/CustomButton/CustomButton";
+import RadiographGallery from "../../../radiographs/components/RadiographGallery/RadiographGallery";
+import {
+  Wrapper,
+  Tabs,
+  Tab,
+  TabContent,
+  InfoGrid,
+  InfoItem,
+  InfoLabel,
+  InfoValue,
+  SectionTitle,
+  TagList,
+  Tag,
+  NoneText,
+  Footer,
+} from "./PatientDetail.styles";
+import type { DetailTab } from "../../../../types/ui.types";
+import { getLocale } from "../../../../utils/strings";
+
+interface PatientDetailProps {
+  patient: Patient;
+  onEdit: () => void;
+  onClose: () => void;
+}
+
+function PatientDetail({ patient, onEdit, onClose }: PatientDetailProps) {
+  const { t, i18n } = useTranslation();
+  const [activeTab, setActiveTab] = useState<DetailTab>("overview");
+
+  const age = patient.dateOfBirth
+    ? Math.floor(
+        (Date.now() - new Date(patient.dateOfBirth).getTime()) /
+          (1000 * 60 * 60 * 24 * 365.25),
+      )
+    : null;
+
+  const formattedDob = patient.dateOfBirth
+    ? new Date(patient.dateOfBirth).toLocaleDateString(
+        getLocale(i18n.language),
+        { year: "numeric", month: "long", day: "numeric" },
+      )
+    : "—";
+
+  const { smoker, pregnant, allergies, medications, chronicDiseases } =
+    patient.medicalHistory;
+
+  return (
+    <Wrapper>
+      <Tabs>
+        <Tab
+          $active={activeTab === "overview"}
+          onClick={() => setActiveTab("overview")}
+        >
+          {t("patients.detail.tabOverview")}
+        </Tab>
+        <Tab
+          $active={activeTab === "radiographs"}
+          onClick={() => setActiveTab("radiographs")}
+        >
+          {t("patients.detail.tabRadiographs")}
+        </Tab>
+      </Tabs>
+
+      {activeTab === "overview" && (
+        <TabContent>
+          {/* Personal info */}
+          <InfoGrid>
+            <InfoItem>
+              <InfoLabel>{t("patients.detail.fullName")}</InfoLabel>
+              <InfoValue>{patient.fullName}</InfoValue>
+            </InfoItem>
+            <InfoItem>
+              <InfoLabel>{t("patients.detail.dateOfBirth")}</InfoLabel>
+              <InfoValue>
+                {formattedDob}
+                {age !== null && (
+                  <>
+                    {" "}
+                    &mdash; {age} {t("patients.detail.yearsOld")}
+                  </>
+                )}
+              </InfoValue>
+            </InfoItem>
+            <InfoItem>
+              <InfoLabel>{t("patients.detail.email")}</InfoLabel>
+              <InfoValue>{patient.email}</InfoValue>
+            </InfoItem>
+            <InfoItem>
+              <InfoLabel>{t("patients.detail.phone")}</InfoLabel>
+              <InfoValue>{patient.phone}</InfoValue>
+            </InfoItem>
+            <InfoItem>
+              <InfoLabel>{t("patients.detail.address")}</InfoLabel>
+              <InfoValue>{patient.address}</InfoValue>
+            </InfoItem>
+            <InfoItem>
+              <InfoLabel>{t("patients.detail.bloodType")}</InfoLabel>
+              <InfoValue>{patient.bloodType}</InfoValue>
+            </InfoItem>
+          </InfoGrid>
+
+          {/* Medical history */}
+          <div>
+            <SectionTitle>{t("patients.detail.medicalHistory")}</SectionTitle>
+            <InfoGrid>
+              <InfoItem>
+                <InfoLabel>{t("patients.detail.smoker")}</InfoLabel>
+                <InfoValue>
+                  {smoker ? t("patients.detail.yes") : t("patients.detail.no")}
+                </InfoValue>
+              </InfoItem>
+              <InfoItem>
+                <InfoLabel>{t("patients.detail.pregnant")}</InfoLabel>
+                <InfoValue>
+                  {pregnant
+                    ? t("patients.detail.yes")
+                    : t("patients.detail.no")}
+                </InfoValue>
+              </InfoItem>
+            </InfoGrid>
+          </div>
+
+          <InfoItem>
+            <InfoLabel>{t("patients.detail.allergies")}</InfoLabel>
+            {allergies.length > 0 ? (
+              <TagList>
+                {allergies.map((a) => (
+                  <Tag key={a}>{a}</Tag>
+                ))}
+              </TagList>
+            ) : (
+              <NoneText>{t("patients.detail.none")}</NoneText>
+            )}
+          </InfoItem>
+
+          <InfoItem>
+            <InfoLabel>{t("patients.detail.medications")}</InfoLabel>
+            {medications.length > 0 ? (
+              <TagList>
+                {medications.map((m) => (
+                  <Tag key={m}>{m}</Tag>
+                ))}
+              </TagList>
+            ) : (
+              <NoneText>{t("patients.detail.none")}</NoneText>
+            )}
+          </InfoItem>
+
+          <InfoItem>
+            <InfoLabel>{t("patients.detail.chronicDiseases")}</InfoLabel>
+            {chronicDiseases.length > 0 ? (
+              <TagList>
+                {chronicDiseases.map((c) => (
+                  <Tag key={c}>{c}</Tag>
+                ))}
+              </TagList>
+            ) : (
+              <NoneText>{t("patients.detail.none")}</NoneText>
+            )}
+          </InfoItem>
+
+          <Footer>
+            <CustomButton
+              variant="outline"
+              size="md"
+              fullWidth={false}
+              onClick={onClose}
+            >
+              {t("patients.detail.close")}
+            </CustomButton>
+            <CustomButton
+              variant="primary"
+              size="md"
+              fullWidth={false}
+              onClick={onEdit}
+            >
+              {t("patients.detail.edit")}
+            </CustomButton>
+          </Footer>
+        </TabContent>
+      )}
+
+      {activeTab === "radiographs" && (
+        <TabContent>
+          <RadiographGallery
+            patientId={patient.id}
+            patientName={patient.fullName}
+          />
+        </TabContent>
+      )}
+    </Wrapper>
+  );
+}
+
+export default PatientDetail;

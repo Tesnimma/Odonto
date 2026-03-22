@@ -18,8 +18,7 @@ import useAppointments from "../../features/appointments/hooks/useAppointments";
 import { useDeleteAppointmentMutation } from "../../redux/api/appointmentApi";
 import type { Appointment } from "../../types/appointment.types";
 
-type ModalMode = "view" | "edit" | "create" | null;
-
+import type { ModalMode } from "../../types/ui.types";
 import {
   LoadingGrid,
   SkeletonCard,

@@ -4,6 +4,61 @@
     "subtitle": "AI-Powered Dental Diagnosis Platform",
     "tagline": "Smart Clinic"
   },
+  "errors": {
+    "network": "Network error. Please check your connection.",
+    "validation": "Please check your input and try again.",
+    "unauthorized": "You are not authorized to perform this action.",
+    "server": "Server error. Please try again later.",
+    "default": "Something went wrong. Please try again."
+  },
+  "radiographs": {
+    "gallery": {
+      "title": "Radiographs",
+      "upload": "Upload",
+      "empty": "No radiographs yet"
+    },
+
+    "validation": {
+      "patientRequired": "Please select a patient",
+      "imageRequired": "Please upload an image",
+      "imageType": "Only JPEG and PNG are allowed",
+      "imageSize": "Image must be less than 10MB",
+      "notesMaxLength": "Notes must be less than 1000 characters",
+      "imageTypeRequired": "Please select an image type"
+    },
+
+    "form": {
+      "uploadTitle": "Upload Radiograph",
+      "patient": "Patient",
+      "searchPatient": "Search patient...",
+      "imageType": "Image Type",
+      "selectImageType": "Select image type",
+      "notes": "Notes",
+      "notesPlaceholder": "Add notes...",
+      "dropZoneText": "Drag and drop your image here or",
+      "dropZoneBrowse": "browse",
+      "dropZoneHint": "JPEG, JPG or PNG • Max 10MB",
+      "cancel": "Cancel",
+      "upload": "Upload",
+      "uploading": "Uploading..."
+    },
+    "imageType": {
+      "panoramic": "Panoramic X-Ray",
+      "bitewing": "Bitewing X-Ray",
+      "periapical": "Periapical X-Ray",
+      "cephalometric": "Cephalometric X-Ray"
+    },
+    "status": {
+      "pending": "Pending",
+      "analyzing": "Analyzing",
+      "analyzed": "Analyzed",
+      "failed": "Failed"
+    },
+    "deleteTitle": "Delete Radiograph",
+    "deleteMessage": "Are you sure you want to delete this radiograph?",
+    "deleteConfirm": "Delete",
+    "deleteCancel": "Cancel"
+  },
   "login": {
     "title": "Login",
     "email": "Email",
@@ -95,7 +150,29 @@
     "deleteTitle": "Delete Patient",
     "deleteMessage": "Are you sure you want to delete {{name}}? This action cannot be undone.",
     "deleteConfirm": "Delete",
-    "deleteCancel": "Cancel"
+    "deleteCancel": "Cancel",
+    "detail": {
+      "tabOverview": "Overview",
+      "tabRadiographs": "Radiographs",
+      "fullName": "Full Name",
+      "dateOfBirth": "Date of Birth",
+      "yearsOld": "years old",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "bloodType": "Blood Type",
+      "medicalHistory": "Medical History",
+      "smoker": "Smoker",
+      "pregnant": "Pregnant",
+      "yes": "Yes",
+      "no": "No",
+      "allergies": "Allergies",
+      "medications": "Medications",
+      "chronicDiseases": "Chronic Diseases",
+      "none": "None",
+      "close": "Close",
+      "edit": "Edit"
+    }
   },
   "filters": {
     "newest": "Newest First",

@@ -136,7 +136,7 @@ function AppointmentForm({
 
       onSuccess();
     } catch (err) {
-      setServerError(getErrorMessage(err));
+      setServerError(t(getErrorMessage(err)));
     }
   };
 

@@ -4,6 +4,59 @@
     "subtitle": "Plateforme de diagnostic dentaire propulsée par l'IA",
     "tagline": "Cabinet Intelligent"
   },
+  "errors": {
+    "network": "Erreur réseau. Veuillez vérifier votre connexion.",
+    "validation": "Veuillez vérifier vos informations et réessayer.",
+    "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "server": "Erreur serveur. Veuillez réessayer plus tard.",
+    "default": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "radiographs": {
+    "gallery": {
+      "title": "Radiographies",
+      "upload": "Ajouter",
+      "empty": "Aucune radiographie"
+    },
+    "validation": {
+      "patientRequired": "Veuillez sélectionner un patient",
+      "imageRequired": "Veuillez télécharger une image",
+      "imageType": "Seuls les formats JPEG et PNG sont acceptés",
+      "imageSize": "L'image ne doit pas dépasser 10 Mo",
+      "notesMaxLength": "Les notes ne doivent pas dépasser 1000 caractères",
+      "imageTypeRequired": "Veuillez sélectionner un type d'image"
+    },
+    "form": {
+      "uploadTitle": "Ajouter une radiographie",
+      "patient": "Patient",
+      "searchPatient": "Rechercher un patient...",
+      "imageType": "Type d'image",
+      "selectImageType": "Choisir le type d'image",
+      "notes": "Notes",
+      "notesPlaceholder": "Ajouter des notes...",
+      "dropZoneText": "Glisser et lacher votre image ici ou",
+      "dropZoneBrowse": "explorer",
+      "dropZoneHint": "JPEG, JPG ou PNG • Max 10MB",
+      "cancel": "Annuler",
+      "upload": "Ajouter",
+      "uploading": "Ajout en cours..."
+    },
+    "imageType": {
+      "panoramic": "X-Ray panoramique",
+      "bitewing": "X-Ray bitewing",
+      "periapical": "X-Ray periapical",
+      "cephalometric": "X-Ray céphalométrique"
+    },
+    "status": {
+      "pending": "En attente",
+      "analyzing": "Analyse en cours",
+      "analyzed": "Analyse terminée",
+      "failed": "Analyse echouée"
+    },
+    "deleteTitle": "Supprimer la radiographie",
+    "deleteMessage": "Êtes-vous sûr de vouloir supprimer cette radiographie ? Cette action est irréversible.",
+    "deleteConfirm": "Supprimer",
+    "deleteCancel": "Annuler"
+  },
   "login": {
     "title": "Connexion",
     "email": "Email",
@@ -94,7 +147,29 @@
     "deleteTitle": "Supprimer le patient",
     "deleteMessage": "Êtes-vous sûr de vouloir supprimer {{name}} ? Cette action est irréversible.",
     "deleteConfirm": "Supprimer",
-    "deleteCancel": "Annuler"
+    "deleteCancel": "Annuler",
+    "detail": {
+      "tabOverview": "Aperçu",
+      "tabRadiographs": "Radiographies",
+      "fullName": "Nom complet",
+      "dateOfBirth": "Date de naissance",
+      "yearsOld": "ans",
+      "email": "Email",
+      "phone": "Téléphone",
+      "address": "Adresse",
+      "bloodType": "Groupe sanguin",
+      "medicalHistory": "Antécédents médicaux",
+      "smoker": "Fumeur",
+      "pregnant": "Enceinte",
+      "yes": "Oui",
+      "no": "Non",
+      "allergies": "Allergies",
+      "medications": "Médicaments",
+      "chronicDiseases": "Maladies chroniques",
+      "none": "Aucun",
+      "close": "Fermer",
+      "edit": "Modifier"
+    }
   },
   "filters": {
     "newest": "Plus récent",
