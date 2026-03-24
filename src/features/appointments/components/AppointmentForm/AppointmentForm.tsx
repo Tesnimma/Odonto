@@ -9,6 +9,7 @@ import {
 import {
   useCreateAppointmentMutation,
   useGetAppointmentsByDateQuery,
+  useGetAvailableSlotsQuery,
   useUpdateAppointmentMutation,
 } from "../../../../redux/api/appointmentApi";
 import type {
@@ -31,25 +32,12 @@ import {
 } from "./AppointmentForm.styles";
 import { APPOINTMENT_STATUSES } from "../../../../config/enums/appointment.enums";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
-import { encodeString } from "../../../../utils/helpers/encodePayload";
+import { encodeAppointmentPayload } from "../../../../utils/helpers/encodePayload";
 
 interface AppointmentFormProps {
   appointment?: Appointment;
   onSuccess: () => void;
   onCancel: () => void;
-}
-
-function generateTimeSlots(date: string): string[] {
-  const day = date ? new Date(date).getDay() : 1;
-  const endHour = day === 6 ? 13 : 18;
-  const slots: string[] = [];
-
-  for (let h = 8; h < endHour; h++) {
-    slots.push(`${String(h).padStart(2, "0")}:00`);
-    slots.push(`${String(h).padStart(2, "0")}:30`);
-  }
-
-  return slots;
 }
 
 function AppointmentForm({
@@ -99,17 +87,19 @@ function AppointmentForm({
   });
 
   const appointmentDate = watch("appointmentDate");
-  const { data: appointmentsOnDate } = useGetAppointmentsByDateQuery(
+
+  useGetAppointmentsByDateQuery(
     appointmentDate,
-    { skip: !appointmentDate },
+    { skip: !appointmentDate }
   );
 
-  const takenSlots = new Set(
-    (appointmentsOnDate ?? [])
-      .filter((a) => !isEditing || a.id !== appointment?.id)
-      .map((a) => a.appointmentDate.substring(11, 16)),
-  );
-  const timeSlots = generateTimeSlots(appointmentDate);
+
+  const { data: slotsData, isLoading: slotsLoading } =
+    useGetAvailableSlotsQuery(appointmentDate, {
+      skip: !appointmentDate,
+    });
+
+  const timeSlots = slotsData ?? [];
 
   const onSubmit = async (data: AppointmentFormData) => {
     setServerError(null);
@@ -118,12 +108,12 @@ function AppointmentForm({
         `${data.appointmentDate}T${data.appointmentTime}:00`,
       ).toISOString();
 
-      const appointmentPayload: AppointmentPayload = {
+      const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
         patient_id: data.patient_id,
         appointmentDate,
         status: data.status,
-        notes: encodeString(data.notes),
-      };
+        notes: data.notes,
+      });
 
       if (isEditing) {
         await updateAppointment({
@@ -175,12 +165,17 @@ function AppointmentForm({
             {...register("appointmentTime")}
           >
             <option value="">{t("appointments.form.selectTime")}</option>
+
+            {slotsLoading && <option disabled>Loading...</option>}
+
             {timeSlots.map((slot) => (
-              <option key={slot} value={slot} disabled={takenSlots.has(slot)}>
-                {slot}{" "}
-                {takenSlots.has(slot)
-                  ? `(${t("appointments.form.taken")})`
-                  : ""}
+              <option
+                key={slot.time}
+                value={slot.time}
+                disabled={!slot.available}
+              >
+                {slot.time}{" "}
+                {!slot.available ? `(${t("appointments.form.taken")})` : ""}
               </option>
             ))}
           </FormField>

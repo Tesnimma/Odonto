@@ -57,6 +57,16 @@ export const appointmentApi = createApi({
       invalidatesTags: ["Appointment"],
     }),
 
+    getAvailableSlots: builder.query<
+      { time: string; available: boolean }[],
+      string
+    >({
+      query: (date) => ({
+        url: `/appointments/available-slots`,
+        params: { date },
+      }),
+    }),
+
     deleteAppointment: builder.mutation<void, number>({
       query: (id) => ({
         url: ENDPOINTS.APPOINTMENTS.DELETE(id),
@@ -73,4 +83,5 @@ export const {
   useCreateAppointmentMutation,
   useUpdateAppointmentMutation,
   useDeleteAppointmentMutation,
+  useGetAvailableSlotsQuery,
 } = appointmentApi;
