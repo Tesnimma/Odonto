@@ -62,7 +62,7 @@ export const appointmentApi = createApi({
       string
     >({
       query: (date) => ({
-        url: `/appointments/available-slots`,
+        url: ENDPOINTS.APPOINTMENTS.AVAILABLE_SLOTS,
         params: { date },
       }),
     }),
