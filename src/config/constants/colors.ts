@@ -15,6 +15,11 @@ export const colors = {
   error: "#ef4444",
   warning: "#f59e0b",
 
+  bgGreen: "#dcfce7",
+  bgYellow: "#fef9c3",
+  bgRed: "#fee2e2",
+  bgBlue: "#dbeafe",
+
   white: "#ffffff",
   black: "#000000",
 

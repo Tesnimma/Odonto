@@ -1,4 +1,4 @@
-import { Bell } from "lucide-react";
+import { Bell, Menu } from "lucide-react";
 import Badge from "../../../../components/Badge/Badge";
 import { capitalize, getInitials } from "../../../../utils/strings";
 
@@ -15,15 +15,17 @@ import {
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import UserDropdown from "../UserDropdown/UserDropdown";
+import { MenuButton } from "../../DashboardLayout.styles";
 
 interface HeaderProps {
   firstName?: string;
   lastName?: string;
   role?: string;
   onLogout: () => void;
+  onMenuClick: () => void;
 }
 
-function Header({ firstName, lastName, role, onLogout }: HeaderProps) {
+function Header({ firstName, lastName, role, onLogout,  onMenuClick }: HeaderProps) {
   const { t } = useTranslation();
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -33,7 +35,10 @@ function Header({ firstName, lastName, role, onLogout }: HeaderProps) {
 
   return (
     <HeaderWrapper>
-      <HeaderLeft>
+       <HeaderLeft>
+        <MenuButton onClick={onMenuClick} aria-label="Open menu">
+          <Menu size={22} />
+        </MenuButton>
         <WelcomeText>
           {t("dashboard.welcome")}, {displayName}!
         </WelcomeText>
@@ -46,7 +51,7 @@ function Header({ firstName, lastName, role, onLogout }: HeaderProps) {
           <NotificationDot />
         </IconButton>
 
-       <AvatarWrapper>
+        <AvatarWrapper>
           <AvatarButton
             onClick={() => setDropdownOpen((prev) => !prev)}
             aria-label="User menu"

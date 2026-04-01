@@ -1,22 +1,72 @@
 import { z } from "zod";
 import { APPOINTMENT_STATUSES } from "../../../config/enums/appointment.enums";
 
-export const appointmentSchema = z.object({
-  patient_id: z
-    .number({ error: "Please select a patient" })
-    .int()
-    .positive("Please select a patient"),
+function isWorkingDay(dateStr: string): boolean {
+  const day = new Date(dateStr).getDay();
+  return day !== 0;
+}
 
-  appointmentDate: z.string().min(1, "Appointment date is required"),
+function isWorkingHour(dateStr: string, timeStr: string): boolean {
+  const day = new Date(dateStr).getDay();
+  const [hours, minutes] = timeStr.split(":").map(Number);
+  const totalMinutes = hours * 60 + minutes;
 
-  appointmentTime: z.string().min(1, "Appointment time is required"),
+  if (day === 6) {
+    return totalMinutes >= 8 * 60 && totalMinutes < 13 * 60;
+  }
+  return totalMinutes >= 8 * 60 && totalMinutes < 18 * 60;
+}
 
-  status: z.enum(APPOINTMENT_STATUSES),
+interface AppointmentSchemaMessages {
+  patientRequired: string;
+  dateRequired: string;
+  noSundays: string;
+  timeRequired: string;
+  timeHalfHour: string;
+  notesMaxLength: string;
+  workingHours: string;
+}
 
-  notes: z
-    .string()
-    .max(1000, "Notes must be less than 1000 characters")
-    .optional(),
-});
+export function createAppointmentSchema(messages: AppointmentSchemaMessages) {
+  return z
+    .object({
+      patient_id: z
+        .number({ error: messages.patientRequired })
+        .int()
+        .positive(messages.patientRequired),
 
-export type AppointmentFormData = z.infer<typeof appointmentSchema>;
+      appointmentDate: z
+        .string()
+        .min(1, messages.dateRequired)
+        .refine((date) => isWorkingDay(date), {
+          message: messages.noSundays,
+        }),
+
+      appointmentTime: z
+        .string()
+        .min(1, messages.timeRequired)
+        .refine(
+          (time) => {
+            const [, minutes] = time.split(":").map(Number);
+            return minutes === 0 || minutes === 30;
+          },
+          { message: messages.timeHalfHour },
+        ),
+
+      status: z.enum(APPOINTMENT_STATUSES),
+
+      notes: z
+        .string()
+        .max(1000, messages.notesMaxLength)
+        .optional(),
+    })
+    .refine(
+      (data) => isWorkingHour(data.appointmentDate, data.appointmentTime),
+      {
+        message: messages.workingHours,
+        path: ["appointmentTime"],
+      },
+    );
+}
+
+export type AppointmentFormData = z.infer<ReturnType<typeof createAppointmentSchema>>;

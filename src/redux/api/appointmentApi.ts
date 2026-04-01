@@ -13,6 +13,16 @@ export const appointmentApi = createApi({
   baseQuery: baseQueryWithReauth,
   tagTypes: ["Appointment"],
   endpoints: (builder) => ({
+    getAppointmentsByDate: builder.query<Appointment[], string>({
+      query: (date) => ({
+        url: ENDPOINTS.APPOINTMENTS.LIST,
+        method: "GET",
+        params: { date_from: date, date_to: date, per_page: 100 },
+      }),
+      transformResponse: (response: { data: PaginatedAppointments }) =>
+        response.data.data,
+      providesTags: ["Appointment"],
+    }),
     getAppointments: builder.query<PaginatedAppointments, AppointmentFilters>({
       query: (filters) => ({
         url: ENDPOINTS.APPOINTMENTS.LIST,
@@ -34,7 +44,10 @@ export const appointmentApi = createApi({
       invalidatesTags: ["Appointment"],
     }),
 
-    updateAppointment: builder.mutation<Appointment, { id: number; payload: AppointmentPayload }>({
+    updateAppointment: builder.mutation<
+      Appointment,
+      { id: number; payload: AppointmentPayload }
+    >({
       query: ({ id, payload }) => ({
         url: ENDPOINTS.APPOINTMENTS.UPDATE(id),
         method: "PUT",
@@ -42,6 +55,16 @@ export const appointmentApi = createApi({
       }),
       transformResponse: (response: { data: Appointment }) => response.data,
       invalidatesTags: ["Appointment"],
+    }),
+
+    getAvailableSlots: builder.query<
+      { time: string; available: boolean }[],
+      string
+    >({
+      query: (date) => ({
+        url: ENDPOINTS.APPOINTMENTS.AVAILABLE_SLOTS,
+        params: { date },
+      }),
     }),
 
     deleteAppointment: builder.mutation<void, number>({
@@ -56,7 +79,9 @@ export const appointmentApi = createApi({
 
 export const {
   useGetAppointmentsQuery,
+  useGetAppointmentsByDateQuery,
   useCreateAppointmentMutation,
   useUpdateAppointmentMutation,
   useDeleteAppointmentMutation,
+  useGetAvailableSlotsQuery,
 } = appointmentApi;

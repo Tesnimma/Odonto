@@ -95,10 +95,8 @@
     "deleteMessage": "Êtes-vous sûr de vouloir supprimer {{name}} ? Cette action est irréversible.",
     "deleteConfirm": "Supprimer",
     "deleteCancel": "Annuler"
-
   },
   "filters": {
-   
     "newest": "Plus récent",
     "oldest": "Plus ancien",
     "nameAZ": "Nom A-Z",
@@ -134,34 +132,84 @@
     "create": "Créer un patient",
     "creating": "Création en cours..."
   },
-  "appointments": {
-  "title": "Rendez-vous",
-  "subtitle": "Gérez votre emploi du temps de rendez-vous",
-  "addNew": "Nouveau Rendez-vous",
-  "listComingSoon": "Liste des rendez-vous à venir",
-  "status": {
-    "pending": "En attente",
-    "confirmed": "Confirmé",
-    "completed": "Terminé",
-    "cancelled": "Annulé"
+  "header": {
+    "logout": "Se déconnecter",
+    "settings": "Paramètres"
   },
-  "form": {
-    "createTitle": "Nouveau Rendez-vous",
-    "editTitle": "Modifier le Rendez-vous",
-    "patient": "Patient",
-    "searchPatient": "Rechercher un patient par nom...",
-    "searching": "Recherche en cours...",
-    "noPatients": "Aucun patient trouvé",
-    "date": "Date",
-    "time": "Heure",
-    "status": "Statut",
-    "notes": "Notes",
-    "notesPlaceholder": "Ajouter des notes pertinentes...",
-    "cancel": "Annuler",
-    "save": "Enregistrer les modifications",
-    "saving": "Enregistrement en cours...",
-    "create": "Créer un rendez-vous",
-    "creating": "Création en cours..."
+  "appointments": {
+    "title": "Rendez-vous",
+    "subtitle": "Gérez votre emploi du temps de rendez-vous",
+    "addNew": "Nouveau Rendez-vous",
+    "listComingSoon": "Liste des rendez-vous à venir",
+    "status": {
+      "pending": "En attente",
+      "confirmed": "Confirmé",
+      "completed": "Terminé",
+      "cancelled": "Annulé"
+    },
+    "filters": {
+      "upcoming": "À venir",
+      "past": "Passés",
+      "status": "Statut",
+      "clear": "Effacer les filtres",
+      "allStatuses": "Tous les statuts",
+      "from": "De",
+      "to": "À"
+    },
+    "table": {
+      "patient": "Patient",
+      "dateTime": "Date & Heure",
+      "status": "Statut",
+      "notes": "Notes",
+      "actions": "Actions"
+    },
+    "detail": {
+      "patient": "Patient",
+      "status": "Statut",
+      "date": "Date",
+      "time": "Heure",
+      "phone": "Téléphone",
+      "notes": "Notes",
+      "email": "Email",
+      "close": "Fermer",
+      "edit": "Modifier le rendez-vous"
+    },
+    "form": {
+      "createTitle": "Nouveau Rendez-vous",
+      "editTitle": "Modifier le Rendez-vous",
+      "patient": "Patient",
+      "date": "Date",
+      "time": "Heure",
+      "status": "Statut",
+      "notes": "Notes",
+      "cancel": "Annuler",
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement en cours...",
+      "create": "Créer un rendez-vous",
+      "creating": "Création en cours...",
+      "searchPatient": "Rechercher un patient...",
+      "notesPlaceholder": "Détails supplémentaires ou instructions pour le rendez-vous",
+      "noPatients": "Aucun patient sélectionné",
+      "selectTime": "Sélectionnez une heure",
+      "taken": "occupé"
+    },
+    "validation": {
+      "patientRequired": "Veuillez sélectionner un patient",
+      "dateRequired": "La date du rendez-vous est requise",
+      "noSundays": "Les rendez-vous ne sont pas disponibles les dimanches",
+      "timeRequired": "L'heure du rendez-vous est requise",
+      "timeHalfHour": "Les rendez-vous doivent commencer à l'heure ou à la demie heure",
+      "notesMaxLength": "Les notes doivent contenir moins de 1000 caractères",
+      "workingHours": "Les rendez-vous doivent être programmés entre 08:00–18:00 (Lun–Ven) ou 08:00–13:00 (Sam)"
+    },
+    "viewList": "Liste",
+    "viewCalendar": "Calendrier",
+    "noAppointments": "Aucun rendez-vous pour le moment",
+    "noResultsWithFilters": "Aucun rendez-vous ne correspond à vos filtres",
+    "errorLoading": "Échec du chargement des rendez-vous",
+    "deleteTitle": "Supprimer le rendez-vous",
+    "deleteMessage": "Êtes-vous sûr de vouloir supprimer ce rendez-vous?",
+    "deleteConfirm": "Supprimer",
+    "deleteCancel": "Annuler"
   }
-}
 }

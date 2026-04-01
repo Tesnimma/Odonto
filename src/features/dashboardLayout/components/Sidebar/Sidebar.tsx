@@ -6,6 +6,7 @@ import {
   NavItem,
 } from "./Sidebar.styles";
 import Logo from "../../../../components/Logo/Logo";
+
 interface NavItemConfig {
   label: string;
   path: string;
@@ -14,19 +15,25 @@ interface NavItemConfig {
 
 interface SidebarProps {
   navItems: NavItemConfig[];
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-
-function Sidebar({ navItems }: SidebarProps) {
+function Sidebar({ navItems, isOpen, onClose }: SidebarProps) {
   return (
-    <SidebarWrapper>
+    <SidebarWrapper $isOpen={isOpen}>
       <LogoSection>
         <Logo />
       </LogoSection>
 
       <Nav>
         {navItems.map(({ label, path, icon }) => (
-          <NavItem key={path} to={path} end={path === "dashboard"}>
+          <NavItem
+            key={path}
+            to={path}
+            end={path === "dashboard"}
+            onClick={onClose}
+          >
             {icon}
             {label}
           </NavItem>

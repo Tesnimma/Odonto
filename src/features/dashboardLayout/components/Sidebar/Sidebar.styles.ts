@@ -3,7 +3,9 @@ import { NavLink } from "react-router-dom";
 import colors from "../../../../config/constants/colors";
 import typography from "../../../../config/constants/typography";
 
-export const SidebarWrapper = styled.aside`
+const BREAKPOINT = "768px";
+
+export const SidebarWrapper = styled.aside<{ $isOpen: boolean }>`
   width: 260px;
   min-width: 260px;
   background: ${colors.primaryDark};
@@ -15,6 +17,11 @@ export const SidebarWrapper = styled.aside`
   height: 100vh;
   z-index: 100;
   box-shadow: ${colors.shadow};
+  transition: transform 0.3s ease;
+
+  @media (max-width: ${BREAKPOINT}) {
+    transform: ${({ $isOpen }) => ($isOpen ? "translateX(0)" : "translateX(-100%)")};
+  }
 `;
 
 export const LogoSection = styled.div`

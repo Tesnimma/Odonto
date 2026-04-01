@@ -12,10 +12,16 @@ import {
 
 import Sidebar from "./components/Sidebar/Sidebar";
 import Header from "./components/Header/Header";
-import { ShellWrapper, MainArea, PageContent } from "./DashboardLayout.styles";
+import {
+  ShellWrapper,
+  MainArea,
+  PageContent,
+  Overlay,
+} from "./DashboardLayout.styles";
 import { useAuth } from "../../context/AuthContext";
 import { ROUTES, DASHBOARD_ROUTES } from "../../config/constants/routes";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
 const BASE = ROUTES.DASHBOARD;
 
@@ -23,6 +29,7 @@ function DashboardLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const NAV_ITEMS = [
     {
@@ -74,7 +81,13 @@ function DashboardLayout() {
 
   return (
     <ShellWrapper>
-      <Sidebar navItems={NAV_ITEMS} />
+      <Overlay $isOpen={sidebarOpen} onClick={() => setSidebarOpen(false)} />
+
+      <Sidebar
+        navItems={NAV_ITEMS}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
 
       <MainArea>
         <Header
@@ -82,6 +95,7 @@ function DashboardLayout() {
           lastName={user?.lastName}
           role={user?.role}
           onLogout={handleLogout}
+          onMenuClick={() => setSidebarOpen((prev) => !prev)}
         />
         <PageContent>
           <Outlet />

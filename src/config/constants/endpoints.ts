@@ -21,6 +21,7 @@ export const ENDPOINTS = {
     LIST: "/appointments",
     CREATE: "/appointments",
     GET: (id: number) => `/appointments/${id}`,
+    AVAILABLE_SLOTS: "/appointments/available-slots",
     UPDATE: (id: number) => `/appointments/${id}`,
     DELETE: (id: number) => `/appointments/${id}`,
   },

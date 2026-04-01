@@ -3,14 +3,19 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import {
-  appointmentSchema,
+  createAppointmentSchema,
   type AppointmentFormData,
 } from "../../schemas/appointment.schema";
 import {
   useCreateAppointmentMutation,
+  useGetAppointmentsByDateQuery,
+  useGetAvailableSlotsQuery,
   useUpdateAppointmentMutation,
 } from "../../../../redux/api/appointmentApi";
-import type { Appointment, AppointmentPayload } from "../../../../types/appointment.types";
+import type {
+  Appointment,
+  AppointmentPayload,
+} from "../../../../types/appointment.types";
 import FormField from "../../../../components/FormField/FormField";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import PatientSearchInput from "../PatientSearchInput/PatientSearchInput";
@@ -27,7 +32,7 @@ import {
 } from "./AppointmentForm.styles";
 import { APPOINTMENT_STATUSES } from "../../../../config/enums/appointment.enums";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
-import { encodeString } from "../../../../utils/helpers/encodePayload";
+import { encodeAppointmentPayload } from "../../../../utils/helpers/encodePayload";
 
 interface AppointmentFormProps {
   appointment?: Appointment;
@@ -54,13 +59,24 @@ function AppointmentForm({
     ? appointment.appointmentDate.substring(11, 16)
     : "";
 
+  const schema = createAppointmentSchema({
+    patientRequired: t("appointments.validation.patientRequired"),
+    dateRequired: t("appointments.validation.dateRequired"),
+    noSundays: t("appointments.validation.noSundays"),
+    timeRequired: t("appointments.validation.timeRequired"),
+    timeHalfHour: t("appointments.validation.timeHalfHour"),
+    notesMaxLength: t("appointments.validation.notesMaxLength"),
+    workingHours: t("appointments.validation.workingHours"),
+  });
+
   const {
     register,
     handleSubmit,
     control,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<AppointmentFormData>({
-    resolver: zodResolver(appointmentSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       patient_id: appointment?.patient_id ?? (undefined as unknown as number),
       appointmentDate: existingDate,
@@ -70,31 +86,49 @@ function AppointmentForm({
     },
   });
 
- const onSubmit = async (data: AppointmentFormData) => {
-  setServerError(null);
-  try {
-    const appointmentDate = new Date(
-      `${data.appointmentDate}T${data.appointmentTime}:00`
-    ).toISOString();
+  const appointmentDate = watch("appointmentDate");
 
-    const appointmentPayload: AppointmentPayload = {
-      patient_id: data.patient_id,
-      appointmentDate,
-      status: data.status,
-      notes: encodeString(data.notes),
-    };
+  useGetAppointmentsByDateQuery(
+    appointmentDate,
+    { skip: !appointmentDate }
+  );
 
-    if (isEditing) {
-      await updateAppointment({ id: appointment.id, payload: appointmentPayload }).unwrap();
-    } else {
-      await createAppointment(appointmentPayload).unwrap();
+
+  const { data: slotsData, isLoading: slotsLoading } =
+    useGetAvailableSlotsQuery(appointmentDate, {
+      skip: !appointmentDate,
+    });
+
+  const timeSlots = slotsData ?? [];
+
+  const onSubmit = async (data: AppointmentFormData) => {
+    setServerError(null);
+    try {
+      const appointmentDate = new Date(
+        `${data.appointmentDate}T${data.appointmentTime}:00`,
+      ).toISOString();
+
+      const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
+        patient_id: data.patient_id,
+        appointmentDate,
+        status: data.status,
+        notes: data.notes,
+      });
+
+      if (isEditing) {
+        await updateAppointment({
+          id: appointment.id,
+          payload: appointmentPayload,
+        }).unwrap();
+      } else {
+        await createAppointment(appointmentPayload).unwrap();
+      }
+
+      onSuccess();
+    } catch (err) {
+      setServerError(getErrorMessage(err));
     }
-
-    onSuccess();
-  } catch (err) {
-    setServerError(getErrorMessage(err));
-  }
-};
+  };
 
   return (
     <Form onSubmit={handleSubmit(onSubmit, (e) => console.log(e))}>
@@ -125,11 +159,26 @@ function AppointmentForm({
             {...register("appointmentDate")}
           />
           <FormField
+            as="select"
             label={t("appointments.form.time")}
-            type="time"
             error={errors.appointmentTime?.message}
             {...register("appointmentTime")}
-          />
+          >
+            <option value="">{t("appointments.form.selectTime")}</option>
+
+            {slotsLoading && <option disabled>Loading...</option>}
+
+            {timeSlots.map((slot) => (
+              <option
+                key={slot.time}
+                value={slot.time}
+                disabled={!slot.available}
+              >
+                {slot.time}{" "}
+                {!slot.available ? `(${t("appointments.form.taken")})` : ""}
+              </option>
+            ))}
+          </FormField>
         </Row>
 
         {/* Status */}
