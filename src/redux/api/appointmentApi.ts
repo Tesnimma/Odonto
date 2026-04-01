@@ -6,6 +6,14 @@ import type {
   AppointmentPayload,
   PaginatedAppointments,
 } from "../../types/appointment.types";
+import {
+  mapAppointment,
+  mapAppointmentFilters,
+  mapAppointmentPayload,
+  mapPaginatedAppointments,
+  type RawAppointment,
+  type RawPaginatedAppointments,
+} from "./mappers/appointment.mapper";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 export const appointmentApi = createApi({
@@ -19,18 +27,18 @@ export const appointmentApi = createApi({
         method: "GET",
         params: { date_from: date, date_to: date, per_page: 100 },
       }),
-      transformResponse: (response: { data: PaginatedAppointments }) =>
-        response.data.data,
+      transformResponse: (response: { data: RawPaginatedAppointments }) =>
+        mapPaginatedAppointments(response.data).data,
       providesTags: ["Appointment"],
     }),
     getAppointments: builder.query<PaginatedAppointments, AppointmentFilters>({
       query: (filters) => ({
         url: ENDPOINTS.APPOINTMENTS.LIST,
         method: "GET",
-        params: filters,
+        params: mapAppointmentFilters(filters),
       }),
-      transformResponse: (response: { data: PaginatedAppointments }) =>
-        response.data,
+      transformResponse: (response: { data: RawPaginatedAppointments }) =>
+        mapPaginatedAppointments(response.data),
       providesTags: ["Appointment"],
     }),
 
@@ -38,9 +46,10 @@ export const appointmentApi = createApi({
       query: (payload) => ({
         url: ENDPOINTS.APPOINTMENTS.CREATE,
         method: "POST",
-        body: payload,
+        body: mapAppointmentPayload(payload),
       }),
-      transformResponse: (response: { data: Appointment }) => response.data,
+      transformResponse: (response: { data: RawAppointment }) =>
+        mapAppointment(response.data),
       invalidatesTags: ["Appointment"],
     }),
 
@@ -51,9 +60,10 @@ export const appointmentApi = createApi({
       query: ({ id, payload }) => ({
         url: ENDPOINTS.APPOINTMENTS.UPDATE(id),
         method: "PUT",
-        body: payload,
+        body: mapAppointmentPayload(payload),
       }),
-      transformResponse: (response: { data: Appointment }) => response.data,
+      transformResponse: (response: { data: RawAppointment }) =>
+        mapAppointment(response.data),
       invalidatesTags: ["Appointment"],
     }),
 

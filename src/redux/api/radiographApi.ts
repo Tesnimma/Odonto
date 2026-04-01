@@ -6,6 +6,13 @@ import type {
   RadiographPayload,
   PaginatedRadiographs,
 } from "../../types/radiograph.types";
+import {
+  mapPaginatedRadiographs,
+  mapRadiograph,
+  mapRadiographFilters,
+  type RawPaginatedRadiographs,
+  type RawRadiograph,
+} from "./mappers/radiograph.mapper";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 export const radiographApi = createApi({
@@ -17,17 +24,17 @@ export const radiographApi = createApi({
       query: (filters) => ({
         url: ENDPOINTS.RADIOGRAPHS.LIST,
         method: "GET",
-        params: filters,
+        params: mapRadiographFilters(filters),
       }),
-      transformResponse: (response: { data: PaginatedRadiographs }) =>
-        response.data,
+      transformResponse: (response: { data: RawPaginatedRadiographs }) =>
+        mapPaginatedRadiographs(response.data),
       providesTags: ["Radiograph"],
     }),
 
     uploadRadiograph: builder.mutation<Radiograph, RadiographPayload>({
       query: (payload) => {
         const formData = new FormData();
-        formData.append("patient_id", String(payload.patient_id));
+        formData.append("patient_id", String(payload.patientId));
         formData.append("image", payload.image);
         formData.append("imageType", payload.imageType);
         if (payload.notes) formData.append("notes", payload.notes);
@@ -38,7 +45,8 @@ export const radiographApi = createApi({
           body: formData,
         };
       },
-      transformResponse: (response: { data: Radiograph }) => response.data,
+      transformResponse: (response: { data: RawRadiograph }) =>
+        mapRadiograph(response.data),
       invalidatesTags: ["Radiograph"],
     }),
 

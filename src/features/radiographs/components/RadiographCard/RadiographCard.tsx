@@ -37,7 +37,7 @@ function RadiographCard({
   const [deleteRadiograph, { isLoading: isDeleting }] =
     useDeleteRadiographMutation();
 
-  const formattedDate = new Date(radiograph.created_at).toLocaleDateString(
+  const formattedDate = new Date(radiograph.createdAt).toLocaleDateString(
     getLocale(i18n.language),
     { year: "numeric", month: "short", day: "numeric" },
   );

@@ -27,7 +27,7 @@ function RadiographGallery({ patientId, patientName }: RadiographGalleryProps) {
   const [uploadOpen, setUploadOpen] = useState(false);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
-  const { data, refetch } = useGetRadiographsQuery({ patient_id: patientId, per_page: 50 });
+  const { data, refetch } = useGetRadiographsQuery({ patientId: patientId, perPage: 50 });
   const radiographs = data?.data ?? [];
 
   const handleSuccess = () => {

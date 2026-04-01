@@ -13,6 +13,7 @@ import FormField from "../../../../components/FormField/FormField";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import PatientSearchInput from "../../../appointments/components/PatientSearchInput/PatientSearchInput";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
+import { encodeRadiographPayload } from "../../../../utils/helpers/encodePayload";
 import {
   Form,
   DropZone,
@@ -115,12 +116,14 @@ function RadiographUploadForm({
   const onSubmit = async (data: RadiographUploadFormData) => {
     setServerError(null);
     try {
-      await uploadRadiograph({
-        patient_id: data.patient_id,
+      const payload = encodeRadiographPayload({
+        patientId: data.patient_id,
         image: data.image,
         imageType: data.imageType,
         notes: data.notes || undefined,
-      }).unwrap();
+      });
+
+      await uploadRadiograph(payload).unwrap();
       onSuccess();
     } catch (err) {
       setServerError(t(getErrorMessage(err)));

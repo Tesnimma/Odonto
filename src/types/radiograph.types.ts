@@ -2,15 +2,15 @@ import type { RadiographImageType, RadiographStatus } from "../config/enums/radi
 
 export interface Radiograph {
   id: number;
-  patient_id: number;
-  user_id: number;
+  patientId: number;
+  userId: number;
   imagePath: string;
   imageUrl: string;
   imageType: RadiographImageType;
   status: RadiographStatus;
   notes: string | null;
-  created_at: string;
-  updated_at: string;
+  createdAt: string;
+  updatedAt: string;
   patient?: {
     id: number;
     fullName: string;
@@ -18,21 +18,21 @@ export interface Radiograph {
 }
 
 export interface RadiographFilters {
-  patient_id?: number;
-  per_page?: number;
+  patientId?: number;
+  perPage?: number;
   page?: number;
 }
 
 export interface PaginatedRadiographs {
   data: Radiograph[];
-  current_page: number;
-  last_page: number;
-  per_page: number;
+  currentPage: number;
+  lastPage: number;
+  perPage: number;
   total: number;
 }
 
 export interface RadiographPayload {
-  patient_id: number;
+  patientId: number;
   image: File;
   imageType: RadiographImageType;
   notes?: string;

@@ -78,7 +78,7 @@ function AppointmentForm({
   } = useForm<AppointmentFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
-      patient_id: appointment?.patient_id ?? (undefined as unknown as number),
+      patient_id: appointment?.patientId ?? (undefined as unknown as number),
       appointmentDate: existingDate,
       appointmentTime: existingTime,
       status: appointment?.status ?? "pending",
@@ -109,7 +109,7 @@ function AppointmentForm({
       ).toISOString();
 
       const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
-        patient_id: data.patient_id,
+        patientId: data.patient_id,
         appointmentDate,
         status: data.status,
         notes: data.notes,

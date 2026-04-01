@@ -20,6 +20,7 @@ import {
 } from "./PatientDetail.styles";
 import type { DetailTab } from "../../../../types/ui.types";
 import { getLocale } from "../../../../utils/strings";
+import { getAgeFromDateOfBirth } from "../../../../utils/helpers/date";
 
 interface PatientDetailProps {
   patient: Patient;
@@ -31,12 +32,7 @@ function PatientDetail({ patient, onEdit, onClose }: PatientDetailProps) {
   const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState<DetailTab>("overview");
 
-  const age = patient.dateOfBirth
-    ? Math.floor(
-        (Date.now() - new Date(patient.dateOfBirth).getTime()) /
-          (1000 * 60 * 60 * 24 * 365.25),
-      )
-    : null;
+  const age = getAgeFromDateOfBirth(patient.dateOfBirth);
 
   const formattedDob = patient.dateOfBirth
     ? new Date(patient.dateOfBirth).toLocaleDateString(
