@@ -20,8 +20,9 @@ import type { Appointment } from "../../types/appointment.types";
 
 import type { ModalMode } from "../../types/ui.types";
 import {
-  LoadingGrid,
-  SkeletonCard,
+  LoadingTable,
+  SkeletonHeader,
+  SkeletonRow,
   SkeletonLine,
 } from "../../features/patients/components/PatientList/PatientList.styles";
 import {
@@ -33,15 +34,23 @@ import {
 
 function AppointmentsPageSkeleton() {
   return (
-    <LoadingGrid>
+    <LoadingTable>
+      <SkeletonHeader>
+        {Array.from({ length: 6 }).map((_, index) => (
+          <SkeletonLine key={`appointments-header-${index}`} $height="14px" />
+        ))}
+      </SkeletonHeader>
       {Array.from({ length: 6 }).map((_, i) => (
-        <SkeletonCard key={i}>
+        <SkeletonRow key={i}>
           <SkeletonLine $width="40%" $height="16px" />
           <SkeletonLine $width="60%" />
           <SkeletonLine $width="30%" />
-        </SkeletonCard>
+          <SkeletonLine $width="50%" />
+          <SkeletonLine $width="65%" />
+          <SkeletonLine $width="45%" />
+        </SkeletonRow>
       ))}
-    </LoadingGrid>
+    </LoadingTable>
   );
 }
 
@@ -204,7 +213,6 @@ function AppointmentsPage() {
           <AppointmentDetail
             appointment={selectedAppointment}
             onEdit={switchToEdit}
-            onClose={handleClose}
           />
         )}
         {(modalMode === "edit" || modalMode === "create") && (

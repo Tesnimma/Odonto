@@ -124,7 +124,7 @@
     "submitting": "Réinitialisation en cours...",
     "backToLogin": "Retour à la connexion",
     "passwordsMismatch": "Les mots de passe ne correspondent pas",
-    "resetFailed": "Échec de la réinitialisation du mot de passe"
+    "failed": "Échec de la réinitialisation du mot de passe"
   },
   "validation": {
     "emailRequired": "Ce champ est obligatoire",
@@ -142,12 +142,21 @@
     "allergies": "Allergies",
     "none": "Aucune",
     "noPatients": "Aucun patient encore",
-    "noSearchResults": "Aucun patient correspondant à votre recherche",
     "noResultsWithFilters": "Aucun patient correspondant à vos critères de recherche et de filtrage",
     "deleteTitle": "Supprimer le patient",
     "deleteMessage": "Êtes-vous sûr de vouloir supprimer {{name}} ? Cette action est irréversible.",
     "deleteConfirm": "Supprimer",
     "deleteCancel": "Annuler",
+    "table": {
+      "name": "Patient",
+      "contact": "Contact",
+      "age": "Âge",
+      "bloodType": "Groupe sanguin",
+      "allergies": "Allergies",
+      "actions": "Actions",
+      "editPatient": "Modifier {{name}}",
+      "deletePatient": "Supprimer {{name}}"
+    },
     "detail": {
       "tabOverview": "Aperçu",
       "tabRadiographs": "Radiographies",
@@ -167,7 +176,6 @@
       "medications": "Médicaments",
       "chronicDiseases": "Maladies chroniques",
       "none": "Aucun",
-      "close": "Fermer",
       "edit": "Modifier"
     }
   },
@@ -215,7 +223,6 @@
     "title": "Rendez-vous",
     "subtitle": "Gérez votre emploi du temps de rendez-vous",
     "addNew": "Nouveau Rendez-vous",
-    "listComingSoon": "Liste des rendez-vous à venir",
     "status": {
       "pending": "En attente",
       "confirmed": "Confirmé",
@@ -246,7 +253,6 @@
       "phone": "Téléphone",
       "notes": "Notes",
       "email": "Email",
-      "close": "Fermer",
       "edit": "Modifier le rendez-vous"
     },
     "form": {

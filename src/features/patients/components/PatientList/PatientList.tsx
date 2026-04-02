@@ -4,16 +4,15 @@ import { useState } from "react";
 
 import {
   PageWrapper,
-  PatientsGrid,
   ErrorMessage,
-  LoadingGrid,
-  SkeletonCard,
+  LoadingTable,
+  SkeletonHeader,
+  SkeletonRow,
   SkeletonLine,
   TotalCount,
 } from "./PatientList.styles";
 import usePatients from "../../hooks/usePatients";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
-import PatientCard from "../PatientCard/PatientCard";
 import PatientFilters from "../PatientFilters/PatientFilters";
 import SearchBar from "../../../../components/SearchBar/SearchBar";
 import PageHeader from "../../../../components/PageHeader/PageHeader";
@@ -22,24 +21,29 @@ import Pagination from "../../../../components/Pagination/Pagination";
 import Modal from "../../../../components/Modal/Modal";
 import PatientForm from "../PatientForm/PatientForm";
 import PatientDetail from "../PatientDetail/PatientDetail";
+import PatientTable from "../PatientTable/PatientTable";
 import type { Patient } from "../../../../types/patient.types";
 import type { ModalMode } from "../../../../types/ui.types";
 
 function PatientListSkeleton() {
   return (
-    <LoadingGrid>
-      {Array.from({ length: 6 }).map((_, i) => (
-        <SkeletonCard key={i}>
-          <SkeletonLine $width="60%" $height="18px" />
+    <LoadingTable>
+      <SkeletonHeader>
+        {Array.from({ length: 6 }).map((_, index) => (
+          <SkeletonLine key={`header-${index}`} $height="14px" />
+        ))}
+      </SkeletonHeader>
+      {Array.from({ length: 6 }).map((_, index) => (
+        <SkeletonRow key={index}>
+          <SkeletonLine $width="70%" $height="18px" />
           <SkeletonLine $width="80%" />
+          <SkeletonLine $width="40%" />
           <SkeletonLine $width="50%" />
-          <SkeletonLine $width="70%" />
-          <SkeletonLine $width="100%" $height="1px" />
-          <SkeletonLine $width="40%" />
-          <SkeletonLine $width="40%" />
-        </SkeletonCard>
+          <SkeletonLine $width="85%" />
+          <SkeletonLine $width="60%" />
+        </SkeletonRow>
       ))}
-    </LoadingGrid>
+    </LoadingTable>
   );
 }
 
@@ -79,6 +83,11 @@ function PatientList() {
   const openViewModal = (patient: Patient) => {
     setSelectedPatient(patient);
     setModalMode("view");
+  };
+
+  const openEditModal = (patient: Patient) => {
+    setSelectedPatient(patient);
+    setModalMode("edit");
   };
 
   const switchToEdit = () => setModalMode("edit");
@@ -151,15 +160,11 @@ function PatientList() {
               {total} {t("patients.results")}
             </TotalCount>
 
-            <PatientsGrid>
-              {patients.map((patient) => (
-                <PatientCard
-                  key={patient.id}
-                  patient={patient}
-                  onClick={() => openViewModal(patient)}
-                />
-              ))}
-            </PatientsGrid>
+            <PatientTable
+              patients={patients}
+              onView={openViewModal}
+              onEdit={openEditModal}
+            />
 
             {lastPage > 1 && (
               <Pagination
@@ -178,11 +183,7 @@ function PatientList() {
         title={modalTitle()}
       >
         {modalMode === "view" && selectedPatient && (
-          <PatientDetail
-            patient={selectedPatient}
-            onEdit={switchToEdit}
-            onClose={handleClose}
-          />
+          <PatientDetail patient={selectedPatient} onEdit={switchToEdit} />
         )}
         {(modalMode === "edit" || modalMode === "create") && (
           <PatientForm

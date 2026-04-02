@@ -9,6 +9,16 @@ export const capitalize = (str?: string): string => {
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 };
 
+export const toTitleCase = (str?: string): string => {
+  if (!str) return "";
+
+  return str
+    .trim()
+    .split(/\s+/)
+    .map((word) => capitalize(word))
+    .join(" ");
+};
+
 export const truncate = (str: string | null | undefined, max: number) => {
   if (!str) return "";
   return str.length > max ? str.substring(0, max) + "..." : str;

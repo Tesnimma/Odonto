@@ -22,6 +22,7 @@ import {
 import RadioGroup from "../../../../components/RadioGroup/RadioGroup";
 import { BLOOD_TYPES } from "../../../../config/constants/medicalConstants";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
+import { toTitleCase } from "../../../../utils/strings";
 import {
   useCreatePatientMutation,
   useUpdatePatientMutation,
@@ -71,11 +72,16 @@ function PatientForm({ patient, onSuccess, onCancel }: PatientFormProps) {
 
   const onSubmit = async (data: PatientFormData) => {
     setServerError(null);
+    const payload: PatientFormData = {
+      ...data,
+      fullName: toTitleCase(data.fullName),
+    };
+
     try {
       if (isEditing) {
-        await updatePatient({ id: patient.id, payload: data }).unwrap();
+        await updatePatient({ id: patient.id, payload }).unwrap();
       } else {
-        await createPatient(data).unwrap();
+        await createPatient(payload).unwrap();
       }
       onSuccess();
     } catch (err) {
