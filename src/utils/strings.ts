@@ -13,3 +13,12 @@ export const truncate = (str: string | null | undefined, max: number) => {
   if (!str) return "";
   return str.length > max ? str.substring(0, max) + "..." : str;
 };
+
+export const LOCALE_MAP: Record<string, string> = {
+  en: "en-US",
+  fr: "fr-FR",
+};
+
+export function getLocale(language: string): string {
+  return LOCALE_MAP[language] ?? language;
+}

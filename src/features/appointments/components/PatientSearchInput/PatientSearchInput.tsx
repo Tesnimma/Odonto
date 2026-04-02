@@ -22,6 +22,7 @@ interface PatientSearchInputProps {
   onChange: (patientId: number | null) => void;
   error?: string;
   placeholder?: string;
+  defaultName?: string;
 }
 
 function PatientSearchInput({
@@ -30,11 +31,14 @@ function PatientSearchInput({
   onChange,
   error,
   placeholder,
+  defaultName,
 }: PatientSearchInputProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedName, setSelectedName] = useState<string | null>(null);
+  const [selectedName, setSelectedName] = useState<string | null>(
+    defaultName ?? null,
+  );
   const debouncedQuery = useDebounce(query, 400);
   const wrapperRef = useRef<HTMLDivElement>(null);
 

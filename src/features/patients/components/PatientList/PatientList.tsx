@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
 import {
   PageWrapper,
@@ -20,8 +21,9 @@ import EmptyState from "../../../../components/EmptyState/EmptyState";
 import Pagination from "../../../../components/Pagination/Pagination";
 import Modal from "../../../../components/Modal/Modal";
 import PatientForm from "../PatientForm/PatientForm";
-import { useState } from "react";
+import PatientDetail from "../PatientDetail/PatientDetail";
 import type { Patient } from "../../../../types/patient.types";
+import type { ModalMode } from "../../../../types/ui.types";
 
 function PatientListSkeleton() {
   return (
@@ -43,10 +45,11 @@ function PatientListSkeleton() {
 
 function PatientList() {
   const { t } = useTranslation();
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [selectedPatient, setSelectedPatient] = useState<Patient | undefined>(
     undefined,
   );
+
   const {
     patients,
     loading,
@@ -70,16 +73,18 @@ function PatientList() {
 
   const openCreateModal = () => {
     setSelectedPatient(undefined);
-    setModalOpen(true);
+    setModalMode("create");
   };
 
-  const openEditModal = (patient: Patient) => {
+  const openViewModal = (patient: Patient) => {
     setSelectedPatient(patient);
-    setModalOpen(true);
+    setModalMode("view");
   };
+
+  const switchToEdit = () => setModalMode("edit");
 
   const handleClose = () => {
-    setModalOpen(false);
+    setModalMode(null);
     setSelectedPatient(undefined);
   };
 
@@ -88,9 +93,14 @@ function PatientList() {
     refetch();
   };
 
+  const modalTitle = () => {
+    if (modalMode === "create") return t("form.createTitle");
+    if (modalMode === "edit") return t("form.editTitle");
+    return selectedPatient?.fullName ?? "";
+  };
+
   return (
     <PageWrapper>
-      {/* Header */}
       <PageHeader
         title={t("patients.title")}
         subtitle={t("patients.subtitle")}
@@ -101,7 +111,6 @@ function PatientList() {
         }
       />
 
-      {/* Search */}
       <SearchBar
         value={search}
         onChange={setSearch}
@@ -147,7 +156,7 @@ function PatientList() {
                 <PatientCard
                   key={patient.id}
                   patient={patient}
-                  onClick={() => openEditModal(patient)}
+                  onClick={() => openViewModal(patient)}
                 />
               ))}
             </PatientsGrid>
@@ -164,19 +173,26 @@ function PatientList() {
       })()}
 
       <Modal
-        isOpen={modalOpen}
+        isOpen={modalMode !== null}
         onClose={handleClose}
-        title={
-          selectedPatient
-            ? t("form.editTitle")
-            : t("form.createTitle")
-        }
+        title={modalTitle()}
       >
-        <PatientForm
-          patient={selectedPatient}
-          onSuccess={handleSuccess}
-          onCancel={handleClose}
-        />
+        {modalMode === "view" && selectedPatient && (
+          <PatientDetail
+            patient={selectedPatient}
+            onEdit={switchToEdit}
+            onClose={handleClose}
+          />
+        )}
+        {(modalMode === "edit" || modalMode === "create") && (
+          <PatientForm
+            patient={modalMode === "edit" ? selectedPatient : undefined}
+            onSuccess={handleSuccess}
+            onCancel={
+              modalMode === "edit" ? () => setModalMode("view") : handleClose
+            }
+          />
+        )}
       </Modal>
     </PageWrapper>
   );

@@ -46,7 +46,7 @@ function ForgotPassword() {
       await forgotPassword(data).unwrap();
       setSuccess(t("forgotPassword.successMessage"));
     } catch (err) {
-      setServerError(getErrorMessage(err));
+      setServerError(t(getErrorMessage(err)));
     }
   };
 

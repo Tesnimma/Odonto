@@ -3,7 +3,6 @@ import {
   LayoutDashboard,
   Users,
   CalendarDays,
-  ScanLine,
   FileSearch,
   FileText,
   BarChart2,
@@ -47,11 +46,7 @@ function DashboardLayout() {
       path: `${BASE}/${DASHBOARD_ROUTES.APPOINTMENTS}`,
       icon: <CalendarDays size={18} />,
     },
-    {
-      label: t("dashboard.radiographs"),
-      path: `${BASE}/${DASHBOARD_ROUTES.RADIOGRAPHS}`,
-      icon: <ScanLine size={18} />,
-    },
+ 
     {
       label: t("dashboard.diagnoses"),
       path: `${BASE}/${DASHBOARD_ROUTES.DIAGNOSES}`,

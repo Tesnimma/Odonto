@@ -13,10 +13,10 @@ function useAppointments() {
 
   const { data, isLoading, isError, refetch } = useGetAppointmentsQuery({
     page,
-    per_page: 15,
+    perPage: 15,
     status,
-    date_from: dateFrom || undefined,
-    date_to: dateTo || undefined,
+    dateFrom: dateFrom || undefined,
+    dateTo: dateTo || undefined,
   });
 
   const clearFilters = () => {
@@ -31,8 +31,8 @@ function useAppointments() {
     loading: isLoading,
     error: isError,
     total: data?.total ?? 0,
-    currentPage: data?.current_page ?? 1,
-    lastPage: data?.last_page ?? 1,
+    currentPage: data?.currentPage ?? 1,
+    lastPage: data?.lastPage ?? 1,
     setPage,
     status,
     setStatus,
