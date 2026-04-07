@@ -8,20 +8,6 @@ export const PageWrapper = styled.div`
   gap: 24px;
 `;
 
-export const PatientsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-
-  @media (max-width: 1100px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 650px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
 export const ErrorMessage = styled.div`
   background-color: ${colors.bgMain};
   color: ${colors.error};
@@ -32,28 +18,32 @@ export const ErrorMessage = styled.div`
   border-left: 4px solid ${colors.error};
 `;
 
-export const LoadingGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-
-  @media (max-width: 1100px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: 650px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-export const SkeletonCard = styled.div`
+export const LoadingTable = styled.div`
   background: ${colors.white};
   border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px ${colors.shadow};
-  display: flex;
-  flex-direction: column;
+  border: 1px solid ${colors.gray200};
+  overflow: hidden;
+`;
+
+export const SkeletonHeader = styled.div`
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 0.6fr 0.8fr 1.2fr 0.8fr;
   gap: 16px;
+  padding: 16px;
+  background: ${colors.bgMain};
+  border-bottom: 1px solid ${colors.gray200};
+`;
+
+export const SkeletonRow = styled.div`
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 0.6fr 0.8fr 1.2fr 0.8fr;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid ${colors.gray200};
+
+  &:last-child {
+    border-bottom: none;
+  }
 `;
 
 export const SkeletonLine = styled.div<{ $width?: string; $height?: string }>`

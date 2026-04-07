@@ -19,10 +19,9 @@ import { APPOINTMENT_STATUS_VARIANT } from "../../../../config/enums/appointment
 interface AppointmentDetailProps {
   appointment: Appointment;
   onEdit: () => void;
-  onClose: () => void;
 }
 
-function AppointmentDetail({ appointment, onEdit, onClose }: AppointmentDetailProps) {
+function AppointmentDetail({ appointment, onEdit }: AppointmentDetailProps) {
   const { t, i18n} = useTranslation();
   function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString(i18n.language, {
@@ -84,14 +83,6 @@ function formatTime(dateStr: string) {
       )}
 
       <Footer>
-        <CustomButton
-          variant="outline"
-          size="md"
-          fullWidth={false}
-          onClick={onClose}
-        >
-          {t("appointments.detail.close")}
-        </CustomButton>
         <CustomButton
           variant="primary"
           size="md"

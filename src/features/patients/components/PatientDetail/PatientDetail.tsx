@@ -25,10 +25,9 @@ import { getAgeFromDateOfBirth } from "../../../../utils/helpers/date";
 interface PatientDetailProps {
   patient: Patient;
   onEdit: () => void;
-  onClose: () => void;
 }
 
-function PatientDetail({ patient, onEdit, onClose }: PatientDetailProps) {
+function PatientDetail({ patient, onEdit }: PatientDetailProps) {
   const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState<DetailTab>("overview");
 
@@ -160,14 +159,6 @@ function PatientDetail({ patient, onEdit, onClose }: PatientDetailProps) {
           </InfoItem>
 
           <Footer>
-            <CustomButton
-              variant="outline"
-              size="md"
-              fullWidth={false}
-              onClick={onClose}
-            >
-              {t("patients.detail.close")}
-            </CustomButton>
             <CustomButton
               variant="primary"
               size="md"

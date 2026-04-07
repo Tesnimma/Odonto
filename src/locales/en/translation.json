@@ -145,12 +145,21 @@
     "allergies": "Allergies",
     "none": "None",
     "noPatients": "No patients yet",
-    "noSearchResults": "No patients match your search",
     "noResultsWithFilters": "No patients match your search and filter criteria",
     "deleteTitle": "Delete Patient",
     "deleteMessage": "Are you sure you want to delete {{name}}? This action cannot be undone.",
     "deleteConfirm": "Delete",
     "deleteCancel": "Cancel",
+    "table": {
+      "name": "Patient",
+      "contact": "Contact",
+      "age": "Age",
+      "bloodType": "Blood Type",
+      "allergies": "Allergies",
+      "actions": "Actions",
+      "editPatient": "Edit {{name}}",
+      "deletePatient": "Delete {{name}}"
+    },
     "detail": {
       "tabOverview": "Overview",
       "tabRadiographs": "Radiographs",
@@ -170,7 +179,6 @@
       "medications": "Medications",
       "chronicDiseases": "Chronic Diseases",
       "none": "None",
-      "close": "Close",
       "edit": "Edit"
     }
   },
@@ -218,7 +226,6 @@
     "title": "Appointments",
     "subtitle": "Manage your appointments schedule",
     "addNew": "New Appointment",
-    "listComingSoon": "Appointment list coming soon",
     "status": {
       "pending": "Pending",
       "confirmed": "Confirmed",
@@ -246,7 +253,6 @@
       "phone": "Phone",
       "email": "Email",
       "notes": "Notes",
-      "close": "Close",
       "edit": "Edit"
     },
     "form": {

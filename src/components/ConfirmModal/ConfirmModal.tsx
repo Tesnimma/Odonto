@@ -72,7 +72,7 @@ function ConfirmModal({
             fullWidth={false}
             onClick={onConfirm}
             loading={loading}
-            loadingText="Deleting..."
+            loadingText={confirmText}
           >
             {confirmText}
           </CustomButton>
