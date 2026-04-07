@@ -79,7 +79,7 @@ function PatientForm({ patient, onSuccess, onCancel }: PatientFormProps) {
       }
       onSuccess();
     } catch (err) {
-      setServerError(getErrorMessage(err));
+      setServerError(t(getErrorMessage(err)));
     }
   };
 

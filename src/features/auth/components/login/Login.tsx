@@ -64,7 +64,7 @@ const onSubmit = async (data: LoginFormData) => {
     await login(data);
     navigate(ROUTES.DASHBOARD);
   } catch (err) {
-    setServerError(getErrorMessage(err));
+    setServerError(t(getErrorMessage(err)));
   } finally {
     setIsLoading(false);
   }

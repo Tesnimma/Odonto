@@ -73,7 +73,7 @@ function ResetPassword() {
       setSuccess(t("resetPassword.successMessage"));
       setTimeout(() => navigate(ROUTES.LOGIN), 2000);
     } catch (err) {
-      setServerError(getErrorMessage(err));
+      setServerError(t(getErrorMessage(err)));
     }
   };
 
