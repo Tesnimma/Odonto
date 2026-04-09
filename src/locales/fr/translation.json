@@ -219,6 +219,62 @@
     "logout": "Se déconnecter",
     "settings": "Paramètres"
   },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Gérez votre compte et vos préférences",
+    "tabs": {
+      "profile": "Profil",
+      "clinic": "Informations du cabinet",
+      "notifications": "Notifications",
+      "assistants": "Assistants"
+    },
+    "common": {
+      "notProvided": "Non renseigné",
+      "comingSoonTitle": "Bientôt disponible"
+    },
+    "roles": {
+      "dentist": "Dentiste",
+      "assistant": "Assistant"
+    },
+    "days": {
+      "monday": "Lundi",
+      "tuesday": "Mardi",
+      "wednesday": "Mercredi",
+      "thursday": "Jeudi",
+      "friday": "Vendredi",
+      "saturday": "Samedi",
+      "sunday": "Dimanche"
+    },
+    "profile": {
+      "title": "Informations du profil"
+    },
+    "clinic": {
+      "title": "Disponibilités du cabinet",
+      "slotDuration": "Durée du créneau",
+      "slotDurationOption": "{{minutes}} minutes",
+      "weeklyHoursTitle": "Horaires hebdomadaires",
+      "daysOffTitle": "Jours de repos",
+      "daysOffEmpty": "Aucun jour de repos sélectionné pour le moment.",
+      "available": "Réservable",
+      "dayOff": "Jour non travaillé",
+      "enabled": "Actif",
+      "disabled": "Inactif",
+      "start": "Heure de début",
+      "end": "Heure de fin",
+      "save": "Enregistrer les modifications",
+      "useDefaults": "Utiliser les horaires par défaut",
+      "summary_one": "{{count}} créneau de {{start}} à {{end}}, {{duration}} minutes chacun",
+      "summary_other": "{{count}} créneaux de {{start}} à {{end}}, {{duration}} minutes chacun",
+      "noAppointments": "Aucun rendez-vous ne sera proposé ce jour-là.",
+      "invalidRange": "L’heure de fin doit être postérieure à l’heure de début."
+    },
+    "notifications": {
+      "title": "Notifications"
+    },
+    "assistants": {
+      "title": "Assistants"
+    }
+  },
   "appointments": {
     "title": "Rendez-vous",
     "subtitle": "Gérez votre emploi du temps de rendez-vous",
@@ -260,6 +316,7 @@
       "editTitle": "Modifier le Rendez-vous",
       "patient": "Patient",
       "date": "Date",
+      "dateHelp": "Sélectionnez une date disponible dans le calendrier.",
       "time": "Heure",
       "status": "Statut",
       "notes": "Notes",
@@ -272,16 +329,17 @@
       "notesPlaceholder": "Détails supplémentaires ou instructions pour le rendez-vous",
       "noPatients": "Aucun patient sélectionné",
       "selectTime": "Sélectionnez une heure",
+      "noSlots": "Aucun créneau disponible pour cette journée",
+      "blockedDate": "Cette date est marquée comme jour de repos",
       "taken": "occupé"
     },
     "validation": {
       "patientRequired": "Veuillez sélectionner un patient",
       "dateRequired": "La date du rendez-vous est requise",
-      "noSundays": "Les rendez-vous ne sont pas disponibles les dimanches",
+      "unavailableDay": "Les rendez-vous ne sont pas disponibles pour le jour sélectionné",
       "timeRequired": "L'heure du rendez-vous est requise",
-      "timeHalfHour": "Les rendez-vous doivent commencer à l'heure ou à la demie heure",
       "notesMaxLength": "Les notes doivent contenir moins de 1000 caractères",
-      "workingHours": "Les rendez-vous doivent être programmés entre 08:00–18:00 (Lun–Ven) ou 08:00–13:00 (Sam)"
+      "unavailableTime": "Veuillez sélectionner un créneau disponible selon le planning du cabinet"
     },
     "viewList": "Liste",
     "viewCalendar": "Calendrier",

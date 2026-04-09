@@ -20,6 +20,8 @@ export const colors = {
   bgRed: "#fee2e2",
   bgBlue: "#dbeafe",
 
+  bgLight: "#f9fbff",
+
   white: "#ffffff",
   black: "#000000",
 

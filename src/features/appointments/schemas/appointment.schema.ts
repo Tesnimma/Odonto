@@ -1,33 +1,26 @@
 import { z } from "zod";
 import { APPOINTMENT_STATUSES } from "../../../config/enums/appointment.enums";
 
-function isWorkingDay(dateStr: string): boolean {
-  const day = new Date(dateStr).getDay();
-  return day !== 0;
-}
-
-function isWorkingHour(dateStr: string, timeStr: string): boolean {
-  const day = new Date(dateStr).getDay();
-  const [hours, minutes] = timeStr.split(":").map(Number);
-  const totalMinutes = hours * 60 + minutes;
-
-  if (day === 6) {
-    return totalMinutes >= 8 * 60 && totalMinutes < 13 * 60;
-  }
-  return totalMinutes >= 8 * 60 && totalMinutes < 18 * 60;
-}
-
 interface AppointmentSchemaMessages {
   patientRequired: string;
   dateRequired: string;
-  noSundays: string;
+  unavailableDay: string;
   timeRequired: string;
-  timeHalfHour: string;
   notesMaxLength: string;
-  workingHours: string;
+  unavailableTime: string;
 }
 
-export function createAppointmentSchema(messages: AppointmentSchemaMessages) {
+interface CreateAppointmentSchemaOptions {
+  messages: AppointmentSchemaMessages;
+  isDateBookable?: (date: string) => boolean;
+  isTimeAvailable?: (date: string, time: string) => boolean;
+}
+
+export function createAppointmentSchema({
+  messages,
+  isDateBookable,
+  isTimeAvailable,
+}: CreateAppointmentSchemaOptions) {
   return z
     .object({
       patient_id: z
@@ -38,20 +31,13 @@ export function createAppointmentSchema(messages: AppointmentSchemaMessages) {
       appointmentDate: z
         .string()
         .min(1, messages.dateRequired)
-        .refine((date) => isWorkingDay(date), {
-          message: messages.noSundays,
+        .refine((date) => (isDateBookable ? isDateBookable(date) : true), {
+          message: messages.unavailableDay,
         }),
 
       appointmentTime: z
         .string()
-        .min(1, messages.timeRequired)
-        .refine(
-          (time) => {
-            const [, minutes] = time.split(":").map(Number);
-            return minutes === 0 || minutes === 30;
-          },
-          { message: messages.timeHalfHour },
-        ),
+        .min(1, messages.timeRequired),
 
       status: z.enum(APPOINTMENT_STATUSES),
 
@@ -61,9 +47,12 @@ export function createAppointmentSchema(messages: AppointmentSchemaMessages) {
         .optional(),
     })
     .refine(
-      (data) => isWorkingHour(data.appointmentDate, data.appointmentTime),
+      (data) =>
+        isTimeAvailable
+          ? isTimeAvailable(data.appointmentDate, data.appointmentTime)
+          : true,
       {
-        message: messages.workingHours,
+        message: messages.unavailableTime,
         path: ["appointmentTime"],
       },
     );
