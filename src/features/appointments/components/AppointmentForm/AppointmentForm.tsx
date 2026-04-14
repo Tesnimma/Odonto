@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useEffect, useMemo, useState } from "react";
+import { useForm, Controller, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import {
@@ -9,7 +9,6 @@ import {
 import {
   useCreateAppointmentMutation,
   useGetAppointmentsByDateQuery,
-  useGetAvailableSlotsQuery,
   useUpdateAppointmentMutation,
 } from "../../../../redux/api/appointmentApi";
 import type {
@@ -33,6 +32,12 @@ import {
 import { APPOINTMENT_STATUSES } from "../../../../config/enums/appointment.enums";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
 import { encodeAppointmentPayload } from "../../../../utils/helpers/encodePayload";
+import { useAppSelector } from "../../../../redux/hooks";
+import {
+  generateAvailabilitySlots,
+  getAvailabilityForDate,
+  hasValidAvailabilityWindow,
+} from "../../../../utils/helpers/availability";
 
 interface AppointmentFormProps {
   appointment?: Appointment;
@@ -48,6 +53,14 @@ function AppointmentForm({
   const { t } = useTranslation();
   const [serverError, setServerError] = useState<string | null>(null);
   const isEditing = !!appointment;
+  const weeklySchedule = useAppSelector(
+    (state) => state.availability.weeklySchedule,
+  );
+  const slotDurationMinutes = useAppSelector(
+    (state) => state.availability.slotDurationMinutes,
+  );
+  const daysOff = useAppSelector((state) => state.availability.daysOff);
+  const daysOffSet = useMemo(() => new Set(daysOff), [daysOff]);
 
   const [createAppointment] = useCreateAppointmentMutation();
   const [updateAppointment] = useUpdateAppointmentMutation();
@@ -59,26 +72,144 @@ function AppointmentForm({
     ? appointment.appointmentDate.substring(11, 16)
     : "";
 
-  const schema = createAppointmentSchema({
-    patientRequired: t("appointments.validation.patientRequired"),
-    dateRequired: t("appointments.validation.dateRequired"),
-    noSundays: t("appointments.validation.noSundays"),
-    timeRequired: t("appointments.validation.timeRequired"),
-    timeHalfHour: t("appointments.validation.timeHalfHour"),
-    notesMaxLength: t("appointments.validation.notesMaxLength"),
-    workingHours: t("appointments.validation.workingHours"),
-  });
+  const isDateBookable = useMemo(
+    () => (date: string) => {
+      if (!date) {
+        return true;
+      }
+
+      if (appointment && date === existingDate) {
+        return true;
+      }
+
+      const dayAvailability = getAvailabilityForDate(weeklySchedule, date);
+      return (
+        dayAvailability.enabled &&
+        hasValidAvailabilityWindow(dayAvailability) &&
+        !daysOffSet.has(date)
+      );
+    },
+    [appointment, daysOffSet, existingDate, weeklySchedule],
+  );
+
+  const [selectedDate, setSelectedDate] = useState(existingDate);
+
+  const { data: appointmentsOnSelectedDate = [] } = useGetAppointmentsByDateQuery(
+    selectedDate,
+    { skip: !selectedDate },
+  );
+
+  const timeSlots = useMemo(() => {
+    if (!selectedDate) {
+      return [];
+    }
+
+    if (!isDateBookable(selectedDate)) {
+      return [];
+    }
+
+    const occupiedTimes = appointmentsOnSelectedDate
+      .filter((item) => item.id !== appointment?.id)
+      .map((item) => item.appointmentDate.substring(11, 16));
+
+    return generateAvailabilitySlots({
+      schedule: weeklySchedule,
+      slotDurationMinutes,
+      date: selectedDate,
+      occupiedTimes,
+    });
+  }, [
+    appointment?.id,
+    appointmentsOnSelectedDate,
+    selectedDate,
+    slotDurationMinutes,
+    weeklySchedule,
+    isDateBookable,
+  ]);
+
+  const displayedTimeSlots = useMemo(() => {
+    if (
+      appointment &&
+      selectedDate === existingDate &&
+      existingTime &&
+      !timeSlots.some((slot) => slot.time === existingTime)
+    ) {
+      return [{ time: existingTime, available: true }, ...timeSlots];
+    }
+
+    return timeSlots;
+  }, [appointment, existingDate, existingTime, selectedDate, timeSlots]);
+
+  const availableTimeValues = useMemo(
+    () =>
+      new Set(
+        displayedTimeSlots
+          .filter((slot) => slot.available)
+          .map((slot) => slot.time)
+          .concat(
+            appointment && selectedDate === existingDate && existingTime
+              ? [existingTime]
+              : [],
+          ),
+      ),
+    [appointment, displayedTimeSlots, existingDate, existingTime, selectedDate],
+  );
+
+  const schema = useMemo(
+    (): ReturnType<typeof createAppointmentSchema> =>
+      createAppointmentSchema({
+        messages: {
+          patientRequired: t("appointments.validation.patientRequired"),
+          dateRequired: t("appointments.validation.dateRequired"),
+          unavailableDay: t("appointments.validation.unavailableDay"),
+          timeRequired: t("appointments.validation.timeRequired"),
+          notesMaxLength: t("appointments.validation.notesMaxLength"),
+          unavailableTime: t("appointments.validation.unavailableTime"),
+        },
+        isDateBookable: (date) => {
+          return isDateBookable(date);
+        },
+        isTimeAvailable: (date, time) => {
+          if (!date || !time || !isDateBookable(date)) {
+            return true;
+          }
+
+          if (
+            appointment &&
+            date === existingDate &&
+            time === existingTime
+          ) {
+            return true;
+          }
+
+          return availableTimeValues.has(time);
+        },
+      }),
+    [
+      appointment,
+      availableTimeValues,
+      existingDate,
+      existingTime,
+      t,
+      isDateBookable,
+    ],
+  );
+
+  const resolver = useMemo(
+    () => zodResolver(schema) as Resolver<AppointmentFormData>,
+    [schema],
+  );
 
   const {
     register,
     handleSubmit,
     control,
-    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<AppointmentFormData>({
-    resolver: zodResolver(schema),
+    resolver,
     defaultValues: {
-      patient_id: appointment?.patientId ?? (undefined as unknown as number),
+      patient_id: appointment?.patientId,
       appointmentDate: existingDate,
       appointmentTime: existingTime,
       status: appointment?.status ?? "pending",
@@ -86,20 +217,23 @@ function AppointmentForm({
     },
   });
 
-  const appointmentDate = watch("appointmentDate");
+  useEffect(() => {
+    setSelectedDate(existingDate);
+  }, [existingDate]);
 
-  useGetAppointmentsByDateQuery(
-    appointmentDate,
-    { skip: !appointmentDate }
-  );
-
-
-  const { data: slotsData, isLoading: slotsLoading } =
-    useGetAvailableSlotsQuery(appointmentDate, {
-      skip: !appointmentDate,
-    });
-
-  const timeSlots = slotsData ?? [];
+  useEffect(() => {
+    if (selectedDate && !isDateBookable(selectedDate)) {
+      setSelectedDate("");
+      setValue("appointmentDate", "", {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+      setValue("appointmentTime", "", {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
+  }, [isDateBookable, selectedDate, setValue]);
 
   const onSubmit = async (data: AppointmentFormData) => {
     setServerError(null);
@@ -131,7 +265,7 @@ function AppointmentForm({
   };
 
   return (
-    <Form onSubmit={handleSubmit(onSubmit, (e) => console.log(e))}>
+    <Form onSubmit={handleSubmit(onSubmit)}>
       {serverError && <ErrorBanner>{serverError}</ErrorBanner>}
 
       <Section>
@@ -152,11 +286,37 @@ function AppointmentForm({
 
         {/* Date + Time */}
         <Row>
-          <FormField
-            label={t("appointments.form.date")}
-            type="date"
-            error={errors.appointmentDate?.message}
-            {...register("appointmentDate")}
+          <Controller
+            name="appointmentDate"
+            control={control}
+            render={({ field }) => (
+              <FormField
+                label={t("appointments.form.date")}
+                type="date"
+                error={errors.appointmentDate?.message}
+                name={field.name}
+                value={field.value ?? ""}
+                ref={field.ref}
+                onBlur={field.onBlur}
+                onChange={(event) => {
+                  const nextDate = event.target.value;
+
+                  if (nextDate && !isDateBookable(nextDate)) {
+                    return;
+                  }
+
+                  field.onChange(nextDate);
+                  setSelectedDate(nextDate);
+
+                  if (nextDate !== existingDate) {
+                    setValue("appointmentTime", "", {
+                      shouldDirty: true,
+                      shouldValidate: true,
+                    });
+                  }
+                }}
+              />
+            )}
           />
           <FormField
             as="select"
@@ -166,9 +326,11 @@ function AppointmentForm({
           >
             <option value="">{t("appointments.form.selectTime")}</option>
 
-            {slotsLoading && <option disabled>Loading...</option>}
+            {selectedDate && displayedTimeSlots.length === 0 && (
+              <option disabled>{t("appointments.form.noSlots")}</option>
+            )}
 
-            {timeSlots.map((slot) => (
+            {displayedTimeSlots.map((slot) => (
               <option
                 key={slot.time}
                 value={slot.time}

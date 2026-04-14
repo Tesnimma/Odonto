@@ -6,6 +6,7 @@ import "react-big-calendar/lib/css/react-big-calendar.css";
 import type { Appointment } from "../../../../types/appointment.types";
 import { CalendarWrapper } from "./AppointmentCalendar.styles";
 import { useTranslation } from "react-i18next";
+import { useAppSelector } from "../../../../redux/hooks";
 
 const locales = {
   "en-US": enUS,
@@ -38,13 +39,18 @@ function AppointmentCalendar({
   onSelectAppointment,
 }: AppointmentCalendarProps) {
   const { i18n } = useTranslation();
+  const slotDurationMinutes = useAppSelector(
+    (state) => state.availability.slotDurationMinutes,
+  );
   const [view, setView] = useState<View>("month");
   const [date, setDate] = useState(new Date());
   const events: CalendarEvent[] = useMemo(
     () =>
       appointments.map((a) => {
         const start = new Date(a.appointmentDate);
-        const end = new Date(start.getTime() + 30 * 60 * 1000); // 30 min default
+        const end = new Date(
+          start.getTime() + slotDurationMinutes * 60 * 1000,
+        );
         return {
           id: a.id,
           title: a.patient?.fullName ?? "Unknown",
@@ -53,7 +59,7 @@ function AppointmentCalendar({
           resource: a,
         };
       }),
-    [appointments],
+    [appointments, slotDurationMinutes],
   );
 
   const eventPropGetter = (event: CalendarEvent) => ({

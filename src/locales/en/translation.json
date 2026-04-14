@@ -222,6 +222,62 @@
     "logout": "Logout",
     "settings": "Settings"
   },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your account and preferences",
+    "tabs": {
+      "profile": "Profile",
+      "clinic": "Clinic Information",
+      "notifications": "Notifications",
+      "assistants": "Assistants"
+    },
+    "common": {
+      "notProvided": "Not provided",
+      "comingSoonTitle": "Coming soon"
+    },
+    "roles": {
+      "dentist": "Dentist",
+      "assistant": "Assistant"
+    },
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "profile": {
+      "title": "Profile Information"
+    },
+    "clinic": {
+      "title": "Clinic Availability",
+      "slotDuration": "Slot Duration",
+      "slotDurationOption": "{{minutes}} minutes",
+      "weeklyHoursTitle": "Weekly Working Hours",
+      "daysOffTitle": "Days Off",
+      "daysOffEmpty": "No days off selected yet.",
+      "available": "Bookable",
+      "dayOff": "Day off",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "start": "Start Time",
+      "end": "End Time",
+      "save": "Save Changes",
+      "useDefaults": "Use Default Hours",
+      "summary_one": "{{count}} slot from {{start}} to {{end}} at {{duration}} minutes each",
+      "summary_other": "{{count}} slots from {{start}} to {{end}} at {{duration}} minutes each",
+      "noAppointments": "No appointments will be offered on this day.",
+      "invalidRange": "End time must be later than start time."
+    },
+    "notifications": {
+      "title": "Notifications"
+    },
+    "assistants": {
+      "title": "Assistants"
+    }
+  },
   "appointments": {
     "title": "Appointments",
     "subtitle": "Manage your appointments schedule",
@@ -260,6 +316,7 @@
       "editTitle": "Edit Appointment",
       "patient": "Patient",
       "date": "Date",
+      "dateHelp": "Select an available date from the calendar.",
       "time": "Time",
       "status": "Status",
       "notes": "Notes",
@@ -272,16 +329,17 @@
       "notesPlaceholder": "Additional details or instructions for the appointment",
       "noPatients": "No patient selected",
       "selectTime": "Select a time",
+      "noSlots": "No available slots for this day",
+      "blockedDate": "This date is marked as a day off",
       "taken": "taken"
     },
     "validation": {
       "patientRequired": "Please select a patient",
       "dateRequired": "Appointment date is required",
-      "noSundays": "Appointments are not available on Sundays",
+      "unavailableDay": "Appointments are not available on the selected day",
       "timeRequired": "Appointment time is required",
-      "timeHalfHour": "Appointments must start on the hour or half hour",
       "notesMaxLength": "Notes must be less than 1000 characters",
-      "workingHours": "Appointments must be between 08:00–18:00 (Mon–Fri) or 08:00–13:00 (Sat)"
+      "unavailableTime": "Please select an available time slot from the clinic schedule"
     },
     "viewList": "List",
     "viewCalendar": "Calendar",
