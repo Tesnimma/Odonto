@@ -21,6 +21,18 @@ export interface LoginData {
     rememberMe?: boolean;
 }
 
+export interface UpdateProfileData {
+    firstName: string;
+    lastName: string;
+    email: string;
+}
+
+export interface ChangePasswordData {
+    currentPassword: string;
+    newPassword: string;
+    confirmNewPassword: string;
+}
+
 export interface AuthResponse {
     status: boolean;
     message: string;

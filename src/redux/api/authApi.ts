@@ -1,11 +1,19 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
 import { ENDPOINTS } from "../../config/constants/endpoints";
-import type { User, LoginData, RegisterData, AuthResponse } from "../../types/auth.types";
+import type {
+  AuthResponse,
+  ChangePasswordData,
+  LoginData,
+  RegisterData,
+  UpdateProfileData,
+  User,
+} from "../../types/auth.types";
 
 export const authApi = createApi({
   reducerPath: "authApi",
   baseQuery: baseQueryWithReauth,
+  tagTypes: ["User"],
   endpoints: (builder) => ({
     login: builder.mutation<AuthResponse, LoginData>({
       query: (credentials) => ({
@@ -41,17 +49,39 @@ export const authApi = createApi({
         body: data,
       }),
     }),
+    updateProfile: builder.mutation<unknown, UpdateProfileData>({
+      invalidatesTags: ["User"],
+      query: (data) => ({
+        url: ENDPOINTS.AUTH.UPDATE_PROFILE,
+        method: "PUT",
+        body: data,
+      }),
+    }),
+    changePassword: builder.mutation<unknown, ChangePasswordData>({
+      query: (data) => ({
+        url: ENDPOINTS.AUTH.CHANGE_PASSWORD,
+        method: "POST",
+        body: {
+          current_password: data.currentPassword,
+          password: data.newPassword,
+          password_confirmation: data.confirmNewPassword,
+        },
+      }),
+    }),
     getUser: builder.query<User, void>({
       query: () => ({ url: ENDPOINTS.USER.GET, method: "GET" }),
+      providesTags: ["User"],
     }),
   }),
 });
 
 export const {
+  useChangePasswordMutation,
   useLoginMutation,
   useLogoutMutation,
   useRegisterMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
+  useUpdateProfileMutation,
   useGetUserQuery,
 } = authApi;

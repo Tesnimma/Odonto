@@ -130,9 +130,14 @@
     "invalidLink": "Invalid or missing reset link."
   },
   "validation": {
+    "firstNameRequired": "First name is required",
+    "lastNameRequired": "Last name is required",
     "emailRequired": "This field is required",
+    "emailInvalid": "Please enter a valid email address",
     "invalidEmail": "Please enter a valid email address",
-    "passwordMinLength": "Password must be at least 6 characters",
+    "passwordRequired": "Password is required",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordMinLength": "Password must be at least 8 characters",
     "passwordsMustMatch": "Passwords must match"
   },
   "patients": {
@@ -249,7 +254,24 @@
       "sunday": "Sunday"
     },
     "profile": {
-      "title": "Profile Information"
+      "title": "Profile Information",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "save": "Save Changes",
+      "saving": "Saving...",
+      "profileSaved": "Profile information updated successfully.",
+      "passwordTitle": "Change Password",
+      "passwordHint": "Use a strong password with at least 8 characters.",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password",
+      "updatePassword": "Update Password",
+      "updatingPassword": "Updating...",
+      "passwordUpdated": "Password updated successfully.",
+      "toggleCurrentPassword": "Toggle current password visibility",
+      "toggleNewPassword": "Toggle new password visibility",
+      "toggleConfirmPassword": "Toggle confirm password visibility"
     },
     "clinic": {
       "title": "Clinic Availability",

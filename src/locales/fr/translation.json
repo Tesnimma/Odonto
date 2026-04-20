@@ -127,9 +127,14 @@
     "failed": "Échec de la réinitialisation du mot de passe"
   },
   "validation": {
+    "firstNameRequired": "Le prenom est obligatoire",
+    "lastNameRequired": "Le nom est obligatoire",
     "emailRequired": "Ce champ est obligatoire",
+    "emailInvalid": "Veuillez entrer une adresse email valide",
     "invalidEmail": "Veuillez entrer une adresse email valide",
-    "passwordMinLength": "Le mot de passe doit avoir au moins 6 caractères",
+    "passwordRequired": "Le mot de passe est obligatoire",
+    "confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
+    "passwordMinLength": "Le mot de passe doit avoir au moins 8 caractères",
     "passwordsMustMatch": "Les mots de passe doivent correspondre"
   },
   "patients": {
@@ -246,7 +251,24 @@
       "sunday": "Dimanche"
     },
     "profile": {
-      "title": "Informations du profil"
+      "title": "Informations du profil",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Email",
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement...",
+      "profileSaved": "Les informations du profil ont été mises à jour.",
+      "passwordTitle": "Changer le mot de passe",
+      "passwordHint": "Utilisez un mot de passe fort d'au moins 8 caractères.",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmNewPassword": "Confirmer le nouveau mot de passe",
+      "updatePassword": "Mettre à jour le mot de passe",
+      "updatingPassword": "Mise à jour...",
+      "passwordUpdated": "Mot de passe mis à jour avec succès.",
+      "toggleCurrentPassword": "Afficher ou masquer le mot de passe actuel",
+      "toggleNewPassword": "Afficher ou masquer le nouveau mot de passe",
+      "toggleConfirmPassword": "Afficher ou masquer la confirmation du mot de passe"
     },
     "clinic": {
       "title": "Disponibilités du cabinet",

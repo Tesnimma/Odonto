@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Bell, Building2, UserRound, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ClinicSettings from "../../components/ClinicSettings/ClinicSettings";
+import ProfileSettings from "../../components/ProfileSettings/ProfileSettings";
 import useAvailabilityDraft from "../../hooks/useAvailabilityDraft";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import { ClinicSectionTitle } from "../../components/ClinicSettings/ClinicSettings.styles";
@@ -17,7 +18,7 @@ type SettingsTab = "profile" | "clinic" | "notifications" | "assistants";
 function SettingsPage() {
   const { t } = useTranslation();
   const availabilityDraft = useAvailabilityDraft();
-  const [activeTab, setActiveTab] = useState<SettingsTab>("clinic");
+  const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
 
   const tabItems = [
     {
@@ -63,10 +64,10 @@ function SettingsPage() {
         ))}
       </Tabs>
 
-      <ContentCard>
-        {activeTab === "clinic" ? (
-          <ClinicSettings {...availabilityDraft} />
-        ) : (
+      <ContentCard $plain={activeTab === "profile"}>
+        {activeTab === "profile" && <ProfileSettings />}
+        {activeTab === "clinic" && <ClinicSettings {...availabilityDraft} />}
+        {activeTab !== "profile" && activeTab !== "clinic" && (
           <ClinicSectionTitle>{t(`settings.${activeTab}.title`)}</ClinicSectionTitle>
         )}
       </ContentCard>

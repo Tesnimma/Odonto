@@ -6,6 +6,8 @@ export const ENDPOINTS = {
     REGISTER: "/auth/register",
     FORGOT_PASSWORD: "/auth/forgot-password",
     RESET_PASSWORD: "/auth/reset-password",
+    CHANGE_PASSWORD: "/auth/change-password",
+    UPDATE_PROFILE: "/auth/profile",
   },
   USER: {
     GET: "/user",
