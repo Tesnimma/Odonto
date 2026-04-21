@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Settings, LogOut } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { capitalize } from "../../../../utils/strings";
+import { capitalize, getDisplayName } from "../../../../utils/strings";
 import { ROUTES, DASHBOARD_ROUTES } from "../../../../config/constants/routes";
 import {
   Wrapper,
@@ -37,7 +37,7 @@ function UserDropdown({
   const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
 
-  const displayName = `Dr. ${firstName ?? ""} ${lastName ?? ""}`.trim();
+  const displayName = getDisplayName(firstName, lastName, role);
   const roleLabel = capitalize(role);
 
   // Close on outside click

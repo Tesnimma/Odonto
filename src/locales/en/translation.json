@@ -297,7 +297,35 @@
       "title": "Notifications"
     },
     "assistants": {
-      "title": "Assistants"
+      "title": "Assistants",
+      "manageTitle": "Manage Assistants",
+      "add": "Add Assistant",
+      "addModalTitle": "Add Assistant",
+      "editModalTitle": "Edit Assistant",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "create": "Create Assistant",
+      "creating": "Creating Assistant...",
+      "save": "Save Changes",
+      "edit": "Edit",
+      "remove": "Remove",
+      "cancel": "Cancel",
+      "empty": "No assistants added yet",
+      "emailTaken": "This email is already used by another assistant.",
+      "added": "Assistant added successfully.",
+      "updated": "Assistant updated successfully.",
+      "deleted": "Assistant removed successfully.",
+      "createFailed": "Failed to create assistant. Please try again.",
+      "deleteTitle": "Remove Assistant",
+      "deleteMessage": "Are you sure you want to remove {{name}}?",
+      "deleteConfirm": "Remove",
+      "dentistOnly": "Only dentist accounts can manage assistants.",
+      "passwordEditHint": "Leave the password blank to keep the current one.",
+      "togglePassword": "Toggle assistant password visibility",
+      "editAssistant": "Edit {{name}}",
+      "removeAssistant": "Remove {{name}}"
     }
   },
   "appointments": {

@@ -294,7 +294,35 @@
       "title": "Notifications"
     },
     "assistants": {
-      "title": "Assistants"
+      "title": "Assistants",
+      "manageTitle": "Gérer les assistants",
+      "add": "Ajouter un assistant",
+      "addModalTitle": "Ajouter un assistant",
+      "editModalTitle": "Modifier l'assistant",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Email",
+      "password": "Mot de passe",
+      "create": "Créer l'assistant",
+      "creating": "Création de l'assistant...",
+      "save": "Enregistrer les modifications",
+      "edit": "Modifier",
+      "remove": "Supprimer",
+      "cancel": "Annuler",
+      "empty": "Aucun assistant ajouté pour le moment",
+      "emailTaken": "Cet email est déjà utilisé par un autre assistant.",
+      "added": "Assistant ajouté avec succès.",
+      "updated": "Assistant mis à jour avec succès.",
+      "deleted": "Assistant supprimé avec succès.",
+      "createFailed": "Échec de la création de l'assistant. Veuillez réessayer.",
+      "deleteTitle": "Supprimer l'assistant",
+      "deleteMessage": "Voulez-vous vraiment supprimer {{name}} ?",
+      "deleteConfirm": "Supprimer",
+      "dentistOnly": "Seuls les comptes dentistes peuvent gérer les assistants.",
+      "passwordEditHint": "Laissez le mot de passe vide pour conserver l'actuel.",
+      "togglePassword": "Afficher ou masquer le mot de passe de l'assistant",
+      "editAssistant": "Modifier {{name}}",
+      "removeAssistant": "Supprimer {{name}}"
     }
   },
   "appointments": {

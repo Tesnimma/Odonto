@@ -18,7 +18,7 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   login: (data: LoginData) => Promise<void>;
-  register: (userData: RegisterData) => Promise<void>;
+  register: (userData: RegisterData) => Promise<User>;
   logout: () => Promise<void>;
 }
 
@@ -61,6 +61,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const response = await registerMutation(userData).unwrap();
     localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.access_token);
     setUser(response.data.user);
+    return response.data.user;
   };
 
   const logout = async () => {
