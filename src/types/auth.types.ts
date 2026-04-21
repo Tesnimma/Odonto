@@ -52,19 +52,3 @@ export interface AuthResponse {
     expires_in: number;
   };
 }
-
-export interface AssistantCreateResponse {
-  status: boolean;
-  message: string;
-  data: {
-    user: User;
-  };
-}
-export type AssistantRecord = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  createdAt: string;
-  updatedAt: string;
-};

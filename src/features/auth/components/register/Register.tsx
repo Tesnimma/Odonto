@@ -11,7 +11,6 @@ import { useTranslation } from "react-i18next";
 import CustomInput from "../../../../components/CustomInput/CustomInput";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import RadioGroup from "../../../../components/RadioGroup/RadioGroup";
-import { STORAGE_KEYS } from "../../../../config/constants/storageKeys";
 import {
   Container,
   ErrorMessage,
@@ -32,19 +31,6 @@ type RegisterFormData = RegisterData & {
   hasAssistant: boolean;
 };
 
-type AssistantSettingsRecord = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  createdAt: string;
-  updatedAt: string;
-  hasPassword: boolean;
-};
-
-const createAssistantId = () =>
-  `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-
 const normalizeAssistant = (
   assistant: AssistantRegistrationData,
 ): AssistantRegistrationData => ({
@@ -53,50 +39,6 @@ const normalizeAssistant = (
   email: assistant.email.trim().toLowerCase(),
   password: assistant.password,
 });
-
-const createAssistantSettingsRecord = (
-  assistant: AssistantRegistrationData,
-): AssistantSettingsRecord => {
-  const now = new Date().toISOString();
-
-  return {
-    id: createAssistantId(),
-    firstName: assistant.firstName,
-    lastName: assistant.lastName,
-    email: assistant.email,
-    createdAt: now,
-    updatedAt: now,
-    hasPassword: assistant.password.length > 0,
-  };
-};
-
-const saveAssistantToSettings = (
-  dentistId: number,
-  assistant: AssistantRegistrationData,
-) => {
-  const storageKey = `${STORAGE_KEYS.ASSISTANTS}_${dentistId}`;
-  const assistantRecord = createAssistantSettingsRecord(assistant);
-
-  try {
-    const savedAssistants = localStorage.getItem(storageKey);
-    const parsedAssistants = savedAssistants
-      ? (JSON.parse(savedAssistants) as AssistantSettingsRecord[])
-      : [];
-
-    const assistants = Array.isArray(parsedAssistants) ? parsedAssistants : [];
-    const nextAssistants = [
-      assistantRecord,
-      ...assistants.filter(
-        (savedAssistant) =>
-          savedAssistant.email.toLowerCase() !== assistant.email.toLowerCase(),
-      ),
-    ];
-
-    localStorage.setItem(storageKey, JSON.stringify(nextAssistants));
-  } catch {
-    localStorage.setItem(storageKey, JSON.stringify([assistantRecord]));
-  }
-};
 
 function Register() {
   const [serverError, setServerError] = useState<string>("");
@@ -153,11 +95,7 @@ function Register() {
         ...(normalizedAssistant && { assistant: normalizedAssistant }),
       };
 
-      const createdUser = await registerUser(payload);
-
-      if (normalizedAssistant) {
-        saveAssistantToSettings(createdUser.id, normalizedAssistant);
-      }
+      await registerUser(payload);
 
       navigate(ROUTES.DASHBOARD);
     } catch (err: any) {

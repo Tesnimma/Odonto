@@ -2,9 +2,6 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
 import { ENDPOINTS } from "../../config/constants/endpoints";
 import type {
-  AssistantCreateResponse,
-  AssistantRecord,
-  AssistantRegistrationData,
   AuthResponse,
   ChangePasswordData,
   LoginData,
@@ -12,6 +9,11 @@ import type {
   UpdateProfileData,
   User,
 } from "../../types/auth.types";
+import type {
+  Assistant,
+  AssistantData,
+  AssistantResponse,
+} from "../../types/assistant.types";
 
 export const authApi = createApi({
   reducerPath: "authApi",
@@ -45,14 +47,25 @@ export const authApi = createApi({
         body: data,
       }),
     }),
-    resetPassword: builder.mutation<void, unknown>({
+    resetPassword: builder.mutation<
+      void,
+      {
+        token: string;
+        email: string;
+        password: string;
+        password_confirmation: string;
+      }
+    >({
       query: (data) => ({
         url: ENDPOINTS.AUTH.RESET_PASSWORD,
         method: "POST",
         body: data,
       }),
     }),
-    updateProfile: builder.mutation<unknown, UpdateProfileData>({
+    updateProfile: builder.mutation<
+      { status: boolean; message: string },
+      UpdateProfileData
+    >({
       invalidatesTags: ["User"],
       query: (data) => ({
         url: ENDPOINTS.AUTH.UPDATE_PROFILE,
@@ -60,7 +73,10 @@ export const authApi = createApi({
         body: data,
       }),
     }),
-    changePassword: builder.mutation<unknown, ChangePasswordData>({
+    changePassword: builder.mutation<
+      { status: boolean; message: string },
+      ChangePasswordData
+    >({
       query: (data) => ({
         url: ENDPOINTS.AUTH.CHANGE_PASSWORD,
         method: "POST",
@@ -75,10 +91,7 @@ export const authApi = createApi({
       query: () => ({ url: ENDPOINTS.USER.GET, method: "GET" }),
       providesTags: ["User"],
     }),
-    createAssistant: builder.mutation<
-      AssistantCreateResponse,
-      AssistantRegistrationData
-    >({
+    createAssistant: builder.mutation<AssistantResponse, AssistantData>({
       query: (data) => ({
         url: ENDPOINTS.ASSISTANTS.CREATE,
         method: "POST",
@@ -86,12 +99,12 @@ export const authApi = createApi({
       }),
       invalidatesTags: ["Assistants"],
     }),
-    listAssistants: builder.query<AssistantRecord[], void>({
+    listAssistants: builder.query<Assistant[], void>({
       query: () => ({
         url: ENDPOINTS.ASSISTANTS.LIST,
         method: "GET",
       }),
-      transformResponse: (response: any) => {
+      transformResponse: (response: { data: Assistant[] } | Assistant[]) => {
         return Array.isArray(response) ? response : response.data || [];
       },
       providesTags: ["Assistants"],
@@ -107,8 +120,8 @@ export const authApi = createApi({
       invalidatesTags: ["Assistants"],
     }),
     updateAssistant: builder.mutation<
-      AssistantRecord,
-      { id: string } & Partial<AssistantRegistrationData>
+      Assistant,
+      { id: string } & Partial<AssistantData>
     >({
       query: ({ id, ...data }) => ({
         url: ENDPOINTS.ASSISTANTS.UPDATE(id),

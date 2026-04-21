@@ -33,13 +33,10 @@ export const LockedState = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 220px;
-  border: 1px solid ${colors.gray200};
-  border-radius: 18px;
+  min-height: 300px;
   color: ${colors.textGray};
-  font-size: ${typography.fontSize.base};
+  font-size: ${typography.fontSize.sm};
   text-align: center;
-  padding: 24px;
 `;
 
 export const AssistantList = styled.div`
