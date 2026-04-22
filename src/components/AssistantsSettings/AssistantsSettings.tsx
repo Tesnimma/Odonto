@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Eye, EyeOff, Pencil, Plus, Trash2, UserRoundPlus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import type { Assistant } from "../../types/assistant.types";
 import ConfirmModal from "../ConfirmModal/ConfirmModal";
 import CustomButton from "../CustomButton/CustomButton";
 import CustomInput from "../CustomInput/CustomInput";
@@ -13,7 +14,6 @@ import {
   useCreateAssistantMutation,
   useUpdateAssistantMutation,
 } from "../../redux/api/authApi";
-import type { AssistantRecord } from "../../types/auth.types";
 import {
   ActionIconButton,
   AssistantActions,
@@ -63,9 +63,9 @@ function AssistantsSettings() {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingAssistant, setEditingAssistant] =
-    useState<AssistantRecord | null>(null);
+    useState<Assistant | null>(null);
   const [assistantToDelete, setAssistantToDelete] =
-    useState<AssistantRecord | null>(null);
+    useState<Assistant | null>(null);
   const [status, setStatus] = useState<{
     tone: "success" | "error";
     message: string;
@@ -89,7 +89,7 @@ function AssistantsSettings() {
     setIsModalOpen(true);
   };
 
-  const handleEditAssistant = (assistant: AssistantRecord) => {
+  const handleEditAssistant = (assistant: Assistant) => {
     setStatus(null);
     setEditingAssistant(assistant);
     setShowPassword(false);
@@ -145,7 +145,6 @@ function AssistantsSettings() {
           lastName: trimmedLastName,
           email: normalizedEmail,
           password: trimmedPassword,
-          password_confirmation: trimmedPassword,
         }).unwrap();
         setStatus({ tone: "success", message: t("settings.assistants.added") });
       }
