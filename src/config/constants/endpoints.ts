@@ -6,6 +6,8 @@ export const ENDPOINTS = {
     REGISTER: "/auth/register",
     FORGOT_PASSWORD: "/auth/forgot-password",
     RESET_PASSWORD: "/auth/reset-password",
+    CHANGE_PASSWORD: "/auth/change-password",
+    UPDATE_PROFILE: "/auth/profile",
   },
   USER: {
     GET: "/user",
@@ -30,5 +32,11 @@ export const ENDPOINTS = {
     CREATE: "/radiographs",
     GET: (id: number) => `/radiographs/${id}`,
     DELETE: (id: number) => `/radiographs/${id}`,
+  },
+  ASSISTANTS: {
+    CREATE: "/auth/assistants",
+    LIST: "/auth/assistants",
+    DELETE: (id: string) => `/auth/assistants/${id}`,
+    UPDATE: (id: string) => `/auth/assistants/${id}`,
   },
 } as const;

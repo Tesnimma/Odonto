@@ -130,9 +130,14 @@
     "invalidLink": "Invalid or missing reset link."
   },
   "validation": {
+    "firstNameRequired": "First name is required",
+    "lastNameRequired": "Last name is required",
     "emailRequired": "This field is required",
+    "emailInvalid": "Please enter a valid email address",
     "invalidEmail": "Please enter a valid email address",
-    "passwordMinLength": "Password must be at least 6 characters",
+    "passwordRequired": "Password is required",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordMinLength": "Password must be at least 8 characters",
     "passwordsMustMatch": "Passwords must match"
   },
   "patients": {
@@ -249,7 +254,24 @@
       "sunday": "Sunday"
     },
     "profile": {
-      "title": "Profile Information"
+      "title": "Profile Information",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "save": "Save Changes",
+      "saving": "Saving...",
+      "profileSaved": "Profile information updated successfully.",
+      "passwordTitle": "Change Password",
+      "passwordHint": "Use a strong password with at least 8 characters.",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password",
+      "updatePassword": "Update Password",
+      "updatingPassword": "Updating...",
+      "passwordUpdated": "Password updated successfully.",
+      "toggleCurrentPassword": "Toggle current password visibility",
+      "toggleNewPassword": "Toggle new password visibility",
+      "toggleConfirmPassword": "Toggle confirm password visibility"
     },
     "clinic": {
       "title": "Clinic Availability",
@@ -275,7 +297,35 @@
       "title": "Notifications"
     },
     "assistants": {
-      "title": "Assistants"
+      "title": "Assistants",
+      "manageTitle": "Manage Assistants",
+      "add": "Add Assistant",
+      "addModalTitle": "Add Assistant",
+      "editModalTitle": "Edit Assistant",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "create": "Create Assistant",
+      "creating": "Creating Assistant...",
+      "save": "Save Changes",
+      "edit": "Edit",
+      "remove": "Remove",
+      "cancel": "Cancel",
+      "empty": "No assistants added yet",
+      "emailTaken": "This email is already used by another assistant.",
+      "added": "Assistant added successfully.",
+      "updated": "Assistant updated successfully.",
+      "deleted": "Assistant removed successfully.",
+      "createFailed": "Failed to create assistant. Please try again.",
+      "deleteTitle": "Remove Assistant",
+      "deleteMessage": "Are you sure you want to remove {{name}}?",
+      "deleteConfirm": "Remove",
+      "dentistOnly": "Only dentist accounts can manage assistants.",
+      "passwordEditHint": "Leave the password blank to keep the current one.",
+      "togglePassword": "Toggle assistant password visibility",
+      "editAssistant": "Edit {{name}}",
+      "removeAssistant": "Remove {{name}}"
     }
   },
   "appointments": {

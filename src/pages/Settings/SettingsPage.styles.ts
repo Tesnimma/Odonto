@@ -45,14 +45,14 @@ export const TabButton = styled.button<{ $active: boolean }>`
   }
 `;
 
-export const ContentCard = styled.section`
-  padding: 30px;
-  border-radius: 24px;
-  border: 1px solid ${colors.gray200};
-  background: ${colors.white};
-  min-height: 400px;
+export const ContentCard = styled.section<{ $plain?: boolean }>`
+  padding: ${({ $plain }) => ($plain ? "0" : "30px")};
+  border-radius: ${({ $plain }) => ($plain ? "0" : "24px")};
+  border: ${({ $plain }) => ($plain ? "none" : `1px solid ${colors.gray200}`)};
+  background: ${({ $plain }) => ($plain ? "transparent" : colors.white)};
+  min-height: ${({ $plain }) => ($plain ? "auto" : "400px")};
 
   @media (max-width: 768px) {
-    padding: 22px;
+    padding: ${({ $plain }) => ($plain ? "0" : "22px")};
   }
 `;

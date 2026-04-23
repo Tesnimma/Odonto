@@ -2,7 +2,10 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
 import { useAuth } from "../../../../context/AuthContext";
-import type { RegisterData } from "../../../../types/auth.types";
+import type {
+  AssistantRegistrationData,
+  RegisterData,
+} from "../../../../types/auth.types";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { useTranslation } from "react-i18next";
 import CustomInput from "../../../../components/CustomInput/CustomInput";
@@ -22,19 +25,20 @@ import {
 } from "../../../../components/Form.styles";
 import { AssistantTitle, Row, Card } from "./Register.styles";
 import { ROUTES } from "../../../../config/constants/routes";
-
-type AssistantData = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-};
+import { toTitleCase } from "../../../../utils/strings";
 
 type RegisterFormData = RegisterData & {
-  password_confirmation: string;
   hasAssistant: boolean;
-  assistant?: AssistantData;
 };
+
+const normalizeAssistant = (
+  assistant: AssistantRegistrationData,
+): AssistantRegistrationData => ({
+  firstName: toTitleCase(assistant.firstName),
+  lastName: toTitleCase(assistant.lastName),
+  email: assistant.email.trim().toLowerCase(),
+  password: assistant.password,
+});
 
 function Register() {
   const [serverError, setServerError] = useState<string>("");
@@ -76,17 +80,23 @@ function Register() {
   const onSubmit = async (data: RegisterFormData) => {
     setServerError("");
     try {
-      const payload: RegisterData & { assistant?: AssistantData } = {
-        firstName: data.firstName,
-        lastName: data.lastName,
-        email: data.email,
+      const normalizedAssistant =
+        data.hasAssistant && data.assistant
+          ? normalizeAssistant(data.assistant)
+          : undefined;
+
+      const payload: RegisterData = {
+        firstName: toTitleCase(data.firstName),
+        lastName: toTitleCase(data.lastName),
+        email: data.email.trim().toLowerCase(),
         password: data.password,
         password_confirmation: data.password_confirmation,
         role: data.role,
-        ...(data.hasAssistant && { assistant: data.assistant }),
+        ...(normalizedAssistant && { assistant: normalizedAssistant }),
       };
 
       await registerUser(payload);
+
       navigate(ROUTES.DASHBOARD);
     } catch (err: any) {
       setServerError(
