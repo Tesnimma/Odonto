@@ -7,7 +7,7 @@
   "errors": {
     "network": "Network error. Please check your connection.",
     "validation": "Please check your input and try again.",
-    "unauthorized": "You are not authorized to perform this action.",
+    "unauthorized": "Invalid email or password.",
     "server": "Server error. Please try again later.",
     "default": "Something went wrong. Please try again."
   },
@@ -163,11 +163,13 @@
       "allergies": "Allergies",
       "actions": "Actions",
       "editPatient": "Edit {{name}}",
-      "deletePatient": "Delete {{name}}"
+      "deletePatient": "Delete {{name}}",
+      "report": "Report"
     },
     "detail": {
       "tabOverview": "Overview",
       "tabRadiographs": "Radiographs",
+      "tabDiagnosis": "Diagnosis",
       "fullName": "Full Name",
       "dateOfBirth": "Date of Birth",
       "yearsOld": "years old",
@@ -332,6 +334,7 @@
     "title": "Appointments",
     "subtitle": "Manage your appointments schedule",
     "addNew": "New Appointment",
+    "searchPlaceholder": "Search appointments...",
     "status": {
       "pending": "Pending",
       "confirmed": "Confirmed",
@@ -366,7 +369,7 @@
       "editTitle": "Edit Appointment",
       "patient": "Patient",
       "date": "Date",
-      "dateHelp": "Select an available date from the calendar.",
+      "selectDate": "Select date",
       "time": "Time",
       "status": "Status",
       "notes": "Notes",
@@ -400,5 +403,87 @@
     "deleteMessage": "Are you sure you want to delete this appointment?",
     "deleteConfirm": "Delete",
     "deleteCancel": "Cancel"
+  },
+  "diagnosis": {
+    "processingMessage": "AI model is analyzing the radiograph, this may take a few seconds...",
+    "completedMessage": "AI Analysis completed!",
+    "findingsDetected": "{{count}} findings detected",
+    "severity": {
+      "urgent": "Urgent",
+      "moderate": "Moderate",
+      "watch": "Watch"
+    },
+    "findingsList": {
+      "title": "AI Findings",
+      "empty": "No findings detected"
+    },
+    "validation": {
+      "title": "Validate: {{name}}",
+      "feedbackTitle": "Dentist Feedback (optional)",
+      "confirm": "Confirm",
+      "reject": "Reject",
+      "confirmFinding": "Confirm finding: {{name}}",
+      "rejectFinding": "Reject finding: {{name}}",
+      "notesLabel": "Dentist notes (optional)",
+      "notesPlaceholder": "Add clinical observation..."
+    },
+    "viewer": {
+      "placeholder": "Radiograph placeholder - [No image uploaded]",
+      "imageAlt": "X-ray",
+      "legend": {
+        "urgent": "Urgent severity",
+        "moderate": "Moderate severity",
+        "watch": "Watch severity"
+      }
+    },
+    "report": {
+      "title": "Diagnostic Report",
+      "status": {
+        "generated": "Report generated successfully",
+        "pending": "Pending diagnosis",
+        "validatedProgress": "{{validated}}/{{total}} findings validated",
+        "ready": "All findings validated - ready"
+      },
+      "summary": {
+        "generated": "Report is ready for download. Review the findings below and share with the patient.",
+        "pending": "Validate AI findings to enable report generation.",
+        "inProgress": "Continue validating findings to complete the diagnosis."
+      },
+      "actions": {
+        "generating": "Generating...",
+        "generated": "Report Generated",
+        "generate": "Generate Report",
+        "download": "Download PDF Report"
+      },
+      "sections": {
+        "confirmed": "Confirmed Findings",
+        "rejected": "Rejected Findings",
+        "feedback": "Dentist Feedback"
+      },
+      "confidence": "{{value}}% confidence",
+      "downloadingMessage": "Downloading PDF report..."
+    },
+    "findings": {
+      "deepCaries": {
+        "name": "Deep Caries",
+        "tooth": "Tooth #16 (Upper Right Molar)",
+        "description": "Radiodensity loss suggesting deep carious lesion approaching pulp chamber."
+      },
+      "periapicalLesion": {
+        "name": "Periapical Lesion",
+        "tooth": "Tooth #47 (Lower Right Molar)",
+        "description": "Periapical radiolucency consistent with chronic apical periodontitis."
+      },
+      "boneResorption": {
+        "name": "Bone Resorption",
+        "tooth": "Tooth #26 (Upper Left Molar)",
+        "description": "Horizontal alveolar bone loss of about 2-3 mm, with possible periodontal involvement."
+      },
+      "supragingivalCalculus": {
+        "name": "Supragingival Calculus",
+        "tooth": "Teeth #31-41 (Lower Front)",
+        "description": "Dense radiopaque deposits consistent with mineralized calculus accumulation."
+      }
+    }
   }
 }
