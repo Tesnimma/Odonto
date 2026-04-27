@@ -45,7 +45,7 @@ export const Footer = styled.div`
 `;
 
 export const ErrorBanner = styled.div`
-  background: #fef2f2;
+  background: ${colors.white};
   color: ${colors.error};
   padding: 12px 16px;
   border-radius: 8px;

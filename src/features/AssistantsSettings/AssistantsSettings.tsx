@@ -3,10 +3,7 @@ import { Eye, EyeOff, Pencil, Plus, Trash2, UserRoundPlus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { Assistant } from "../../types/assistant.types";
-import ConfirmModal from "../ConfirmModal/ConfirmModal";
-import CustomButton from "../CustomButton/CustomButton";
-import CustomInput from "../CustomInput/CustomInput";
-import Modal from "../Modal/Modal";
+
 import { useAuth } from "../../context/AuthContext";
 import {
   useListAssistantsQuery,
@@ -35,6 +32,10 @@ import {
   StatusText,
   Title,
 } from "./AssistantsSettings.styles";
+import CustomButton from "../../components/CustomButton/CustomButton";
+import CustomInput from "../../components/CustomInput/CustomInput";
+import Modal from "../../components/Modal/Modal";
+import ConfirmModal from "../../components/ConfirmModal/ConfirmModal";
 
 type AssistantFormData = {
   firstName: string;

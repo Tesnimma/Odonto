@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, FileText, Download } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ConfirmModal from "../../../../components/ConfirmModal/ConfirmModal";
@@ -11,6 +11,7 @@ import {
   IconButton,
   NotesText,
   PrimaryText,
+  ReportIconGroup,
   SecondaryText,
   Table,
   TableWrapper,
@@ -58,6 +59,7 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
               <TTitle>{t("patients.table.age")}</TTitle>
               <TTitle>{t("patients.table.bloodType")}</TTitle>
               <TTitle>{t("patients.table.allergies")}</TTitle>
+              <TTitle>{t("patients.table.report")}</TTitle>
               <TTitle>{t("patients.table.actions")}</TTitle>
             </tr>
           </THead>
@@ -83,6 +85,12 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
                   <TRow>{patient.bloodType || "—"}</TRow>
                   <TRow>
                     <NotesText>{truncate(allergiesText, 48) || "—"}</NotesText>
+                  </TRow>
+                  <TRow>
+                    <ReportIconGroup>
+                      <FileText size={16} />
+                      <Download size={16} />
+                    </ReportIconGroup>
                   </TRow>
                   <TRow>
                     <Actions onClick={(event) => event.stopPropagation()}>

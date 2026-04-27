@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { Patient } from "../../../../types/patient.types";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import RadiographGallery from "../../../radiographs/components/RadiographGallery/RadiographGallery";
+import AIDiagnosisTab from "../../../AIDiagnosisTab/AIDiagnosisTab";
 import {
   Wrapper,
   Tabs,
@@ -57,6 +58,12 @@ function PatientDetail({ patient, onEdit }: PatientDetailProps) {
           onClick={() => setActiveTab("radiographs")}
         >
           {t("patients.detail.tabRadiographs")}
+        </Tab>
+        <Tab
+          $active={activeTab === "diagnosis"}
+          onClick={() => setActiveTab("diagnosis")}
+        >
+          {t("patients.detail.tabDiagnosis")}
         </Tab>
       </Tabs>
 
@@ -177,6 +184,12 @@ function PatientDetail({ patient, onEdit }: PatientDetailProps) {
             patientId={patient.id}
             patientName={patient.fullName}
           />
+        </TabContent>
+      )}
+
+      {activeTab === "diagnosis" && (
+        <TabContent>
+          <AIDiagnosisTab patientId={patient.id} />
         </TabContent>
       )}
     </Wrapper>
