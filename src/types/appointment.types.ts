@@ -24,6 +24,7 @@ export interface AppointmentFilters {
   dateTo?: string;
   sortBy?: string;
   sortOrder?: "asc" | "desc";
+  search?: string;
 }
 
 export interface PaginatedAppointments {
@@ -37,6 +38,6 @@ export interface PaginatedAppointments {
 export interface AppointmentPayload {
   patientId: number;
   appointmentDate: string;
-  status: string;
+  status: AppointmentStatus;
   notes?: string;
 }

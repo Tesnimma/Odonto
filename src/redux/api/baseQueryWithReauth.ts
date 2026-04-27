@@ -16,19 +16,24 @@ export const baseQueryWithReauth: BaseQueryFn<
   let result = await baseQuery(args, api, extraOptions);
 
   if (result.error?.status === 401) {
-    const refreshResult = await baseQuery(
-      { url: ENDPOINTS.AUTH.REFRESH, method: "POST" },
-      api,
-      extraOptions,
-    );
+    const url = typeof args === "string" ? args : args.url;
+    const isAuthEndpoint =
+      url === ENDPOINTS.AUTH.LOGIN || url === ENDPOINTS.AUTH.REFRESH;
 
-    if (refreshResult.data) {
-      const data = refreshResult.data as { access_token: string };
-      localStorage.setItem(STORAGE_KEYS.TOKEN, data.access_token);
-      result = await baseQuery(args, api, extraOptions);
-    } else {
-      localStorage.removeItem(STORAGE_KEYS.TOKEN);
-      window.location.href = ROUTES.LOGIN;
+    if (!isAuthEndpoint) {
+      const refreshResult = await baseQuery(
+        { url: ENDPOINTS.AUTH.REFRESH, method: "POST" },
+        api,
+        extraOptions,
+      );
+      if (refreshResult.data) {
+        const data = refreshResult.data as { access_token: string };
+        localStorage.setItem(STORAGE_KEYS.TOKEN, data.access_token);
+        result = await baseQuery(args, api, extraOptions);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.TOKEN);
+        window.location.href = ROUTES.LOGIN;
+      }
     }
   }
 

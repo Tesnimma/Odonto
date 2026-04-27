@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Bell, Building2, UserRound, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import AssistantsSettings from "../../components/AssistantsSettings/AssistantsSettings";
+import AssistantsSettings from "../../features/AssistantsSettings/AssistantsSettings";
 import ClinicSettings from "../../components/ClinicSettings/ClinicSettings";
 import ProfileSettings from "../../components/ProfileSettings/ProfileSettings";
 import useAvailabilityDraft from "../../hooks/useAvailabilityDraft";

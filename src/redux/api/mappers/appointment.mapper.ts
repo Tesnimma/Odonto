@@ -40,6 +40,7 @@ export interface RawAppointmentFilters {
   date_to?: string;
   sort_by?: string;
   sort_order?: "asc" | "desc";
+  search?: string;
 }
 
 export interface RawAppointmentPayload {
@@ -86,6 +87,7 @@ export function mapAppointmentFilters(
     date_to: filters.dateTo,
     sort_by: filters.sortBy,
     sort_order: filters.sortOrder,
+    search: filters.search,
   };
 }
 

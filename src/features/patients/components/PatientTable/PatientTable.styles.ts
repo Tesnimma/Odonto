@@ -74,6 +74,13 @@ export const NotesText = styled.span`
   font-size: ${typography.fontSize.xs};
 `;
 
+export const ReportIconGroup = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: ${colors.primary};
+`;
+
 export const Actions = styled.div`
   display: flex;
   align-items: center;

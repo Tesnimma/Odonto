@@ -39,7 +39,6 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-
   const { login } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -57,18 +56,19 @@ function Login() {
     },
   });
 
-const onSubmit = async (data: LoginFormData) => {
-  setServerError("");
-  setIsLoading(true);
-  try {
-    await login(data);
-    navigate(ROUTES.DASHBOARD);
-  } catch (err) {
-    setServerError(t(getErrorMessage(err)));
-  } finally {
-    setIsLoading(false);
-  }
-};
+  const onSubmit = async (data: LoginFormData) => {
+    setServerError("");
+    setIsLoading(true);
+    try {
+      await login(data);
+      navigate(ROUTES.DASHBOARD);
+    } catch (err) {
+      const msg = getErrorMessage(err);
+      setServerError(t(msg));
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <Container>

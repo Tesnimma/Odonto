@@ -38,11 +38,55 @@ import {
   getAvailabilityForDate,
   hasValidAvailabilityWindow,
 } from "../../../../utils/helpers/availability";
+import AppointmentDatePicker from "../AppointmentDatePicker/AppointmentDatePicker";
 
 interface AppointmentFormProps {
   appointment?: Appointment;
   onSuccess: () => void;
   onCancel: () => void;
+}
+
+function padDateSegment(value: number) {
+  return value.toString().padStart(2, "0");
+}
+
+function getLocalDateInputValue(dateString?: string) {
+  if (!dateString) {
+    return "";
+  }
+
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return [
+    date.getFullYear(),
+    padDateSegment(date.getMonth() + 1),
+    padDateSegment(date.getDate()),
+  ].join("-");
+}
+
+function getLocalTimeInputValue(dateString?: string) {
+  if (!dateString) {
+    return "";
+  }
+
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return [
+    padDateSegment(date.getHours()),
+    padDateSegment(date.getMinutes()),
+  ].join(":");
+}
+
+function normalizeNotesValue(notes?: string | null) {
+  return notes?.trim() ?? "";
 }
 
 function AppointmentForm({
@@ -65,12 +109,8 @@ function AppointmentForm({
   const [createAppointment] = useCreateAppointmentMutation();
   const [updateAppointment] = useUpdateAppointmentMutation();
 
-  const existingDate = appointment?.appointmentDate
-    ? appointment.appointmentDate.substring(0, 10)
-    : "";
-  const existingTime = appointment?.appointmentDate
-    ? appointment.appointmentDate.substring(11, 16)
-    : "";
+  const existingDate = getLocalDateInputValue(appointment?.appointmentDate);
+  const existingTime = getLocalTimeInputValue(appointment?.appointmentDate);
 
   const isDateBookable = useMemo(
     () => (date: string) => {
@@ -94,10 +134,8 @@ function AppointmentForm({
 
   const [selectedDate, setSelectedDate] = useState(existingDate);
 
-  const { data: appointmentsOnSelectedDate = [] } = useGetAppointmentsByDateQuery(
-    selectedDate,
-    { skip: !selectedDate },
-  );
+  const { data: appointmentsOnSelectedDate = [] } =
+    useGetAppointmentsByDateQuery(selectedDate, { skip: !selectedDate });
 
   const timeSlots = useMemo(() => {
     if (!selectedDate) {
@@ -110,7 +148,8 @@ function AppointmentForm({
 
     const occupiedTimes = appointmentsOnSelectedDate
       .filter((item) => item.id !== appointment?.id)
-      .map((item) => item.appointmentDate.substring(11, 16));
+      .map((item) => getLocalTimeInputValue(item.appointmentDate))
+      .filter(Boolean);
 
     return generateAvailabilitySlots({
       schedule: weeklySchedule,
@@ -174,11 +213,7 @@ function AppointmentForm({
             return true;
           }
 
-          if (
-            appointment &&
-            date === existingDate &&
-            time === existingTime
-          ) {
+          if (appointment && date === existingDate && time === existingTime) {
             return true;
           }
 
@@ -226,11 +261,9 @@ function AppointmentForm({
       setSelectedDate("");
       setValue("appointmentDate", "", {
         shouldDirty: true,
-        shouldValidate: true,
       });
       setValue("appointmentTime", "", {
         shouldDirty: true,
-        shouldValidate: true,
       });
     }
   }, [isDateBookable, selectedDate, setValue]);
@@ -241,15 +274,15 @@ function AppointmentForm({
       const appointmentDate = new Date(
         `${data.appointmentDate}T${data.appointmentTime}:00`,
       ).toISOString();
-
+      const normalizedNotes = normalizeNotesValue(data.notes);
       const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
         patientId: data.patient_id,
         appointmentDate,
         status: data.status,
-        notes: data.notes,
+        notes: normalizedNotes,
       });
 
-      if (isEditing) {
+      if (appointment) {
         await updateAppointment({
           id: appointment.id,
           payload: appointmentPayload,
@@ -280,6 +313,7 @@ function AppointmentForm({
               onChange={(id) => field.onChange(id)}
               error={errors.patient_id?.message}
               placeholder={t("appointments.form.searchPatient")}
+              defaultName={appointment?.patient?.fullName}
             />
           )}
         />
@@ -290,29 +324,18 @@ function AppointmentForm({
             name="appointmentDate"
             control={control}
             render={({ field }) => (
-              <FormField
+              <AppointmentDatePicker
                 label={t("appointments.form.date")}
-                type="date"
+                value={field.value ?? ""}
                 error={errors.appointmentDate?.message}
                 name={field.name}
-                value={field.value ?? ""}
-                ref={field.ref}
                 onBlur={field.onBlur}
-                onChange={(event) => {
-                  const nextDate = event.target.value;
-
-                  if (nextDate && !isDateBookable(nextDate)) {
-                    return;
-                  }
-
+                isDateDisabled={(date) => !isDateBookable(date)}
+                onChange={(nextDate) => {
                   field.onChange(nextDate);
                   setSelectedDate(nextDate);
-
                   if (nextDate !== existingDate) {
-                    setValue("appointmentTime", "", {
-                      shouldDirty: true,
-                      shouldValidate: true,
-                    });
+                    setValue("appointmentTime", "", { shouldDirty: true });
                   }
                 }}
               />
