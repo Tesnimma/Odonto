@@ -1,7 +1,7 @@
 export function encodeString(
   value: string | undefined | null,
 ): string | undefined {
-  if (!value) return undefined;
+  if (value === undefined || value === null) return undefined;
   return encodeURIComponent(value.trim());
 }
 

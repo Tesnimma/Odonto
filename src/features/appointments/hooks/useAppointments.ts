@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useGetAppointmentsQuery } from "../../../redux/api/appointmentApi";
 import type { AppointmentStatus } from "../../../config/enums/appointment.enums";
+import useDebounce from "../../../hooks/useDebounce";
 
 
 function useAppointments() {
@@ -8,8 +9,10 @@ function useAppointments() {
   const [status, setStatus] = useState<AppointmentStatus | undefined>(undefined);
   const [dateFrom, setDateFrom] = useState<string>("");
   const [dateTo, setDateTo] = useState<string>("");
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 400);
 
-  const hasActiveFilters = !!status || !!dateFrom || !!dateTo;
+  const hasActiveFilters = !!status || !!dateFrom || !!dateTo || !!search;
 
   const { data, isLoading, isError, refetch } = useGetAppointmentsQuery({
     page,
@@ -17,12 +20,14 @@ function useAppointments() {
     status,
     dateFrom: dateFrom || undefined,
     dateTo: dateTo || undefined,
+    search: debouncedSearch || undefined,
   });
 
   const clearFilters = () => {
     setStatus(undefined);
     setDateFrom("");
     setDateTo("");
+    setSearch("");
     setPage(1);
   };
 
@@ -40,6 +45,8 @@ function useAppointments() {
     setDateFrom,
     dateTo,
     setDateTo,
+    search,
+    setSearch,
     hasActiveFilters,
     clearFilters,
     refetch,

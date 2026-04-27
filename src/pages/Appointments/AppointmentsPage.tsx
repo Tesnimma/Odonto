@@ -31,6 +31,7 @@ import {
   TopBar,
   ViewToggle,
 } from "./AppointmentsPage.styles";
+import SearchBar from "../../components/SearchBar/SearchBar";
 
 function AppointmentsPageSkeleton() {
   return (
@@ -76,6 +77,8 @@ function AppointmentsPage() {
     setDateFrom,
     dateTo,
     setDateTo,
+    search,
+    setSearch,
     hasActiveFilters,
     clearFilters,
     refetch,
@@ -175,6 +178,12 @@ function AppointmentsPage() {
             <Plus size={16} /> {t("appointments.addNew")}
           </CustomButton>
         }
+      />
+
+      <SearchBar
+        value={search}
+        onChange={setSearch}
+        placeholder={t("appointments.searchPlaceholder")}
       />
 
       <TopBar>
