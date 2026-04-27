@@ -7,7 +7,7 @@
   "errors": {
     "network": "Erreur réseau. Veuillez vérifier votre connexion.",
     "validation": "Veuillez vérifier vos informations et réessayer.",
-    "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action.",
+    "unauthorized": "Email ou mot de passe incorrect.",
     "server": "Erreur serveur. Veuillez réessayer plus tard.",
     "default": "Une erreur est survenue. Veuillez réessayer."
   },
@@ -160,11 +160,13 @@
       "allergies": "Allergies",
       "actions": "Actions",
       "editPatient": "Modifier {{name}}",
-      "deletePatient": "Supprimer {{name}}"
+      "deletePatient": "Supprimer {{name}}",
+      "report": "Rapport"
     },
     "detail": {
       "tabOverview": "Aperçu",
       "tabRadiographs": "Radiographies",
+      "tabDiagnosis": "Diagnostic",
       "fullName": "Nom complet",
       "dateOfBirth": "Date de naissance",
       "yearsOld": "ans",
@@ -329,6 +331,7 @@
     "title": "Rendez-vous",
     "subtitle": "Gérez votre emploi du temps de rendez-vous",
     "addNew": "Nouveau Rendez-vous",
+    "searchPlaceholder": "Rechercher des rendez-vous...",
     "status": {
       "pending": "En attente",
       "confirmed": "Confirmé",
@@ -366,7 +369,7 @@
       "editTitle": "Modifier le Rendez-vous",
       "patient": "Patient",
       "date": "Date",
-      "dateHelp": "Sélectionnez une date disponible dans le calendrier.",
+      "selectDate": "Sélectionnez une date",
       "time": "Heure",
       "status": "Statut",
       "notes": "Notes",
@@ -400,5 +403,87 @@
     "deleteMessage": "Êtes-vous sûr de vouloir supprimer ce rendez-vous?",
     "deleteConfirm": "Supprimer",
     "deleteCancel": "Annuler"
+  },
+  "diagnosis": {
+    "processingMessage": "Le modèle d'IA analyse la radiographie, cela peut prendre quelques secondes...",
+    "completedMessage": "Analyse IA terminée!",
+    "findingsDetected": "{{count}} résultats détectés",
+    "severity": {
+      "urgent": "Urgente",
+      "moderate": "Modérée",
+      "watch": "À surveiller"
+    },
+    "findingsList": {
+      "title": "Résultats IA",
+      "empty": "Aucun résultat détecté"
+    },
+    "validation": {
+      "title": "Valider : {{name}}",
+      "feedbackTitle": "Retour du dentiste (optionnel)",
+      "confirm": "Confirmer",
+      "reject": "Rejeter",
+      "confirmFinding": "Confirmer le résultat : {{name}}",
+      "rejectFinding": "Rejeter le résultat : {{name}}",
+      "notesLabel": "Notes du dentiste (optionnel)",
+      "notesPlaceholder": "Ajouter une observation clinique..."
+    },
+    "viewer": {
+      "placeholder": "Espace réservé pour la radiographie - [Aucune image importée]",
+      "imageAlt": "Radiographie",
+      "legend": {
+        "urgent": "Gravité urgente",
+        "moderate": "Gravité modérée",
+        "watch": "Gravité à surveiller"
+      }
+    },
+    "report": {
+      "title": "Rapport diagnostique",
+      "status": {
+        "generated": "Rapport généré avec succès",
+        "pending": "Diagnostic en attente",
+        "validatedProgress": "{{validated}}/{{total}} résultats validés",
+        "ready": "Tous les résultats sont validés - prêt"
+      },
+      "summary": {
+        "generated": "Le rapport est prêt à être téléchargé. Vérifiez les résultats ci-dessous et partagez-les avec le patient.",
+        "pending": "Validez les résultats de l'IA pour activer la génération du rapport.",
+        "inProgress": "Continuez à valider les résultats pour finaliser le diagnostic."
+      },
+      "actions": {
+        "generating": "Génération...",
+        "generated": "Rapport généré",
+        "generate": "Générer le rapport",
+        "download": "Télécharger le rapport PDF"
+      },
+      "sections": {
+        "confirmed": "Résultats confirmés",
+        "rejected": "Résultats rejetés",
+        "feedback": "Retour du dentiste"
+      },
+      "confidence": "{{value}} % de confiance",
+      "downloadingMessage": "Téléchargement du rapport PDF..."
+    },
+    "findings": {
+      "deepCaries": {
+        "name": "Caries profonde",
+        "tooth": "Dent #16 (molaire supérieure droite)",
+        "description": "Perte de radiodensité suggérant une lésion carieuse profonde proche de la chambre pulpaire."
+      },
+      "periapicalLesion": {
+        "name": "Lésion périapicale",
+        "tooth": "Dent #47 (molaire inférieure droite)",
+        "description": "Radioclarté périapicale compatible avec une parodontite apicale chronique."
+      },
+      "boneResorption": {
+        "name": "Résorption osseuse",
+        "tooth": "Dent #26 (molaire supérieure gauche)",
+        "description": "Perte osseuse alvéolaire horizontale d'environ 2-3 mm, avec possible atteinte parodontale."
+      },
+      "supragingivalCalculus": {
+        "name": "Calcul supragingival",
+        "tooth": "Dents #31-41 (secteur antérieur inférieur)",
+        "description": "Dépôts radio-opaques denses compatibles avec une accumulation de tartre minéralisé."
+      }
+    }
   }
 }

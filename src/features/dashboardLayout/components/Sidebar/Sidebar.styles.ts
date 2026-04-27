@@ -36,7 +36,7 @@ export const LogoSection = styled.div`
 export const Nav = styled.nav`
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
   padding: 8px 12px;
   flex: 1;
 `;
