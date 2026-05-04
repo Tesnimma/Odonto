@@ -129,7 +129,7 @@
   "validation": {
     "firstNameRequired": "Le prenom est obligatoire",
     "lastNameRequired": "Le nom est obligatoire",
-    "emailRequired": "Ce champ est obligatoire",
+    "emailRequired": "L'email est obligatoire",
     "emailInvalid": "Veuillez entrer une adresse email valide",
     "invalidEmail": "Veuillez entrer une adresse email valide",
     "passwordRequired": "Le mot de passe est obligatoire",
@@ -293,7 +293,35 @@
       "invalidRange": "L’heure de fin doit être postérieure à l’heure de début."
     },
     "notifications": {
-      "title": "Notifications"
+      "title": "Notifications",
+      "markAllAsRead": "Marquer tout comme lu",
+      "preferences": {
+        "title": "Préférences de notification",
+        "hint": "Choisissez les événements pour lesquels vous souhaitez recevoir des notifications.",
+        "diagnosis_ready": "Diagnostic IA prêt",
+        "diagnosis_ready_desc": "Recevez une notification lorsqu'un diagnostic IA est prêt à être examiné.",
+        "low_confidence": "Alerte de faible confiance",
+        "low_confidence_desc": "Recevez une notification lorsqu'un diagnostic a un score de confiance faible.",
+        "appointment": "Rappels de rendez-vous",
+        "appointment_desc": "Recevez une notification pour les rendez-vous à venir."
+      },
+      "display": {
+        "title": "Paramètres d'affichage",
+        "badge_count": "Afficher le compteur",
+        "badge_count_desc": "Affichez le nombre de notifications non lues sur l'icône de cloche.",
+        "sound": "Alertes sonores",
+        "sound_desc": "Jouez un son lorsqu'une nouvelle notification arrive."
+      },
+      "management": {
+        "title": "Gestion des notifications",
+        "hint": "Gérez vos notifications existantes.",
+        "clear_all": "Effacer toutes les notifications",
+        "clear_confirm": "Voulez-vous vraiment supprimer toutes les notifications ? Cette action est irréversible."
+      },
+      "appointment_reminder": {
+        "title": "Rendez-vous à venir",
+        "body": "Rendez-vous avec {{patientName}} à {{time}}"
+      }
     },
     "assistants": {
       "title": "Assistants",
@@ -384,7 +412,8 @@
       "selectTime": "Sélectionnez une heure",
       "noSlots": "Aucun créneau disponible pour cette journée",
       "blockedDate": "Cette date est marquée comme jour de repos",
-      "taken": "occupé"
+      "taken": "occupé",
+      "searching": "Recherche en cours..."
     },
     "validation": {
       "patientRequired": "Veuillez sélectionner un patient",
@@ -484,6 +513,18 @@
         "tooth": "Dents #31-41 (secteur antérieur inférieur)",
         "description": "Dépôts radio-opaques denses compatibles avec une accumulation de tartre minéralisé."
       }
+    }
+  },
+  "notifications": {
+    "empty": "Aucune notification",
+
+    "diagnosis_ready": {
+      "title": "Diagnostic IA prêt",
+      "body": "Le diagnostic IA pour {{patientName}} est prêt."
+    },
+    "appointment_reminder": {
+      "title": "Rendez-vous à venir",
+      "body": "{{patientName}} à {{time}}"
     }
   }
 }

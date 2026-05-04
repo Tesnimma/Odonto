@@ -39,4 +39,14 @@ export const ENDPOINTS = {
     DELETE: (id: string) => `/auth/assistants/${id}`,
     UPDATE: (id: string) => `/auth/assistants/${id}`,
   },
+  NOTIFICATIONS: {
+    LIST: "/notifications",
+    MARK_READ: (id: string) => `/notifications/${id}/read`,
+    MARK_ALL_READ: "/notifications/read-all",
+    DELETE: (id: string) => `/notifications/${id}`,
+  },
+  NOTIFICATION_PREFERENCES: {
+    GET: "/notification-preferences",
+    UPDATE: "/notification-preferences",
+  },
 } as const;
