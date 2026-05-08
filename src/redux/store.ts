@@ -4,6 +4,8 @@ import { authApi } from "./api/authApi";
 import { appointmentApi } from "./api/appointmentApi";
 import { radiographApi } from "./api/radiographApi";
 import availabilityReducer from "./slices/availabilitySlice";
+import { notificationApi } from "./api/notificationApi";
+import { notificationPreferenceApi } from "./api/notificationPreferenceApi";
 
 export const store = configureStore({
   reducer: {
@@ -12,13 +14,17 @@ export const store = configureStore({
     [authApi.reducerPath]: authApi.reducer,
     [appointmentApi.reducerPath]: appointmentApi.reducer,
     [radiographApi.reducerPath]: radiographApi.reducer,
+    [notificationApi.reducerPath]: notificationApi.reducer,
+    [notificationPreferenceApi.reducerPath]: notificationPreferenceApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
       .concat(patientApi.middleware)
       .concat(authApi.middleware)
       .concat(appointmentApi.middleware)
-      .concat(radiographApi.middleware),
+      .concat(radiographApi.middleware)
+      .concat(notificationApi.middleware)
+      .concat(notificationPreferenceApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

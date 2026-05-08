@@ -157,12 +157,9 @@ export const PasswordToggle = styled.button`
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  margin-top: 4px;
   background: transparent;
   color: ${colors.primary};
-
-  &:hover {
-    background: ${colors.bgBlue};
-  }
 `;
 
 export const ModalActions = styled.div`

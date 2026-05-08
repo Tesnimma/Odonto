@@ -132,7 +132,7 @@
   "validation": {
     "firstNameRequired": "First name is required",
     "lastNameRequired": "Last name is required",
-    "emailRequired": "This field is required",
+    "emailRequired": "Email is required",
     "emailInvalid": "Please enter a valid email address",
     "invalidEmail": "Please enter a valid email address",
     "passwordRequired": "Password is required",
@@ -296,7 +296,31 @@
       "invalidRange": "End time must be later than start time."
     },
     "notifications": {
-      "title": "Notifications"
+      "title": "Notifications",
+      "markAllAsRead": "Mark all as read",
+      "preferences": {
+        "title": "Notification Preferences",
+        "hint": "Choose which events you want to be notified about.",
+        "diagnosis_ready": "AI Diagnosis Ready",
+        "diagnosis_ready_desc": "Get notified when an AI diagnosis is ready for review.",
+        "low_confidence": "Low Confidence Warning",
+        "low_confidence_desc": "Get notified when a diagnosis has low confidence score.",
+        "appointment": "Appointment Reminders",
+        "appointment_desc": "Get notified about upcoming appointments."
+      },
+      "display": {
+        "title": "Display Settings",
+        "badge_count": "Show Badge Count",
+        "badge_count_desc": "Show the number of unread notifications on the bell icon.",
+        "sound": "Sound Alerts",
+        "sound_desc": "Play a sound when a new notification arrives."
+      },
+      "management": {
+        "title": "Notification Management",
+        "hint": "Manage your existing notifications.",
+        "clear_all": "Clear All Notifications",
+        "clear_confirm": "Are you sure you want to delete all notifications? This cannot be undone."
+      }
     },
     "assistants": {
       "title": "Assistants",
@@ -384,7 +408,8 @@
       "selectTime": "Select a time",
       "noSlots": "No available slots for this day",
       "blockedDate": "This date is marked as a day off",
-      "taken": "taken"
+      "taken": "taken",
+      "searching": "Searching..."
     },
     "validation": {
       "patientRequired": "Please select a patient",
@@ -484,6 +509,19 @@
         "tooth": "Teeth #31-41 (Lower Front)",
         "description": "Dense radiopaque deposits consistent with mineralized calculus accumulation."
       }
+    }
+  },
+  "notifications": {
+    "empty": "No notifications yet",
+
+    "diagnosis_ready": {
+      "title": "AI Diagnosis Ready",
+      "body": "The AI diagnosis for {{patientName}} is ready."
+    },
+
+    "appointment_reminder": {
+      "title": "Upcoming Appointment",
+      "body": "{{patientName}} at {{time}}"
     }
   }
 }
