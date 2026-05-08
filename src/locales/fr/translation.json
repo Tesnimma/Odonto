@@ -55,7 +55,8 @@
     "deleteTitle": "Supprimer la radiographie",
     "deleteMessage": "Êtes-vous sûr de vouloir supprimer cette radiographie ? Cette action est irréversible.",
     "deleteConfirm": "Supprimer",
-    "deleteCancel": "Annuler"
+    "deleteCancel": "Annuler",
+    "viewDiagnosis": "Voir le diagnostic"
   },
   "login": {
     "title": "Connexion",
@@ -473,17 +474,9 @@
         "name": "Lésion périapicale",
         "tooth": "Dent #47 (molaire inférieure droite)",
         "description": "Radioclarté périapicale compatible avec une parodontite apicale chronique."
-      },
-      "boneResorption": {
-        "name": "Résorption osseuse",
-        "tooth": "Dent #26 (molaire supérieure gauche)",
-        "description": "Perte osseuse alvéolaire horizontale d'environ 2-3 mm, avec possible atteinte parodontale."
-      },
-      "supragingivalCalculus": {
-        "name": "Calcul supragingival",
-        "tooth": "Dents #31-41 (secteur antérieur inférieur)",
-        "description": "Dépôts radio-opaques denses compatibles avec une accumulation de tartre minéralisé."
       }
+      
+      
     }
   }
 }

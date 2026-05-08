@@ -8,16 +8,7 @@ export function getDiagnosisFindingText(
   finding: Finding,
   field: DiagnosisFindingField,
 ) {
-  const translationKey = `diagnosis.findings.${finding.findingKey}.${field}`;
-  const fallbackText = finding[field];
-
-  if (fallbackText) {
-    return t(translationKey, {
-      defaultValue: fallbackText,
-    });
-  }
-
-  return t(translationKey);
+  return t(`diagnosis.findings.${finding.findingKey}.${field}`);
 }
 
 export function getDiagnosisSeverityLabel(

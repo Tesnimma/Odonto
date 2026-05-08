@@ -20,17 +20,22 @@ import {
 } from "./RadiographCard.styles";
 import { RADIOGRAPH_STATUS_VARIANT } from "../../../../config/enums/radiograph.enum";
 import { getLocale } from "../../../../utils/strings";
+import CustomButton from "../../../../components/CustomButton/CustomButton";
 
 interface RadiographCardProps {
   radiograph: Radiograph;
   onDeleted: () => void;
   onZoom: (imageUrl: string) => void;
+  isSelected?: boolean;
+  onSelect?: () => void;
 }
 
 function RadiographCard({
   radiograph,
   onDeleted,
   onZoom,
+  isSelected,
+  onSelect,
 }: RadiographCardProps) {
   const { t, i18n } = useTranslation();
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -50,7 +55,7 @@ function RadiographCard({
 
   return (
     <>
-      <Card>
+      <Card $isSelected={isSelected}>
         <ImageWrapper onClick={() => onZoom(radiograph.imageUrl)}>
           <RadioImage src={radiograph.imageUrl} alt={radiograph.imageType} />
           <ImageOverlay>
@@ -77,6 +82,11 @@ function RadiographCard({
             {t(`radiographs.imageType.${radiograph.imageType}`)}
           </ImageTypeText>
           <DateText>{formattedDate}</DateText>
+          {onSelect && (
+            <CustomButton size="sm" fullWidth onClick={onSelect}>
+              {t("radiographs.viewDiagnosis")}
+            </CustomButton>
+          )}
         </CardBody>
       </Card>
 

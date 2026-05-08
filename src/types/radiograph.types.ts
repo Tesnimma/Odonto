@@ -15,6 +15,7 @@ export interface Radiograph {
     id: number;
     fullName: string;
   };
+  diagnosisId: number | null;
 }
 
 export interface RadiographFilters {

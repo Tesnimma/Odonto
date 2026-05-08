@@ -4,6 +4,7 @@ import { authApi } from "./api/authApi";
 import { appointmentApi } from "./api/appointmentApi";
 import { radiographApi } from "./api/radiographApi";
 import availabilityReducer from "./slices/availabilitySlice";
+import { diagnosisApi } from "./api/diagnosisApi";
 
 export const store = configureStore({
   reducer: {
@@ -12,13 +13,15 @@ export const store = configureStore({
     [authApi.reducerPath]: authApi.reducer,
     [appointmentApi.reducerPath]: appointmentApi.reducer,
     [radiographApi.reducerPath]: radiographApi.reducer,
+    [diagnosisApi.reducerPath]: diagnosisApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
       .concat(patientApi.middleware)
       .concat(authApi.middleware)
       .concat(appointmentApi.middleware)
-      .concat(radiographApi.middleware),
+      .concat(radiographApi.middleware)
+      .concat(diagnosisApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

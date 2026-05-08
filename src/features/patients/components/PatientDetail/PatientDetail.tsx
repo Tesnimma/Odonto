@@ -22,6 +22,7 @@ import {
 import type { DetailTab } from "../../../../types/ui.types";
 import { getLocale } from "../../../../utils/strings";
 import { getAgeFromDateOfBirth } from "../../../../utils/helpers/date";
+import type { Radiograph } from "../../../../types/radiograph.types";
 
 interface PatientDetailProps {
   patient: Patient;
@@ -31,8 +32,14 @@ interface PatientDetailProps {
 function PatientDetail({ patient, onEdit }: PatientDetailProps) {
   const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState<DetailTab>("overview");
+  const [selectedRadiograph, setSelectedRadiograph] =
+    useState<Radiograph | null>(null);
 
   const age = getAgeFromDateOfBirth(patient.dateOfBirth);
+  const handleSelectRadiograph = (radiograph: Radiograph) => {
+    setSelectedRadiograph(radiograph);
+    setActiveTab("diagnosis");
+  };
 
   const formattedDob = patient.dateOfBirth
     ? new Date(patient.dateOfBirth).toLocaleDateString(
@@ -183,13 +190,18 @@ function PatientDetail({ patient, onEdit }: PatientDetailProps) {
           <RadiographGallery
             patientId={patient.id}
             patientName={patient.fullName}
+            selectedRadiographId={selectedRadiograph?.id}
+            onSelect={handleSelectRadiograph}
           />
         </TabContent>
       )}
 
       {activeTab === "diagnosis" && (
         <TabContent>
-          <AIDiagnosisTab patientId={patient.id} />
+          <AIDiagnosisTab
+            diagnosisId={selectedRadiograph?.diagnosisId}
+            imageUrl={selectedRadiograph?.imageUrl}
+          />{" "}
         </TabContent>
       )}
     </Wrapper>

@@ -1,3 +1,4 @@
+import type { RawDiagnosis } from "../../../types/diagnosis.types";
 import type {
   PaginatedRadiographs,
   Radiograph,
@@ -21,6 +22,7 @@ export interface RawRadiograph {
   created_at: string;
   updated_at: string;
   patient?: RawRadiographPatient;
+  diagnosis?: RawDiagnosis | null;
 }
 
 export interface RawPaginatedRadiographs {
@@ -50,6 +52,7 @@ export function mapRadiograph(raw: RawRadiograph): Radiograph {
     createdAt: raw.created_at,
     updatedAt: raw.updated_at,
     patient: raw.patient,
+    diagnosisId: raw.diagnosis?.id ?? null, 
   };
 }
 
