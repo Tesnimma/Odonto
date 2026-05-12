@@ -1,16 +1,16 @@
 import type {
+  DiagnosisFindingKey,
+  Finding,
   RawAiFinding,
   RawDiagnosis,
-  Finding,
-  DiagnosisFindingKey,
   SeverityLevel,
 } from "../../../types/diagnosis.types";
 
 const CLASS_NAME_TO_KEY: Record<string, DiagnosisFindingKey> = {
-  "Caries": "Caries",
-  "Crown": "Crown",
-  "Filling": "Filling",
-  "Implant": "Implant",
+  Caries: "Caries",
+  Crown: "Crown",
+  Filling: "Filling",
+  Implant: "Implant",
   "Missing teeth": "MissingTeeth",
   "Periapical lesion": "PeriapicalLesion",
   "Root Canal Treatment": "RootCanalTreatment",
@@ -31,12 +31,12 @@ const SEVERITY_MAP: Record<DiagnosisFindingKey, SeverityLevel> = {
 };
 
 function mapRawFinding(raw: RawAiFinding, index: number): Finding {
-  const findingKey =
-    CLASS_NAME_TO_KEY[raw.class_name] ?? "Restoration";
+  const findingKey = CLASS_NAME_TO_KEY[raw.class_name] ?? "Filling";
+
   return {
     id: index + 1,
     findingKey,
-    severity: SEVERITY_MAP[findingKey] ?? "watch",
+    severity: SEVERITY_MAP[findingKey],
     confidence: raw.confidence,
     bbox: {
       x: raw.bbox.x1,
@@ -54,7 +54,9 @@ export function mapDiagnosis(raw: RawDiagnosis) {
     status: raw.status as "pending_review" | "done",
     dentistNotes: raw.dentist_notes,
     createdAt: raw.created_at,
-    findings: (raw.ai_diagnosis ?? []).map(mapRawFinding),
+    findings: (Array.isArray(raw.ai_diagnosis) ? raw.ai_diagnosis : []).map(
+      mapRawFinding,
+    ),
   };
 }
 

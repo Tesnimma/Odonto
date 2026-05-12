@@ -25,11 +25,11 @@ const fadeIn = keyframes`
 export const CardContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 0;
   border: 1px solid ${colors.gray200};
   border-radius: 12px;
   background: ${colors.white};
   overflow: hidden;
+  margin-top: 16px;
 `;
 
 export const CardHeader = styled.div`
@@ -166,13 +166,6 @@ export const ReportSectionTitle = styled.h5`
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: ${colors.primary};
-`;
-
-export const ReportText = styled.p`
-  margin: 0;
-  color: ${colors.textDark};
-  font-size: ${typography.fontSize.sm};
-  line-height: 1.5;
 `;
 
 export const ReportItem = styled.div<{ $rejected?: boolean }>`

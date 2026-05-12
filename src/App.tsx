@@ -7,7 +7,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <div style={{ position: "fixed", bottom: 12, left: 12, zIndex: 1000 }}>
+        <div style={{ position: "fixed", bottom: 16, left: 16, zIndex: 1000 }}>
           <LanguageSwitcher />
         </div>
         <AppRoutes />

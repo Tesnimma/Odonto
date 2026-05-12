@@ -271,9 +271,7 @@ function AppointmentForm({
   const onSubmit = async (data: AppointmentFormData) => {
     setServerError(null);
     try {
-      const appointmentDate = new Date(
-        `${data.appointmentDate}T${data.appointmentTime}:00`,
-      ).toISOString();
+      const appointmentDate = `${data.appointmentDate} ${data.appointmentTime}:00`;
       const normalizedNotes = normalizeNotesValue(data.notes);
       const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
         patientId: data.patient_id,

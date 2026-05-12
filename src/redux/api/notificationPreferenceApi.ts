@@ -6,7 +6,6 @@ export interface NotificationPreferences {
   id: number;
   user_id: number;
   diagnosis_ready: boolean;
-  low_confidence: boolean;
   appointment: boolean;
   show_badge_count: boolean;
   sound_alerts: boolean;

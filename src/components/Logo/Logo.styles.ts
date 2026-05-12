@@ -9,18 +9,16 @@ export const LogoWrapper = styled.div`
 `;
 
 export const LogoIcon = styled.div`
-  width: 38px;
   height: 38px;
-  background: ${colors.primary};
-  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
   img {
-    width: 22px;
-    height: 22px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 `;
 

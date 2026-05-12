@@ -4,6 +4,7 @@ import type { Patient } from "../../../../types/patient.types";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import RadiographGallery from "../../../radiographs/components/RadiographGallery/RadiographGallery";
 import AIDiagnosisTab from "../../../AIDiagnosisTab/AIDiagnosisTab";
+import EmptyState from "../../../../components/EmptyState/EmptyState";
 import {
   Wrapper,
   Tabs,
@@ -23,17 +24,29 @@ import type { DetailTab } from "../../../../types/ui.types";
 import { getLocale } from "../../../../utils/strings";
 import { getAgeFromDateOfBirth } from "../../../../utils/helpers/date";
 import type { Radiograph } from "../../../../types/radiograph.types";
+import { useGetRadiographsQuery } from "../../../../redux/api/radiographApi";
 
 interface PatientDetailProps {
   patient: Patient;
   onEdit: () => void;
+  initialTab?: DetailTab;
 }
 
-function PatientDetail({ patient, onEdit }: PatientDetailProps) {
+function PatientDetail({ patient, onEdit, initialTab }: PatientDetailProps) {
   const { t, i18n } = useTranslation();
-  const [activeTab, setActiveTab] = useState<DetailTab>("overview");
+  const [activeTab, setActiveTab] = useState<DetailTab>(initialTab ?? "overview");
   const [selectedRadiograph, setSelectedRadiograph] =
     useState<Radiograph | null>(null);
+  const { data: radiographsData, isLoading: isRadiographsLoading } =
+    useGetRadiographsQuery({
+      patientId: patient.id,
+      perPage: 50,
+    });
+  const radiographs = radiographsData?.data ?? [];
+  const diagnosisRadiograph =
+    radiographs.find((radiograph) => radiograph.id === selectedRadiograph?.id) ??
+    radiographs[0] ??
+    null;
 
   const age = getAgeFromDateOfBirth(patient.dateOfBirth);
   const handleSelectRadiograph = (radiograph: Radiograph) => {
@@ -198,10 +211,17 @@ function PatientDetail({ patient, onEdit }: PatientDetailProps) {
 
       {activeTab === "diagnosis" && (
         <TabContent>
-          <AIDiagnosisTab
-            diagnosisId={selectedRadiograph?.diagnosisId}
-            imageUrl={selectedRadiograph?.imageUrl}
-          />{" "}
+          {!isRadiographsLoading && radiographs.length === 0 ? (
+            <EmptyState
+              icon=""
+              message={t("diagnosis.noRadiographsUploaded")}
+            />
+          ) : (
+            <AIDiagnosisTab
+              diagnosisId={diagnosisRadiograph?.diagnosisId}
+              imageUrl={diagnosisRadiograph?.imageUrl}
+            />
+          )}
         </TabContent>
       )}
     </Wrapper>

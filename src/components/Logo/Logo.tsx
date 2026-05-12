@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import toothIcon from "/tooth.svg";
+import logo from "/logo.png";
 import {
   LogoWrapper,
   LogoIcon,
@@ -14,7 +14,7 @@ function Logo() {
   return (
     <LogoWrapper>
       <LogoIcon>
-        <img src={toothIcon} alt="Odonto logo" />
+        <img src={logo} alt="Odonto logo" />
       </LogoIcon>
       <LogoTextWrapper>
         <LogoTitle>{t("app.name")}</LogoTitle>

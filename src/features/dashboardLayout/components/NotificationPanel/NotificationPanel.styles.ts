@@ -81,7 +81,6 @@ export const NotificationIcon = styled.div<{ $type: string }>`
   background: ${({ $type }) => {
     switch ($type) {
       case "diagnosis_ready":
-      case "low_confidence":
       case "appointment":
         return colors.bgBlue;
       default:
@@ -109,9 +108,9 @@ export const NotificationBody = styled.p`
   font-size: ${typography.fontSize.xs};
   font-family: ${typography.fontFamily.primary};
   color: ${colors.textGray};
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 `;
 
 export const NotificationTime = styled.span`

@@ -40,7 +40,7 @@ export const BoxRect = styled.rect<{
 export const BoxLabel = styled.text<{
   $severity: "urgent" | "moderate" | "watch";
 }>`
-  font-size: 12px;
+  font-size: ${typography.fontSize.xl};
   font-weight: ${typography.fontWeight.semibold};
   fill: ${({ $severity }) => severityColors[$severity]};
   pointer-events: none;

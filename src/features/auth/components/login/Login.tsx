@@ -8,18 +8,21 @@ import CustomInput from "../../../../components/CustomInput/CustomInput";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
 import {
-  Container,
-  Card,
-  Header,
-  Logo,
-  Subtitle,
   FormEl,
-  Title,
   ErrorMessage,
   InputGroup,
   LinkText,
   EyeIcon,
 } from "../../../../components/Form.styles";
+import AuthBrandPanel from "../AuthLayout/AuthBrandPanel";
+import {
+  PageWrapper,
+  FormPanel,
+  FormCard,
+  FormHeader,
+  FormTitle,
+  FormSubtitle,
+} from "../AuthLayout/AuthLayout.styles";
 import {
   OptionsRow,
   RememberMeWrapper,
@@ -71,90 +74,93 @@ function Login() {
   };
 
   return (
-    <Container>
-      <Card>
-        <Header>
-          <Logo>{t("app.name")}</Logo>
-          <Subtitle>{t("app.subtitle")}</Subtitle>
-        </Header>
+    <PageWrapper>
+      <AuthBrandPanel />
 
-        <FormEl onSubmit={handleSubmit(onSubmit)}>
-          <Title>{t("login.title")}</Title>
-          {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
+      <FormPanel>
+        <FormCard>
+          <FormHeader>
+            <FormTitle>{t("login.title")}</FormTitle>
+            <FormSubtitle>{t("login.subtitle")}</FormSubtitle>
+          </FormHeader>
 
-          <InputGroup>
-            <CustomInput
-              label={t("login.email")}
-              type="email"
-              error={errors.email?.message}
-              {...register("email", {
-                required: t("validation.emailRequired"),
-                pattern: {
-                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                  message: t("validation.emailInvalid"),
-                },
-              })}
-            />
-          </InputGroup>
+          <FormEl onSubmit={handleSubmit(onSubmit)}>
+            {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
 
-          <InputGroup>
-            <CustomInput
-              label={t("login.password")}
-              type={showPassword ? "text" : "password"}
-              error={errors.password?.message}
-              suffix={
-                <EyeIcon onClick={() => setShowPassword(!showPassword)}>
-                  {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-                </EyeIcon>
-              }
-              {...register("password", {
-                required: t("validation.passwordRequired"),
-                minLength: {
-                  value: 8,
-                  message: t("validation.passwordMinLength"),
-                },
-              })}
-            />
-          </InputGroup>
-
-          <OptionsRow>
-            <RememberMeWrapper>
-              <Controller
-                name="rememberMe"
-                control={control}
-                render={({ field }) => (
-                  <Checkbox
-                    type="checkbox"
-                    checked={field.value}
-                    onChange={field.onChange}
-                  />
-                )}
+            <InputGroup>
+              <CustomInput
+                label={t("login.email")}
+                type="email"
+                error={errors.email?.message}
+                {...register("email", {
+                  required: t("validation.emailRequired"),
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: t("validation.emailInvalid"),
+                  },
+                })}
               />
-              {t("login.rememberMe")}
-            </RememberMeWrapper>
+            </InputGroup>
 
-            <ForgotPasswordLink
-              onClick={() => navigate(ROUTES.FORGOT_PASSWORD)}
+            <InputGroup>
+              <CustomInput
+                label={t("login.password")}
+                type={showPassword ? "text" : "password"}
+                error={errors.password?.message}
+                suffix={
+                  <EyeIcon onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
+                  </EyeIcon>
+                }
+                {...register("password", {
+                  required: t("validation.passwordRequired"),
+                  minLength: {
+                    value: 8,
+                    message: t("validation.passwordMinLength"),
+                  },
+                })}
+              />
+            </InputGroup>
+
+            <OptionsRow>
+              <RememberMeWrapper>
+                <Controller
+                  name="rememberMe"
+                  control={control}
+                  render={({ field }) => (
+                    <Checkbox
+                      type="checkbox"
+                      checked={field.value}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+                {t("login.rememberMe")}
+              </RememberMeWrapper>
+
+              <ForgotPasswordLink
+                onClick={() => navigate(ROUTES.FORGOT_PASSWORD)}
+              >
+                {t("login.forgotPassword")}
+              </ForgotPasswordLink>
+            </OptionsRow>
+
+            <CustomButton
+              type="submit"
+              loading={isLoading}
+              loadingText={t("login.submitting")}
             >
-              {t("login.forgotPassword")}
-            </ForgotPasswordLink>
-          </OptionsRow>
+              {t("login.submit")}
+            </CustomButton>
 
-          <CustomButton
-            type="submit"
-            loading={isLoading}
-            loadingText={t("login.submitting")}
-          >
-            {t("login.submit")}
-          </CustomButton>
-
-          <LinkText>
-            {t("login.noAccount")}{" "}
-            <Link to={ROUTES.REGISTER}>{t("login.register")}</Link>
-          </LinkText>
-        </FormEl>
-      </Card>
-    </Container>
+            <LinkText>
+              {t("login.noAccount")}{" "}
+              <Link to={ROUTES.REGISTER}>{t("login.register")}</Link>
+            </LinkText>
+          </FormEl>
+        </FormCard>
+      </FormPanel>
+    </PageWrapper>
   );
 }
 

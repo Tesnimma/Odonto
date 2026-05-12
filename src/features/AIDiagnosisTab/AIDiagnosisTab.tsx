@@ -1,18 +1,17 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import DiagnosisBanner from "./components/DiagnosisBanner/DiagnosisBanner";
 import XRayViewer from "./components/XRayViewer/XRayViewer";
 import FindingsList from "./components/FindingsList/FindingsList";
-import ValidationForm from "./components/ValidationForm/ValidationForm";
 import ReportCard from "./components/ReportCard/ReportCard";
 import type { FindingValidation } from "../../types/diagnosis.types";
 import {
   TabContainer,
   ContentWrapper,
   FindingsSection,
-  ValidationSection,
   ReportSection,
 } from "./AIDiagnosisTab.styles";
 import { useGetDiagnosisQuery } from "../../redux/api/diagnosisApi";
+import { enrichFindingsWithTeeth } from "./utils/toothEstimate";
 
 interface AIDiagnosisTabProps {
   diagnosisId?: number | null;  // ← changed from radiographId
@@ -24,7 +23,18 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
     skip: !diagnosisId,
   });
 
-  const findings = diagnosis?.findings ?? [];
+  const [imageDims, setImageDims] = useState<{ width: number; height: number } | null>(null);
+
+  const findings = useMemo(
+    () =>
+      enrichFindingsWithTeeth(
+        diagnosis?.findings ?? [],
+        imageDims?.width ?? 0,
+        imageDims?.height ?? 0,
+      ),
+    [diagnosis?.findings, imageDims],
+  );
+
   const status = isLoading
     ? "processing"
     : diagnosis?.status === "pending_review"
@@ -33,7 +43,6 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
 
   const [selectedFindingId, setSelectedFindingId] = useState<number | null>(null);
   const [validations, setValidations] = useState<FindingValidation>({});
-  const [dentistFeedback, setDentistFeedback] = useState("");
 
   const handleConfirm = (findingId: number) => {
     setSelectedFindingId(findingId);
@@ -64,6 +73,7 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
           selectedFindingId={selectedFindingId}
           onSelectFinding={setSelectedFindingId}
           imageUrl={imageUrl}
+          onImageLoad={(width, height) => setImageDims({ width, height })}
         />
         <FindingsSection>
           <FindingsList
@@ -75,17 +85,10 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
             onRejectFinding={handleReject}
           />
         </FindingsSection>
-        <ValidationSection>
-          <ValidationForm
-            feedback={dentistFeedback}
-            onFeedbackChange={setDentistFeedback}
-          />
-        </ValidationSection>
         <ReportSection>
           <ReportCard
             findings={findings}          // ← real data
             validations={validations}
-            feedback={dentistFeedback}
           />
         </ReportSection>
       </ContentWrapper>

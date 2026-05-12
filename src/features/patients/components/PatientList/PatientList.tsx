@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import {
   PageWrapper,
@@ -23,7 +24,8 @@ import PatientForm from "../PatientForm/PatientForm";
 import PatientDetail from "../PatientDetail/PatientDetail";
 import PatientTable from "../PatientTable/PatientTable";
 import type { Patient } from "../../../../types/patient.types";
-import type { ModalMode } from "../../../../types/ui.types";
+import type { DetailTab, ModalMode } from "../../../../types/ui.types";
+import { useGetPatientQuery } from "../../../../redux/api/patientApi";
 
 function PatientListSkeleton() {
   return (
@@ -53,6 +55,26 @@ function PatientList() {
   const [selectedPatient, setSelectedPatient] = useState<Patient | undefined>(
     undefined,
   );
+  const [initialTab, setInitialTab] = useState<DetailTab | undefined>(undefined);
+
+  // Notifications link here as /patients?patientId=X&tab=diagnosis. Fetch the patient
+  // by id and auto-open the detail modal on the requested tab, then clear the params so
+  // navigating away and back doesn't re-open the modal.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const deepLinkPatientId = searchParams.get("patientId");
+  const deepLinkTab = searchParams.get("tab") as DetailTab | null;
+  const { data: deepLinkPatient } = useGetPatientQuery(
+    Number(deepLinkPatientId),
+    { skip: !deepLinkPatientId },
+  );
+
+  useEffect(() => {
+    if (!deepLinkPatient) return;
+    setSelectedPatient(deepLinkPatient);
+    setInitialTab(deepLinkTab ?? "overview");
+    setModalMode("view");
+    setSearchParams({}, { replace: true });
+  }, [deepLinkPatient, deepLinkTab, setSearchParams]);
 
   const {
     patients,
@@ -95,6 +117,7 @@ function PatientList() {
   const handleClose = () => {
     setModalMode(null);
     setSelectedPatient(undefined);
+    setInitialTab(undefined);
   };
 
   const handleSuccess = () => {
@@ -183,7 +206,11 @@ function PatientList() {
         title={modalTitle()}
       >
         {modalMode === "view" && selectedPatient && (
-          <PatientDetail patient={selectedPatient} onEdit={switchToEdit} />
+          <PatientDetail
+            patient={selectedPatient}
+            onEdit={switchToEdit}
+            initialTab={initialTab}
+          />
         )}
         {(modalMode === "edit" || modalMode === "create") && (
           <PatientForm

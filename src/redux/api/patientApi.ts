@@ -24,6 +24,12 @@ export const patientApi = createApi({
       providesTags: ["Patient"],
     }),
 
+    getPatient: builder.query<Patient, number>({
+      query: (id) => ({ url: ENDPOINTS.PATIENTS.GET(id), method: "GET" }),
+      transformResponse: (response: { data: Patient }) => response.data,
+      providesTags: (_result, _error, id) => [{ type: "Patient", id }],
+    }),
+
     createPatient: builder.mutation<Patient, PatientFormData>({
       query: (payload) => ({
         url: ENDPOINTS.PATIENTS.CREATE,
@@ -59,6 +65,7 @@ export const patientApi = createApi({
 
 export const {
   useGetPatientsQuery,
+  useGetPatientQuery,
   useCreatePatientMutation,
   useUpdatePatientMutation,
   useDeletePatientMutation,

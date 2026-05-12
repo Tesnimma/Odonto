@@ -27,6 +27,68 @@ export const ImageContainer = styled.div`
   justify-content: center;
 `;
 
+export const ZoomStage = styled.div<{
+  $isDragging: boolean;
+  $isPannable: boolean;
+  $panX: number;
+  $panY: number;
+  $zoom: number;
+}>`
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: ${({ $isDragging, $isPannable }) =>
+    $isDragging ? "grabbing" : $isPannable ? "grab" : "zoom-in"};
+  touch-action: none;
+  transform: translate(${({ $panX }) => $panX}px, ${({ $panY }) => $panY}px)
+    scale(${({ $zoom }) => $zoom});
+  transform-origin: center;
+  transition: ${({ $isDragging }) => ($isDragging ? "none" : "transform 160ms ease")};
+`;
+
+export const ZoomControls = styled.div`
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 8px;
+  background: ${colors.white};
+  box-shadow: 0 8px 20px ${colors.boxShadow};
+`;
+
+export const ZoomControlButton = styled.button`
+  width: 32px;
+  height: 32px;
+  border: 1px solid ${colors.gray200};
+  border-radius: 6px;
+  background: ${colors.white};
+  color: ${colors.textDark};
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background 150ms ease;
+
+  &:hover:not(:disabled) {
+    border-color: ${colors.primary};
+    color: ${colors.primary};
+    background: ${colors.bgLight};
+  }
+
+  &:disabled {
+    color: ${colors.gray400};
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+`;
+
 export const PlaceholderImage = styled.div`
   width: 100%;
   height: 100%;
@@ -44,11 +106,56 @@ export const XrayImage = styled.img`
 
 export const SvgOverlay = styled.svg`
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 
   &:active {
     cursor: grabbing;
+  }
+`;
+
+export const LightboxOverlay = styled.div`
+  position: fixed;
+  inset: 0;
+  background: ${colors.overlay};
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+export const LightboxFrame = styled.div`
+  position: relative;
+  display: flex;
+  max-width: 90vw;
+  max-height: 90vh;
+`;
+
+export const LightboxImage = styled.img`
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+`;
+
+export const LightboxClose = styled.button`
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: ${colors.white};
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: ${colors.shadow};
   }
 `;
 

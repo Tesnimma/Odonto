@@ -1,10 +1,10 @@
 import styled from "styled-components";
 import colors from "../../../../config/constants/colors";
 import typography from "../../../../config/constants/typography";
-import { Card as BaseCard } from "../../../../components/Form.styles";
+import { FormCard as BaseFormCard } from "../AuthLayout/AuthLayout.styles";
 
-export const Card = styled(BaseCard)`
-  max-width: 600px;
+export const FormCard = styled(BaseFormCard)`
+  max-width: 540px;
 `;
 
 export const Row = styled.div`

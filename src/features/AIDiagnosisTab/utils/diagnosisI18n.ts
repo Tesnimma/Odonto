@@ -8,6 +8,15 @@ export function getDiagnosisFindingText(
   finding: Finding,
   field: DiagnosisFindingField,
 ) {
+  if (field === "tooth" && finding.toothNumber) {
+    return t("diagnosis.tooth", {
+      number: finding.toothNumber,
+      region: finding.toothRegion
+        ? t(`diagnosis.toothRegion.${finding.toothRegion}`)
+        : "",
+    });
+  }
+
   return t(`diagnosis.findings.${finding.findingKey}.${field}`);
 }
 

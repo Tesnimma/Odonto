@@ -1,4 +1,9 @@
 export type SeverityLevel = "urgent" | "moderate" | "watch";
+export type ToothRegion =
+  | "upperRight"
+  | "upperLeft"
+  | "lowerRight"
+  | "lowerLeft";
 
 export type DiagnosisFindingKey =
   | "Caries"
@@ -24,6 +29,8 @@ export interface Finding {
   severity: SeverityLevel;
   confidence: number;
   bbox: BoundingBox;
+  toothNumber?: string;
+  toothRegion?: ToothRegion;
 }
 
 export type DiagnosisStatus = "processing" | "pending_review" | "done";
@@ -35,6 +42,14 @@ export interface RawAiFinding {
   bbox: { x1: number; y1: number; x2: number; y2: number };
 }
 
+export interface RawRadiograph {
+  id: number;
+  imagePath: string;
+  imageUrl: string;
+  imageWidth: number | null;
+  imageHeight: number | null;
+}
+
 export interface RawDiagnosis {
   id: number;
   radiograph_id: number;
@@ -43,6 +58,7 @@ export interface RawDiagnosis {
   dentist_notes: string | null;
   created_at: string;
   updated_at: string;
+  radiograph?: RawRadiograph;
 }
 
 export interface ValidationState {

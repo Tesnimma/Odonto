@@ -6,6 +6,8 @@ export interface Radiograph {
   userId: number;
   imagePath: string;
   imageUrl: string;
+  imageWidth: number | null;
+  imageHeight: number | null;
   imageType: RadiographImageType;
   status: RadiographStatus;
   notes: string | null;

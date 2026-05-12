@@ -14,6 +14,7 @@ const spin = keyframes`
 export const BannerContainer = styled.div<{ $status: "processing" | "done" }>`
   padding: 12px 16px;
   border-radius: 12px;
+  gap: 9px;
   display: flex;
   align-items: center;
   font-size: ${typography.fontSize.sm};

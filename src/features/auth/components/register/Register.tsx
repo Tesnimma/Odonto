@@ -12,18 +12,21 @@ import CustomInput from "../../../../components/CustomInput/CustomInput";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import RadioGroup from "../../../../components/RadioGroup/RadioGroup";
 import {
-  Container,
   ErrorMessage,
   EyeIcon,
   FormEl,
-  Header,
   InputGroup,
   LinkText,
-  Logo,
-  Subtitle,
-  Title,
 } from "../../../../components/Form.styles";
-import { AssistantTitle, Row, Card } from "./Register.styles";
+import AuthBrandPanel from "../AuthLayout/AuthBrandPanel";
+import {
+  PageWrapper,
+  FormPanel,
+  FormHeader,
+  FormTitle,
+  FormSubtitle,
+} from "../AuthLayout/AuthLayout.styles";
+import { AssistantTitle, Row, FormCard } from "./Register.styles";
 import { ROUTES } from "../../../../config/constants/routes";
 import { toTitleCase } from "../../../../utils/strings";
 
@@ -106,179 +109,182 @@ function Register() {
   };
 
   return (
-    <Container>
-      <Card>
-        <Header>
-          <Logo>{t("app.name")}</Logo>
-          <Subtitle>{t("app.subtitle")}</Subtitle>
-        </Header>
+    <PageWrapper>
+      <AuthBrandPanel />
 
-        <FormEl onSubmit={handleSubmit(onSubmit)}>
-          <Title>{t("register.title")}</Title>
-          {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
+      <FormPanel>
+        <FormCard>
+          <FormHeader>
+            <FormTitle>{t("register.title")}</FormTitle>
+            <FormSubtitle>{t("register.subtitle")}</FormSubtitle>
+          </FormHeader>
 
-          <Row>
-            <CustomInput
-              label={t("register.firstName")}
-              error={errors.firstName?.message}
-              {...register("firstName", {
-                required: t("validation.firstNameRequired"),
-              })}
-            />
-            <CustomInput
-              label={t("register.lastName")}
-              error={errors.lastName?.message}
-              {...register("lastName", {
-                required: t("validation.lastNameRequired"),
-              })}
-            />
-          </Row>
+          <FormEl onSubmit={handleSubmit(onSubmit)}>
+            {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
 
-          <CustomInput
-            label={t("register.email")}
-            type="email"
-            error={errors.email?.message}
-            {...register("email", {
-              required: t("validation.emailRequired"),
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: t("validation.emailInvalid"),
-              },
-            })}
-          />
-
-          <CustomInput
-            label={t("register.password")}
-            type={showPassword ? "text" : "password"}
-            error={errors.password?.message}
-            suffix={
-              <EyeIcon onClick={() => setShowPassword(!showPassword)}>
-                {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-              </EyeIcon>
-            }
-            {...register("password", {
-              required: t("validation.passwordRequired"),
-              minLength: {
-                value: 8,
-                message: t("validation.passwordMinLength"),
-              },
-            })}
-          />
-
-          <CustomInput
-            label={t("register.confirmPassword")}
-            type={showConfirmPassword ? "text" : "password"}
-            error={errors.password_confirmation?.message}
-            suffix={
-              <EyeIcon
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                {showConfirmPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
-              </EyeIcon>
-            }
-            {...register("password_confirmation", {
-              required: t("validation.confirmPasswordRequired"),
-              validate: (value) =>
-                value === password || t("register.passwordsMismatch"),
-            })}
-          />
-
-          <InputGroup>
-            <Controller
-              name="hasAssistant"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  label={t("register.assistantQuestion")}
-                  name="hasAssistant"
-                  value={field.value}
-                  onChange={(val) => field.onChange(Boolean(val))}
-                  required
-                  options={[
-                    { label: t("register.yes"), value: true },
-                    { label: t("register.no"), value: false },
-                  ]}
-                />
-              )}
-            />
-          </InputGroup>
-
-          {hasAssistant && (
-            <>
-              <AssistantTitle>{t("register.assistantInfo")}</AssistantTitle>
-              <Row>
-                <CustomInput
-                  label={t("register.assistantFirstName")}
-                  error={errors.assistant?.firstName?.message}
-                  {...register("assistant.firstName", {
-                    required: t("validation.firstNameRequired"),
-                  })}
-                />
-                <CustomInput
-                  label={t("register.assistantLastName")}
-                  error={errors.assistant?.lastName?.message}
-                  {...register("assistant.lastName", {
-                    required: t("validation.lastNameRequired"),
-                  })}
-                />
-              </Row>
-
+            <Row>
               <CustomInput
-                label={t("register.assistantEmail")}
-                type="email"
-                error={errors.assistant?.email?.message}
-                {...register("assistant.email", {
-                  required: t("validation.emailRequired"),
-                  pattern: {
-                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                    message: t("validation.emailInvalid"),
-                  },
+                label={t("register.firstName")}
+                error={errors.firstName?.message}
+                {...register("firstName", {
+                  required: t("validation.firstNameRequired"),
                 })}
               />
-
               <CustomInput
-                label={t("register.assistantPassword")}
-                type={showAssistantPassword ? "text" : "password"}
-                error={errors.assistant?.password?.message}
-                suffix={
-                  <EyeIcon
-                    onClick={() =>
-                      setShowAssistantPassword(!showAssistantPassword)
-                    }
-                  >
-                    {showAssistantPassword ? (
-                      <AiFillEyeInvisible />
-                    ) : (
-                      <AiFillEye />
-                    )}
-                  </EyeIcon>
-                }
-                {...register("assistant.password", {
-                  required: t("validation.passwordRequired"),
-                  minLength: {
-                    value: 8,
-                    message: t("validation.passwordMinLength"),
-                  },
+                label={t("register.lastName")}
+                error={errors.lastName?.message}
+                {...register("lastName", {
+                  required: t("validation.lastNameRequired"),
                 })}
               />
-            </>
-          )}
+            </Row>
 
-          <CustomButton
-            type="submit"
-            loading={isSubmitting}
-            loadingText={t("register.creating")}
-          >
-            {t("register.submit")}
-          </CustomButton>
+            <CustomInput
+              label={t("register.email")}
+              type="email"
+              error={errors.email?.message}
+              {...register("email", {
+                required: t("validation.emailRequired"),
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: t("validation.emailInvalid"),
+                },
+              })}
+            />
 
-          <LinkText>
-            {t("register.haveAccount")}{" "}
-            <Link to={ROUTES.LOGIN}>{t("register.login")}</Link>
-          </LinkText>
-        </FormEl>
-      </Card>
-    </Container>
+            <CustomInput
+              label={t("register.password")}
+              type={showPassword ? "text" : "password"}
+              error={errors.password?.message}
+              suffix={
+                <EyeIcon onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
+                </EyeIcon>
+              }
+              {...register("password", {
+                required: t("validation.passwordRequired"),
+                minLength: {
+                  value: 8,
+                  message: t("validation.passwordMinLength"),
+                },
+              })}
+            />
+
+            <CustomInput
+              label={t("register.confirmPassword")}
+              type={showConfirmPassword ? "text" : "password"}
+              error={errors.password_confirmation?.message}
+              suffix={
+                <EyeIcon
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                >
+                  {showConfirmPassword ? <AiFillEyeInvisible /> : <AiFillEye />}
+                </EyeIcon>
+              }
+              {...register("password_confirmation", {
+                required: t("validation.confirmPasswordRequired"),
+                validate: (value) =>
+                  value === password || t("register.passwordsMismatch"),
+              })}
+            />
+
+            <InputGroup>
+              <Controller
+                name="hasAssistant"
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup
+                    label={t("register.assistantQuestion")}
+                    name="hasAssistant"
+                    value={field.value}
+                    onChange={(val) => field.onChange(Boolean(val))}
+                    required
+                    options={[
+                      { label: t("register.yes"), value: true },
+                      { label: t("register.no"), value: false },
+                    ]}
+                  />
+                )}
+              />
+            </InputGroup>
+
+            {hasAssistant && (
+              <>
+                <AssistantTitle>{t("register.assistantInfo")}</AssistantTitle>
+                <Row>
+                  <CustomInput
+                    label={t("register.assistantFirstName")}
+                    error={errors.assistant?.firstName?.message}
+                    {...register("assistant.firstName", {
+                      required: t("validation.firstNameRequired"),
+                    })}
+                  />
+                  <CustomInput
+                    label={t("register.assistantLastName")}
+                    error={errors.assistant?.lastName?.message}
+                    {...register("assistant.lastName", {
+                      required: t("validation.lastNameRequired"),
+                    })}
+                  />
+                </Row>
+
+                <CustomInput
+                  label={t("register.assistantEmail")}
+                  type="email"
+                  error={errors.assistant?.email?.message}
+                  {...register("assistant.email", {
+                    required: t("validation.emailRequired"),
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: t("validation.emailInvalid"),
+                    },
+                  })}
+                />
+
+                <CustomInput
+                  label={t("register.assistantPassword")}
+                  type={showAssistantPassword ? "text" : "password"}
+                  error={errors.assistant?.password?.message}
+                  suffix={
+                    <EyeIcon
+                      onClick={() =>
+                        setShowAssistantPassword(!showAssistantPassword)
+                      }
+                    >
+                      {showAssistantPassword ? (
+                        <AiFillEyeInvisible />
+                      ) : (
+                        <AiFillEye />
+                      )}
+                    </EyeIcon>
+                  }
+                  {...register("assistant.password", {
+                    required: t("validation.passwordRequired"),
+                    minLength: {
+                      value: 8,
+                      message: t("validation.passwordMinLength"),
+                    },
+                  })}
+                />
+              </>
+            )}
+
+            <CustomButton
+              type="submit"
+              loading={isSubmitting}
+              loadingText={t("register.creating")}
+            >
+              {t("register.submit")}
+            </CustomButton>
+
+            <LinkText>
+              {t("register.haveAccount")}{" "}
+              <Link to={ROUTES.LOGIN}>{t("register.login")}</Link>
+            </LinkText>
+          </FormEl>
+        </FormCard>
+      </FormPanel>
+    </PageWrapper>
   );
 }
 

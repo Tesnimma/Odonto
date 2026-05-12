@@ -21,10 +21,6 @@ export const FindingsSection = styled.div`
   flex-direction: column;
 `;
 
-export const ValidationSection = styled.div`
-  flex: 0 0 auto;
-`;
-
 export const ReportSection = styled.div`
   flex: 0 0 auto;
 `;

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { AlertTriangle, CalendarClock, Bell } from "lucide-react";
+import { CalendarClock, Bell } from "lucide-react";
 import type { Notification } from "../../../../types/notification.types";
+import { ROUTES, DASHBOARD_ROUTES } from "../../../../config/constants/routes";
 import {
   Panel,
   PanelHeader,
@@ -26,7 +27,6 @@ interface NotificationPanelProps {
 
 const NOTIFICATION_ICONS: Record<string, React.ReactNode> = {
   diagnosis_ready: <Bell size={18} />,
-  low_confidence: <AlertTriangle size={18} />,
   appointment_reminder: <CalendarClock size={18} />,
 };
 
@@ -49,10 +49,28 @@ function NotificationPanel({
   const navigate = useNavigate();
   const { t } = useTranslation();
 
+  const routeFor = (notif: Notification): string => {
+    // All notifications open the same patient-detail modal; the kind determines which
+    // tab is preselected. We match on either the short key or the Laravel FQCN since
+    // both shapes can appear in the WS payload depending on backend overrides.
+    // Note: we intentionally do NOT trust notif.data.action_url — the backend currently
+    // sends paths like "/diagnoses/20" that don't exist in this SPA's route table.
+    const type = notif.data.type ?? notif.type;
+    const patientId = notif.data.patient_id;
+    const base = `${ROUTES.DASHBOARD}/${DASHBOARD_ROUTES.PATIENTS}`;
+    if (!patientId) return base;
+
+    const isDiagnosis =
+      type?.includes("Diagnosis") || type === "diagnosis_ready";
+    const tab = isDiagnosis ? "diagnosis" : "overview";
+    return `${base}?patientId=${patientId}&tab=${tab}`;
+  };
+
   const handleClick = (notif: Notification) => {
+    console.log("[notif click] data:", notif.data);
     if (!notif.read_at) onMarkAsRead(notif.id);
     onClose();
-    navigate(notif.data.action_url);
+    navigate(routeFor(notif));
   };
 
   return (
