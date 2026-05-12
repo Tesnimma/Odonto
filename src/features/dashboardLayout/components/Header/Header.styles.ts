@@ -97,3 +97,26 @@ export const AvatarButton = styled.button`
 export const AvatarWrapper = styled.div`
   position: relative;
 `;
+
+export const NotificationBadge = styled.span`
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  background: ${colors.error};
+  border-radius: 8px;
+  border: 1.5px solid ${colors.white};
+  font-size: 9px;
+  font-weight: ${typography.fontWeight.bold};
+  font-family: ${typography.fontFamily.primary};
+  color: ${colors.white};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+`;
+
+export const NotificationWrapper = styled.div`
+  position: relative;
+`;

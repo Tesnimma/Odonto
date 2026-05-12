@@ -63,10 +63,12 @@ function AssistantsSettings() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [editingAssistant, setEditingAssistant] =
-    useState<Assistant | null>(null);
-  const [assistantToDelete, setAssistantToDelete] =
-    useState<Assistant | null>(null);
+  const [editingAssistant, setEditingAssistant] = useState<Assistant | null>(
+    null,
+  );
+  const [assistantToDelete, setAssistantToDelete] = useState<Assistant | null>(
+    null,
+  );
   const [status, setStatus] = useState<{
     tone: "success" | "error";
     message: string;
@@ -196,8 +198,6 @@ function AssistantsSettings() {
         </CustomButton>
       </HeaderRow>
 
-      {status && <StatusText $tone={status.tone}>{status.message}</StatusText>}
-
       {isLoading ? null : assistants.length > 0 ? (
         <AssistantList>
           {assistants.map((assistant) => (
@@ -243,7 +243,10 @@ function AssistantsSettings() {
             : "settings.assistants.addModalTitle",
         )}
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={() => {
+          setIsModalOpen(false);
+          setStatus(null);
+        }}
       >
         <FormEl onSubmit={handleSubmit(onSubmit)}>
           <FormGrid>
@@ -310,13 +313,19 @@ function AssistantsSettings() {
           {editingAssistant && (
             <FieldHint>{t("settings.assistants.passwordEditHint")}</FieldHint>
           )}
+          {status && (
+            <StatusText $tone={status.tone}>{status.message}</StatusText>
+          )}
 
           <ModalActions>
             <CustomButton
               type="button"
               variant="outline"
               fullWidth={false}
-              onClick={() => setIsModalOpen(false)}
+              onClick={() => {
+                setIsModalOpen(false);
+                setStatus(null);
+              }}
             >
               {t("settings.assistants.cancel")}
             </CustomButton>

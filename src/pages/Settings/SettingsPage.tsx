@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Bell, Building2, UserRound, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import AssistantsSettings from "../../features/AssistantsSettings/AssistantsSettings";
+import NotificationSettings from "../../features/NotificationSettings/NotificationSettings";
 import ClinicSettings from "../../components/ClinicSettings/ClinicSettings";
 import ProfileSettings from "../../components/ProfileSettings/ProfileSettings";
 import useAvailabilityDraft from "../../hooks/useAvailabilityDraft";
 import PageHeader from "../../components/PageHeader/PageHeader";
-import { ClinicSectionTitle } from "../../components/ClinicSettings/ClinicSettings.styles";
 import {
   ContentCard,
   PageWrapper,
@@ -68,12 +68,8 @@ function SettingsPage() {
       <ContentCard $plain={activeTab === "profile"}>
         {activeTab === "profile" && <ProfileSettings />}
         {activeTab === "clinic" && <ClinicSettings {...availabilityDraft} />}
+        {activeTab === "notifications" && <NotificationSettings />}
         {activeTab === "assistants" && <AssistantsSettings />}
-        {activeTab !== "profile" &&
-          activeTab !== "clinic" &&
-          activeTab !== "assistants" && (
-            <ClinicSectionTitle>{t(`settings.${activeTab}.title`)}</ClinicSectionTitle>
-        )}
       </ContentCard>
     </PageWrapper>
   );
