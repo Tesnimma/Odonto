@@ -57,7 +57,7 @@ function AppointmentsPageSkeleton() {
 
 function AppointmentsPage() {
   const { t } = useTranslation();
-  const [view, setView] = useState<"list" | "calendar">("list");
+  const [view, setView] = useState<"list" | "calendar">("calendar");
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [selectedAppointment, setSelectedAppointment] = useState<
     Appointment | undefined
@@ -82,7 +82,7 @@ function AppointmentsPage() {
     hasActiveFilters,
     clearFilters,
     refetch,
-  } = useAppointments();
+  } = useAppointments({ perPage: view === "calendar" ? 100 : 15 });
 
   const [deleteAppointment, { isLoading: isDeleting }] =
     useDeleteAppointmentMutation();

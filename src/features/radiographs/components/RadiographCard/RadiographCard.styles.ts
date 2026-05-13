@@ -2,14 +2,14 @@ import styled from "styled-components";
 import colors from "../../../../config/constants/colors";
 import typography from "../../../../config/constants/typography";
 
-export const Card = styled.div`
+export const Card = styled.div<{ $isSelected?: boolean }>`
   background: ${colors.white};
   border-radius: 12px;
-  border: 1px solid ${colors.gray200};
+  border: 1px solid ${({ $isSelected }) => $isSelected ? colors.primary : colors.gray200};
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 
   &:hover {
     box-shadow: 0 4px 16px ${colors.shadowHover};

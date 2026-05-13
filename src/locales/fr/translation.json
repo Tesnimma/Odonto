@@ -55,10 +55,18 @@
     "deleteTitle": "Supprimer la radiographie",
     "deleteMessage": "Êtes-vous sûr de vouloir supprimer cette radiographie ? Cette action est irréversible.",
     "deleteConfirm": "Supprimer",
-    "deleteCancel": "Annuler"
+    "deleteCancel": "Annuler",
+    "viewDiagnosis": "Voir le diagnostic"
+  },
+  "auth": {
+    "brandHeadline": "Un diagnostic dentaire plus intelligent, en quelques secondes.",
+    "brandFeature1": "Analyse de radiographies assistée par IA",
+    "brandFeature2": "Dossiers patients et rendez-vous au même endroit",
+    "brandFeature3": "Notifications en temps réel pour votre équipe"
   },
   "login": {
-    "title": "Connexion",
+    "title": "Bon retour",
+    "subtitle": "Connectez-vous pour accéder à votre espace de diagnostic dentaire.",
     "email": "Email",
     "password": "Mot de passe",
     "submit": "Connexion",
@@ -85,7 +93,8 @@
     "settings": "Paramètres"
   },
   "register": {
-    "title": "Créer un compte",
+    "title": "Créer votre compte",
+    "subtitle": "Configurez votre espace et commencez à diagnostiquer en quelques minutes.",
     "firstName": "Prénom",
     "lastName": "Nom",
     "email": "Email",
@@ -300,8 +309,6 @@
         "hint": "Choisissez les événements pour lesquels vous souhaitez recevoir des notifications.",
         "diagnosis_ready": "Diagnostic IA prêt",
         "diagnosis_ready_desc": "Recevez une notification lorsqu'un diagnostic IA est prêt à être examiné.",
-        "low_confidence": "Alerte de faible confiance",
-        "low_confidence_desc": "Recevez une notification lorsqu'un diagnostic a un score de confiance faible.",
         "appointment": "Rappels de rendez-vous",
         "appointment_desc": "Recevez une notification pour les rendez-vous à venir."
       },
@@ -434,9 +441,17 @@
     "deleteCancel": "Annuler"
   },
   "diagnosis": {
+    "noRadiographsUploaded": "Aucune radiographie importée pour le moment",
     "processingMessage": "Le modèle d'IA analyse la radiographie, cela peut prendre quelques secondes...",
     "completedMessage": "Analyse IA terminée!",
     "findingsDetected": "{{count}} résultats détectés",
+    "tooth": "Dent #{{number}} ({{region}})",
+    "toothRegion": {
+      "upperRight": "supérieure droite",
+      "upperLeft": "supérieure gauche",
+      "lowerRight": "inférieure droite",
+      "lowerLeft": "inférieure gauche"
+    },
     "severity": {
       "urgent": "Urgente",
       "moderate": "Modérée",
@@ -448,17 +463,18 @@
     },
     "validation": {
       "title": "Valider : {{name}}",
-      "feedbackTitle": "Retour du dentiste (optionnel)",
       "confirm": "Confirmer",
       "reject": "Rejeter",
       "confirmFinding": "Confirmer le résultat : {{name}}",
-      "rejectFinding": "Rejeter le résultat : {{name}}",
-      "notesLabel": "Notes du dentiste (optionnel)",
-      "notesPlaceholder": "Ajouter une observation clinique..."
+      "rejectFinding": "Rejeter le résultat : {{name}}"
     },
     "viewer": {
       "placeholder": "Espace réservé pour la radiographie - [Aucune image importée]",
       "imageAlt": "Radiographie",
+      "zoomIn": "Zoom avant",
+      "zoomOut": "Zoom arrière",
+      "resetZoom": "Réinitialiser le zoom",
+      "closeFullscreen": "Fermer le plein écran",
       "legend": {
         "urgent": "Gravité urgente",
         "moderate": "Gravité modérée",
@@ -486,8 +502,7 @@
       },
       "sections": {
         "confirmed": "Résultats confirmés",
-        "rejected": "Résultats rejetés",
-        "feedback": "Retour du dentiste"
+        "rejected": "Résultats rejetés"
       },
       "confidence": "{{value}} % de confiance",
       "downloadingMessage": "Téléchargement du rapport PDF..."
@@ -502,17 +517,9 @@
         "name": "Lésion périapicale",
         "tooth": "Dent #47 (molaire inférieure droite)",
         "description": "Radioclarté périapicale compatible avec une parodontite apicale chronique."
-      },
-      "boneResorption": {
-        "name": "Résorption osseuse",
-        "tooth": "Dent #26 (molaire supérieure gauche)",
-        "description": "Perte osseuse alvéolaire horizontale d'environ 2-3 mm, avec possible atteinte parodontale."
-      },
-      "supragingivalCalculus": {
-        "name": "Calcul supragingival",
-        "tooth": "Dents #31-41 (secteur antérieur inférieur)",
-        "description": "Dépôts radio-opaques denses compatibles avec une accumulation de tartre minéralisé."
       }
+      
+      
     }
   },
   "notifications": {

@@ -15,6 +15,7 @@ export const ListHeader = styled.div`
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 4px;
+  margin-top: 14px;
 `;
 
 export const ListTitle = styled.h3`
@@ -71,7 +72,7 @@ export const EmptyMessage = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 150px;
+  min-height: 10px;
   color: ${colors.textGray};
   font-size: ${typography.fontSize.sm};
   text-align: center;

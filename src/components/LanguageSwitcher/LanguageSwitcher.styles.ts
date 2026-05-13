@@ -6,15 +6,14 @@ export const Wrapper = styled.div`
   display: inline-flex;
   background: ${colors.gray100};
   border-radius: 9999px;
-  padding: 4px;
-  box-shadow: 0 1px 2px ${colors.gray300};
+  padding: 3px;
 `;
 
 export const Button = styled.button<{ $active: boolean }>`
   border: none;
   background: ${({ $active }) => ($active ? colors.secondary : "transparent")};
   color: ${({ $active }) => ($active ? "white" : colors.gray800)};
-  padding: 6px 10px;
+  padding: 5px 6px;
   border-radius: 9999px;
   cursor: pointer;
   font-weight: ${typography.fontWeight.semibold};

@@ -17,7 +17,6 @@ import {
   ReportPreviewBox,
   ReportSection,
   ReportSectionTitle,
-  ReportText,
   ReportItem,
   DownloadButton,
   LoadingSpinner,
@@ -28,10 +27,9 @@ import { getDiagnosisFindingText } from "../../utils/diagnosisI18n";
 interface ReportCardProps {
   findings: Finding[];
   validations: FindingValidation;
-  feedback: string;
 }
 
-function ReportCard({ findings, validations, feedback }: ReportCardProps) {
+function ReportCard({ findings, validations }: ReportCardProps) {
   const { t } = useTranslation();
   const [isGenerating, setIsGenerating] = useState(false);
   const [isGenerated, setIsGenerated] = useState(false);
@@ -86,7 +84,6 @@ function ReportCard({ findings, validations, feedback }: ReportCardProps) {
   const rejectedFindings = findings.filter(
     (f) => validations[f.id]?.rejected === true,
   );
-  const trimmedFeedback = feedback.trim();
 
   return (
     <CardContainer>
@@ -167,14 +164,6 @@ function ReportCard({ findings, validations, feedback }: ReportCardProps) {
                 </ReportSection>
               )}
 
-              {trimmedFeedback && (
-                <ReportSection>
-                  <ReportSectionTitle>
-                    {t("diagnosis.report.sections.feedback")}
-                  </ReportSectionTitle>
-                  <ReportText>{trimmedFeedback}</ReportText>
-                </ReportSection>
-              )}
             </ReportPreviewBox>
 
             <DownloadButton onClick={handleDownloadPDF}>

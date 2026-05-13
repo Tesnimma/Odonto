@@ -7,7 +7,10 @@ import {
   FindingsListScroll,
   EmptyMessage,
 } from "./FindingsList.styles";
-import type { Finding, FindingValidation } from "../../../../types/diagnosis.types";
+import type {
+  Finding,
+  FindingValidation,
+} from "../../../../types/diagnosis.types";
 import FindingItem from "../FindingItem/FindingItem";
 
 interface FindingsListProps {
@@ -21,7 +24,9 @@ interface FindingsListProps {
 
 function FindingsList({
   findings,
+  selectedFindingId,
   validations,
+  onSelectFinding,
   onConfirmFinding,
   onRejectFinding,
 }: FindingsListProps) {
@@ -42,9 +47,12 @@ function FindingsList({
             <FindingItem
               key={finding.id}
               finding={finding}
+              isSelected={selectedFindingId === finding.id}
               validation={validations[finding.id]}
               onConfirm={() => onConfirmFinding(finding.id)}
-              onReject={() => onRejectFinding(finding.id)} isSelected={false}            />
+              onReject={() => onRejectFinding(finding.id)}
+              onSelect={() => onSelectFinding(finding.id)}
+            />
           ))}
         </FindingsListScroll>
       ) : (

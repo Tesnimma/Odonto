@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useGetAppointmentsQuery } from "../../../redux/api/appointmentApi";
 import type { AppointmentStatus } from "../../../config/enums/appointment.enums";
 import useDebounce from "../../../hooks/useDebounce";
 
 
-function useAppointments() {
+interface UseAppointmentsOptions {
+  perPage?: number;
+}
+
+function useAppointments({ perPage = 15 }: UseAppointmentsOptions = {}) {
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState<AppointmentStatus | undefined>(undefined);
   const [dateFrom, setDateFrom] = useState<string>("");
@@ -16,11 +20,13 @@ function useAppointments() {
 
   const { data, isLoading, isError, refetch } = useGetAppointmentsQuery({
     page,
-    perPage: 15,
+    perPage,
     status,
     dateFrom: dateFrom || undefined,
     dateTo: dateTo || undefined,
     search: debouncedSearch || undefined,
+    sortBy: "created_at",
+    sortOrder: "desc",
   });
 
   const clearFilters = () => {
@@ -31,8 +37,13 @@ function useAppointments() {
     setPage(1);
   };
 
+  const sortedAppointments = useMemo(
+    () => [...(data?.data ?? [])].sort((a, b) => b.id - a.id),
+    [data?.data],
+  );
+
   return {
-    appointments: data?.data ?? [],
+    appointments: sortedAppointments,
     loading: isLoading,
     error: isError,
     total: data?.total ?? 0,

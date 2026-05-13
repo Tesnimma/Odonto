@@ -6,8 +6,8 @@ export const OptionsRow = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 35px;
-  margin-top: -25px;
+  margin-bottom: 28px;
+  margin-top: -10px;
   font-size: ${typography.fontSize.sm};
 `;
 

@@ -30,6 +30,7 @@ interface FindingItemProps {
   validation?: ValidationState;
   onConfirm: () => void;
   onReject: () => void;
+  onSelect: () => void;
 }
 
 function FindingItem({
@@ -38,6 +39,7 @@ function FindingItem({
   validation,
   onConfirm,
   onReject,
+  onSelect,
 }: FindingItemProps) {
   const { t } = useTranslation();
   const validationStatus = validation?.confirmed
@@ -58,7 +60,7 @@ function FindingItem({
   };
 
   return (
-    <ItemContainer $isSelected={isSelected}>
+    <ItemContainer $isSelected={isSelected} onClick={onSelect}>
       <Header>
         <FindingName>{findingName}</FindingName>
         <HeaderActions>
@@ -71,8 +73,6 @@ function FindingItem({
               $type="confirm"
               $active={validationStatus === true}
               onClick={handleConfirmClick}
-              
-             
             >
               <CheckCircle2 size={21} strokeWidth={2.25} />
             </ValidationIconButton>

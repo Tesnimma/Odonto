@@ -16,18 +16,29 @@ import {
   LightboxClose,
   EmptyText,
 } from "./RadiographGallery.styles";
+import type { Radiograph } from "../../../../types/radiograph.types";
 
 interface RadiographGalleryProps {
   patientId: number;
   patientName: string;
+  selectedRadiographId?: number;
+  onSelect?: (radiograph: Radiograph) => void;
 }
 
-function RadiographGallery({ patientId, patientName }: RadiographGalleryProps) {
+function RadiographGallery({
+  patientId,
+  patientName,
+  selectedRadiographId,
+  onSelect,
+}: RadiographGalleryProps) {
   const { t } = useTranslation();
   const [uploadOpen, setUploadOpen] = useState(false);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
-  const { data, refetch } = useGetRadiographsQuery({ patientId: patientId, perPage: 50 });
+  const { data, refetch } = useGetRadiographsQuery({
+    patientId: patientId,
+    perPage: 50,
+  });
   const radiographs = data?.data ?? [];
 
   const handleSuccess = () => {
@@ -41,7 +52,11 @@ function RadiographGallery({ patientId, patientName }: RadiographGalleryProps) {
         <GalleryTitle>
           {t("radiographs.gallery.title")} ({radiographs.length})
         </GalleryTitle>
-        <CustomButton fullWidth={false} size="sm" onClick={() => setUploadOpen(true)}>
+        <CustomButton
+          fullWidth={false}
+          size="sm"
+          onClick={() => setUploadOpen(true)}
+        >
           <Plus size={14} /> {t("radiographs.gallery.upload")}
         </CustomButton>
       </GalleryHeader>
@@ -56,6 +71,8 @@ function RadiographGallery({ patientId, patientName }: RadiographGalleryProps) {
               radiograph={r}
               onDeleted={refetch}
               onZoom={setLightboxUrl}
+              isSelected={r.id === selectedRadiographId}
+              onSelect={onSelect ? () => onSelect(r) : undefined}
             />
           ))}
         </Grid>

@@ -8,16 +8,16 @@ export function getDiagnosisFindingText(
   finding: Finding,
   field: DiagnosisFindingField,
 ) {
-  const translationKey = `diagnosis.findings.${finding.findingKey}.${field}`;
-  const fallbackText = finding[field];
-
-  if (fallbackText) {
-    return t(translationKey, {
-      defaultValue: fallbackText,
+  if (field === "tooth" && finding.toothNumber) {
+    return t("diagnosis.tooth", {
+      number: finding.toothNumber,
+      region: finding.toothRegion
+        ? t(`diagnosis.toothRegion.${finding.toothRegion}`)
+        : "",
     });
   }
 
-  return t(translationKey);
+  return t(`diagnosis.findings.${finding.findingKey}.${field}`);
 }
 
 export function getDiagnosisSeverityLabel(

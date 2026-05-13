@@ -1,6 +1,5 @@
 export type NotificationType =
   | "diagnosis_ready"
-  | "low_confidence"
   | "appointment_reminder";
 
 export interface NotificationData {
@@ -11,6 +10,7 @@ export interface NotificationData {
   action_url: string;
   diagnosis_id?: number;
   appointment_id?: number;
+  patient_id?: number;
 }
 
 export interface Notification {

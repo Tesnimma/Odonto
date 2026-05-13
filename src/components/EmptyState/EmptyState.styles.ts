@@ -13,7 +13,7 @@ export const Wrapper = styled.div`
 `;
 
 export const Message = styled.p`
-  font-size: ${typography.fontSize.base};
+  font-size: ${typography.fontSize.sm};
   font-family: ${typography.fontFamily.primary};
   color: ${colors.textGray};
   margin: 0;

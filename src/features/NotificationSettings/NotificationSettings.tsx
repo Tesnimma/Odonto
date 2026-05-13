@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import {
-  AlertTriangle,
   Bell,
   CalendarClock,
   Eye,
@@ -136,12 +135,7 @@ function NotificationSettings() {
           t("settings.notifications.preferences.diagnosis_ready"),
           t("settings.notifications.preferences.diagnosis_ready_desc")
         )}
-        {renderToggle(
-          "low_confidence",
-          <AlertTriangle size={16} />,
-          t("settings.notifications.preferences.low_confidence"),
-          t("settings.notifications.preferences.low_confidence_desc")
-        )}
+       
         {renderToggle(
           "appointment",
           <CalendarClock size={16} />,

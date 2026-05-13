@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .env
+
+# Internal docs (not for VCS)
+PROJECT_CONTEXT.md
