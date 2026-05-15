@@ -47,6 +47,12 @@ function FindingItem({
     : validation?.rejected
       ? false
       : undefined;
+  const containerStatus: "confirmed" | "rejected" | "none" =
+    validation?.confirmed
+      ? "confirmed"
+      : validation?.rejected
+        ? "rejected"
+        : "none";
   const findingName = getDiagnosisFindingText(t, finding, "name");
   const toothLabel = getDiagnosisFindingText(t, finding, "tooth");
   const severityLabel = getDiagnosisSeverityLabel(t, finding.severity);
@@ -60,7 +66,11 @@ function FindingItem({
   };
 
   return (
-    <ItemContainer $isSelected={isSelected} onClick={onSelect}>
+    <ItemContainer
+      $isSelected={isSelected}
+      $status={containerStatus}
+      onClick={onSelect}
+    >
       <Header>
         <FindingName>{findingName}</FindingName>
         <HeaderActions>

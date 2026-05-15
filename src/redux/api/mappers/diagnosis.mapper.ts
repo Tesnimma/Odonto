@@ -15,7 +15,7 @@ const CLASS_NAME_TO_KEY: Record<string, DiagnosisFindingKey> = {
   "Periapical lesion": "PeriapicalLesion",
   "Root Canal Treatment": "RootCanalTreatment",
   "Root Piece": "RootPiece",
-  "impacted tooth": "ImpactedTooth",
+  "Impacted tooth": "ImpactedTooth",
 };
 
 const SEVERITY_MAP: Record<DiagnosisFindingKey, SeverityLevel> = {

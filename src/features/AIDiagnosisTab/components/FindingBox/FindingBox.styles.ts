@@ -44,6 +44,8 @@ export const BoxLabel = styled.text<{
   font-weight: ${typography.fontWeight.semibold};
   fill: ${({ $severity }) => severityColors[$severity]};
   pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
 `;
 
 export const LabelBackground = styled.rect<{

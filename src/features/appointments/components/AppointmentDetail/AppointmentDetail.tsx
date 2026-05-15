@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { Appointment } from "../../../../types/appointment.types";
 import Badge from "../../../../components/Badge/Badge";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
+import { decodeNotes } from "../../../../utils/strings";
 import {
   Wrapper,
   InfoGrid,
@@ -78,7 +79,7 @@ function formatTime(dateStr: string) {
       {appointment.notes && (
         <InfoItem>
           <InfoLabel>{t("appointments.detail.notes")}</InfoLabel>
-          <NotesBox>{appointment.notes}</NotesBox>
+          <NotesBox>{decodeNotes(appointment.notes)}</NotesBox>
         </InfoItem>
       )}
 

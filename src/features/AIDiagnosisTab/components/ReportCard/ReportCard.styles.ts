@@ -1,4 +1,4 @@
-import styled, { keyframes } from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import colors from "../../../../config/constants/colors";
 import typography from "../../../../config/constants/typography";
 
@@ -20,6 +20,11 @@ const fadeIn = keyframes`
     opacity: 1;
     transform: translateY(0);
   }
+`;
+
+const spin = keyframes`
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 `;
 
 export const CardContainer = styled.div`
@@ -58,6 +63,8 @@ export const StatusLine = styled.div`
   color: ${colors.textDark};
 `;
 
+
+
 export const StatusDot = styled.span<{
   $status: "pending" | "partial" | "complete";
 }>`
@@ -78,9 +85,9 @@ export const StatusDot = styled.span<{
 
   ${({ $status }) =>
     $status === "partial" &&
-    `
-    animation: ${pulse} 1.5s ease-in-out infinite;
-  `}
+    css`
+      animation: ${pulse} 1.5s ease-in-out infinite;
+    `}
 `;
 
 export const SummaryText = styled.p`
@@ -214,10 +221,7 @@ export const LoadingSpinner = styled.span`
   border: 2px solid ${colors.boxShadow};
   border-top-color: ${colors.white};
   border-radius: 50%;
-  animation: ${keyframes`
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  `} 0.8s linear infinite;
+  animation: ${spin} 0.8s linear infinite;
 `;
 
 export const SuccessIcon = styled.span`

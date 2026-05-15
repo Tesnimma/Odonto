@@ -508,18 +508,85 @@
       "downloadingMessage": "Téléchargement du rapport PDF..."
     },
     "findings": {
-      "deepCaries": {
-        "name": "Caries profonde",
-        "tooth": "Dent #16 (molaire supérieure droite)",
-        "description": "Perte de radiodensité suggérant une lésion carieuse profonde proche de la chambre pulpaire."
+      "Caries": {
+        "name": "Carie",
+        "tooth": "—",
+        "description": "Carie dentaire détectée"
       },
-      "periapicalLesion": {
+      "Crown": {
+        "name": "Couronne",
+        "tooth": "—",
+        "description": "Couronne dentaire détectée"
+      },
+      "Filling": {
+        "name": "Obturation",
+        "tooth": "—",
+        "description": "Obturation dentaire détectée"
+      },
+      "Implant": {
+        "name": "Implant",
+        "tooth": "—",
+        "description": "Implant dentaire détecté"
+      },
+      "MissingTeeth": {
+        "name": "Dent manquante",
+        "tooth": "—",
+        "description": "Dent manquante détectée"
+      },
+      "PeriapicalLesion": {
         "name": "Lésion périapicale",
-        "tooth": "Dent #47 (molaire inférieure droite)",
-        "description": "Radioclarté périapicale compatible avec une parodontite apicale chronique."
+        "tooth": "—",
+        "description": "Lésion périapicale détectée"
+      },
+      "RootCanalTreatment": {
+        "name": "Traitement canalaire",
+        "tooth": "—",
+        "description": "Traitement canalaire détecté"
+      },
+      "RootPiece": {
+        "name": "Résidu radiculaire",
+        "tooth": "—",
+        "description": "Résidu radiculaire détecté"
+      },
+      "ImpactedTooth": {
+        "name": "Dent incluse",
+        "tooth": "—",
+        "description": "Dent incluse détectée"
       }
-      
-      
+    },
+    "feedback": {
+      "toolbar": {
+        "drawMode": "Mode dessin",
+        "submit": "Envoyer le retour",
+        "submitting": "Envoi en cours...",
+        "annotationCount_one": "{{count}} annotation",
+        "annotationCount_other": "{{count}} annotations"
+      },
+      "drawing": {
+        "hint": "Faites glisser sur l'image pour tracer une zone autour du résultat."
+      },
+      "cropping": {
+        "hint": "Faites glisser les coins pour ajuster, ou glissez l'intérieur pour déplacer la zone.",
+        "continue": "Continuer",
+        "cancel": "Annuler"
+      },
+      "classPicker": {
+        "title": "Étiqueter ce résultat",
+        "subtitle": "Sélectionnez la classe correspondant à la zone tracée.",
+        "confirm": "Confirmer",
+        "cancel": "Annuler",
+        "classes": {
+          "Caries": "Caries",
+          "Crown": "Couronne",
+          "Filling": "Obturation",
+          "Implant": "Implant",
+          "Missing teeth": "Dent manquante",
+          "Periapical lesion": "Lésion périapicale",
+          "Root Canal Treatment": "Traitement canalaire",
+          "Root Piece": "Fragment radiculaire",
+          "Impacted tooth": "Dent incluse"
+        }
+      }
     }
   },
   "notifications": {

@@ -2,7 +2,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Appointment } from "../../../../types/appointment.types";
 import Badge from "../../../../components/Badge/Badge";
-import { truncate } from "../../../../utils/strings";
+import { decodeNotes, truncate } from "../../../../utils/strings";
 import {
   TableWrapper,
   Table,
@@ -82,7 +82,9 @@ function AppointmentTable({
                 />
               </TRow>
               <TRow>
-                <NotesText>{truncate(appointment.notes, 40) || "—"}</NotesText>
+                <NotesText>
+                  {truncate(decodeNotes(appointment.notes), 40) || "—"}
+                </NotesText>
               </TRow>
               <TRow>
                 <Actions onClick={(e) => e.stopPropagation()}>

@@ -15,19 +15,47 @@ const severityTextMap = {
   watch: colors.primary,
 };
 
-export const ItemContainer = styled.div<{ $isSelected: boolean }>`
+type ValidationStatus = "confirmed" | "rejected" | "none";
+
+const statusBorderMap: Record<ValidationStatus, string> = {
+  confirmed: colors.success,
+  rejected: colors.error,
+  none: colors.gray200,
+};
+
+const statusBackgroundMap: Record<ValidationStatus, string> = {
+  confirmed: colors.bgGreen,
+  rejected: colors.bgRed,
+  none: colors.white,
+};
+
+export const ItemContainer = styled.div<{
+  $isSelected: boolean;
+  $status: ValidationStatus;
+}>`
   padding: 12px;
   border: 2px solid
-    ${({ $isSelected }) => ($isSelected ? colors.primary : colors.gray200)};
+    ${({ $isSelected, $status }) =>
+      $status !== "none"
+        ? statusBorderMap[$status]
+        : $isSelected
+          ? colors.primary
+          : statusBorderMap.none};
   border-radius: 10px;
-  background: ${({ $isSelected }) =>
-    $isSelected ? colors.bgLight : colors.white};
+  background: ${({ $isSelected, $status }) =>
+    $status !== "none"
+      ? statusBackgroundMap[$status]
+      : $isSelected
+        ? colors.bgLight
+        : statusBackgroundMap.none};
   cursor: pointer;
   transition: all 150ms ease;
 
   &:hover {
-    border-color: ${colors.primary};
-    background: ${colors.bgLight};
+    border-color: ${({ $status }) =>
+      $status !== "none" ? statusBorderMap[$status] : colors.primary};
+    background: ${({ $status }) =>
+      $status !== "none" ? statusBackgroundMap[$status] : colors.bgLight};
   }
 `;
 

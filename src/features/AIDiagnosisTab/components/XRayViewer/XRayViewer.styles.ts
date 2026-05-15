@@ -104,14 +104,142 @@ export const XrayImage = styled.img`
   object-fit: contain;
 `;
 
-export const SvgOverlay = styled.svg`
+export const SvgOverlay = styled.svg<{ $drawMode?: boolean }>`
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: ${({ $drawMode }) => ($drawMode ? "auto" : "none")};
+  cursor: ${({ $drawMode }) => ($drawMode ? "crosshair" : "default")};
+  touch-action: ${({ $drawMode }) => ($drawMode ? "none" : "auto")};
+  -webkit-user-select: none;
+  user-select: none;
 
   &:active {
-    cursor: grabbing;
+    cursor: ${({ $drawMode }) => ($drawMode ? "crosshair" : "grabbing")};
+  }
+`;
+
+export const DrawPreviewRect = styled.rect`
+  fill: ${colors.primaryOverlay};
+  stroke: ${colors.primary};
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+`;
+
+export const ManualAnnotationRect = styled.rect`
+  fill: ${colors.primaryOverlay};
+  stroke: ${colors.primary};
+  stroke-width: 2;
+  stroke-opacity: 0.8;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+`;
+
+export const ManualLabelBackground = styled.rect`
+  fill: ${colors.white};
+  fill-opacity: 0.95;
+  stroke: ${colors.primary};
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+  pointer-events: none;
+`;
+
+export const ManualLabelText = styled.text`
+  font-size: ${typography.fontSize.xl};
+  font-weight: ${typography.fontWeight.semibold};
+  fill: ${colors.primary};
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+`;
+
+export const FeedbackOverlayRect = styled.rect<{
+  $type: "approved" | "rejected";
+}>`
+  fill: ${({ $type }) =>
+    $type === "approved" ? colors.successOverlay : colors.errorOverlay};
+  stroke: ${({ $type }) => ($type === "approved" ? colors.success : colors.error)};
+  stroke-width: 3;
+  stroke-opacity: 0.9;
+  pointer-events: none;
+  opacity: ${({ $type }) => ($type === "approved" ? 1 : 0.55)};
+  vector-effect: non-scaling-stroke;
+`;
+
+export const CropRect = styled.rect`
+  fill: ${colors.primaryOverlayLight};
+  stroke: ${colors.primary};
+  stroke-width: 2;
+  cursor: move;
+  vector-effect: non-scaling-stroke;
+`;
+
+export const CropHandle = styled.rect`
+  fill: ${colors.white};
+  stroke: ${colors.primary};
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+`;
+
+export const DrawHintBanner = styled.div`
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  background: ${colors.white};
+  color: ${colors.textDark};
+  font-size: ${typography.fontSize.sm};
+  font-weight: ${typography.fontWeight.medium};
+  border-radius: 999px;
+  box-shadow: 0 4px 12px ${colors.shadowHover};
+  z-index: 2;
+  pointer-events: none;
+`;
+
+export const DrawActionsBar = styled.div`
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  background: ${colors.white};
+  border-radius: 12px;
+  box-shadow: 0 8px 24px ${colors.shadowHover};
+  z-index: 3;
+`;
+
+export const DrawActionButton = styled.button<{ $primary?: boolean }>`
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: ${typography.fontSize.sm};
+  font-weight: ${typography.fontWeight.medium};
+  cursor: pointer;
+  border: 1px solid
+    ${({ $primary }) => ($primary ? colors.primary : colors.gray200)};
+  background: ${({ $primary }) =>
+    $primary ? colors.primary : colors.white};
+  color: ${({ $primary }) => ($primary ? colors.white : colors.textDark)};
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+
+  &:hover:not(:disabled) {
+    background: ${({ $primary }) =>
+      $primary ? colors.primaryDark : colors.gray100};
+    border-color: ${({ $primary }) =>
+      $primary ? colors.primaryDark : colors.gray400};
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 `;
 
