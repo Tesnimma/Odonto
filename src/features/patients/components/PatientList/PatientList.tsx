@@ -121,8 +121,12 @@ function PatientList() {
   };
 
   const handleSuccess = () => {
+    if (modalMode === "create") {
+      clearFilters();
+    } else {
+      refetch();
+    }
     handleClose();
-    refetch();
   };
 
   const modalTitle = () => {

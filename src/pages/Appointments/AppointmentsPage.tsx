@@ -110,8 +110,12 @@ function AppointmentsPage() {
   };
 
   const handleSuccess = () => {
+    if (modalMode === "create") {
+      setPage(1);
+    } else {
+      refetch();
+    }
     handleClose();
-    refetch();
   };
 
   const handleDeleteConfirm = async () => {

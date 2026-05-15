@@ -549,6 +549,40 @@
       },
       "confidence": "{{value}}% confidence",
       "downloadingMessage": "Downloading PDF report..."
+    },
+    "feedback": {
+      "toolbar": {
+        "drawMode": "Draw Mode",
+        "submit": "Submit Feedback",
+        "submitting": "Submitting...",
+        "annotationCount_one": "{{count}} annotation",
+        "annotationCount_other": "{{count}} annotations"
+      },
+      "drawing": {
+        "hint": "Drag on the image to draw a box around the finding."
+      },
+      "cropping": {
+        "hint": "Drag the corners to adjust, or drag inside the box to move it.",
+        "continue": "Continue",
+        "cancel": "Cancel"
+      },
+      "classPicker": {
+        "title": "Label this finding",
+        "subtitle": "Pick the class that matches the region you just drew.",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "classes": {
+          "Caries": "Caries",
+          "Crown": "Crown",
+          "Filling": "Filling",
+          "Implant": "Implant",
+          "Missing teeth": "Missing teeth",
+          "Periapical lesion": "Periapical lesion",
+          "Root Canal Treatment": "Root Canal Treatment",
+          "Root Piece": "Root Piece",
+          "Impacted tooth": "Impacted tooth"
+        }
+      }
     }
   },
   "notifications": {

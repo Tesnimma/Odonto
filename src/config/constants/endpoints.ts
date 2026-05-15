@@ -33,6 +33,7 @@ export const ENDPOINTS = {
     GET: (id: number) => `/radiographs/${id}`,
     DELETE: (id: number) => `/radiographs/${id}`,
   },
+  DIAGNOSIS_ANNOTATIONS: (id: number) => `/diagnoses/${id}/annotations`,
   ASSISTANTS: {
     CREATE: "/auth/assistants",
     LIST: "/auth/assistants",

@@ -38,6 +38,15 @@ export const truncate = (str: string | null | undefined, max: number) => {
   return str.length > max ? str.substring(0, max) + "..." : str;
 };
 
+export const decodeNotes = (str: string | null | undefined): string => {
+  if (!str) return "";
+  try {
+    return decodeURIComponent(str);
+  } catch {
+    return str;
+  }
+};
+
 export const LOCALE_MAP: Record<string, string> = {
   en: "en-US",
   fr: "fr-FR",

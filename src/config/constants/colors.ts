@@ -30,6 +30,10 @@ export const colors = {
   shadowHover: "rgba(0, 0, 0, 0.06)",
   overlay: "rgba(0, 0, 0, 0.45)",
   boxShadow: "rgba(53, 114, 239, 0.1)",
+  primaryOverlay: "rgba(53, 114, 239, 0.15)",
+  primaryOverlayLight: "rgba(53, 114, 239, 0.12)",
+  successOverlay: "rgba(16, 185, 129, 0.18)",
+  errorOverlay: "rgba(239, 68, 68, 0.18)",
 
   textLight: "rgba(255, 255, 255, 0.65)",
   textDark: "#111827",
