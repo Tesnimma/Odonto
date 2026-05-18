@@ -37,33 +37,12 @@ const RANGE_ORDER: readonly string[] = [
   "Seniors",
 ];
 
-type RangeKey = (typeof RANGE_ORDER)[number];
-
-const RANGE_KEYS: Record<RangeKey, string> = {
+const RANGE_KEYS: Record<string, string> = {
   Kids: "dashboard.ageRanges.kids",
   Teens: "dashboard.ageRanges.teens",
   "Young Adults": "dashboard.ageRanges.youngAdults",
   Adults: "dashboard.ageRanges.adults",
   Seniors: "dashboard.ageRanges.seniors",
-};
-
-const RANGE_ALIASES: Record<string, RangeKey> = {
-  kids: "Kids",
-  enfants: "Kids",
-  enfant: "Kids",
-  teens: "Teens",
-  adolescents: "Teens",
-  adolescent: "Teens",
-  youngadults: "Young Adults",
-  youngadult: "Young Adults",
-  jeunesadultes: "Young Adults",
-  jeuneadulte: "Young Adults",
-  adults: "Adults",
-  adult: "Adults",
-  adultes: "Adults",
-  adulte: "Adults",
-  seniors: "Seniors",
-  senior: "Seniors",
 };
 
 interface SliceLabelProps {
@@ -101,21 +80,8 @@ function SliceLabel({
   );
 }
 
-function normalizeRange(range: string): string {
-  return range
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
-}
-
-function canonicalRange(range: string): RangeKey | undefined {
-  return RANGE_ALIASES[normalizeRange(range)];
-}
-
 function rangeRank(range: string): number {
-  const canonical = canonicalRange(range);
-  const index = canonical ? RANGE_ORDER.indexOf(canonical) : -1;
+  const index = RANGE_ORDER.indexOf(range);
   return index === -1 ? RANGE_ORDER.length : index;
 }
 
@@ -128,13 +94,7 @@ function PatientsAgeChart({ data }: PatientsAgeChartProps) {
 
   const localized = ordered.map((item) => ({
     ...item,
-    rangeKey: canonicalRange(item.range),
-    label: (() => {
-      const rangeKey = canonicalRange(item.range);
-      return rangeKey
-        ? t(RANGE_KEYS[rangeKey], { defaultValue: item.range })
-        : item.range;
-    })(),
+    label: t(RANGE_KEYS[item.range] ?? "", { defaultValue: item.range }),
   }));
 
   const total = localized.reduce((sum, item) => sum + item.count, 0);
@@ -168,7 +128,7 @@ function PatientsAgeChart({ data }: PatientsAgeChartProps) {
                     {localized.map((entry) => (
                       <Cell
                         key={entry.range}
-                        fill={colorForAgeRange(entry.rangeKey ?? entry.range)}
+                        fill={colorForAgeRange(entry.range)}
                       />
                     ))}
                   </Pie>
@@ -179,9 +139,7 @@ function PatientsAgeChart({ data }: PatientsAgeChartProps) {
             <LegendRow>
               {localized.map((entry) => (
                 <LegendItem key={entry.range}>
-                  <LegendDot
-                    $color={colorForAgeRange(entry.rangeKey ?? entry.range)}
-                  />
+                  <LegendDot $color={colorForAgeRange(entry.range)} />
                   <span>{entry.label}</span>
                 </LegendItem>
               ))}
