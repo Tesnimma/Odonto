@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Plus, List, CalendarDays } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -86,6 +87,16 @@ function AppointmentsPage() {
 
   const [deleteAppointment, { isLoading: isDeleting }] =
     useDeleteAppointmentMutation();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const deepLinkNew = searchParams.get("new") === "true";
+
+  useEffect(() => {
+    if (!deepLinkNew) return;
+    setSelectedAppointment(undefined);
+    setModalMode("create");
+    setSearchParams({}, { replace: true });
+  }, [deepLinkNew, setSearchParams]);
 
   const openCreateModal = () => {
     setSelectedAppointment(undefined);

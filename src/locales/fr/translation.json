@@ -86,11 +86,60 @@
     "dashboard": "Tableau de bord",
     "patients": "Patients",
     "appointments": "Rendez-vous",
-    "radiographs": "Radiographies",
-    "diagnoses": "Diagnostics",
-    "reports": "Rapports",
-    "analytics": "Analyses",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "title": "Tableau de bord",
+    "subtitle": "Vue d'ensemble de l'activité de votre cabinet",
+    "stats": {
+      "totalPatients": "Patients au total",
+      "appointmentsThisMonth": "Rendez-vous ce mois-ci",
+      "avgDiagnosisAccuracy": "Précision moyenne du diagnostic",
+      "pendingValidations": "Validations en attente"
+    },
+    "charts": {
+      "diagnosesTitle": "Diagnostics par type",
+      "diagnosesSubtitle": "Répartition des conditions détectées par l'IA",
+      "patientsAgeTitle": "Patients par tranche d'âge",
+      "patientsAgeSubtitle": "Répartition démographique de vos patients",
+      "weeklyAppointmentsTitle": "Rendez-vous cette semaine",
+      "weeklyAppointmentsSubtitle": "Nombre de rendez-vous par jour",
+      "empty": "Aucune donnée disponible"
+    },
+    "diagnosisTypes": {
+      "Caries": "Caries",
+      "Impacted Tooth": "Dent incluse",
+      "Periapical Lesion": "Lésion périapicale",
+      "Root Canal Treatment": "Canal radiculaire",
+      "Other": "Autre"
+    },
+    "ageRanges": {
+      "kids": "Enfants",
+      "teens": "Adolescents",
+      "youngAdults": "Jeunes adultes",
+      "adults": "Adultes",
+      "seniors": "Seniors"
+    },
+    "todaySchedule": {
+      "title": "Planning du jour",
+      "viewAll": "Voir tout",
+      "empty": "Aucun rendez-vous prévu aujourd'hui"
+    },
+    "pendingDiagnoses": {
+      "title": "Diagnostics en attente",
+      "empty": "Aucun diagnostic en attente",
+      "patient": "Patient",
+      "createdAt": "Créé",
+      "confidence": "Confiance"
+    },
+    "diagnoses": {
+      "daysAgo": "il y a {{count}} jours",
+      "action": "Vérifier"
+    },
+    "quickActions": {
+      "title": "Actions rapides",
+      "addPatient": "Ajouter un patient",
+      "scheduleAppointment": "Planifier un rendez-vous",
+      "uploadRadiograph": "Ajouter une radiographie"
+    }
   },
   "register": {
     "title": "Créer votre compte",

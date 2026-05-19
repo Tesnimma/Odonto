@@ -1,5 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
+import { dashboardApi } from "./dashboardApi";
 import { mapDiagnosis, type MappedDiagnosis } from "./mappers/diagnosis.mapper";
 import type { RawDiagnosis } from "../../types/diagnosis.types";
 import type { DiagnosisFeedbackPayload } from "../../types/feedback.types";
@@ -8,7 +9,7 @@ import { ENDPOINTS } from "../../config/constants/endpoints";
 export const diagnosisApi = createApi({
   reducerPath: "diagnosisApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Diagnosis"],
+  tagTypes: ["Diagnosis", "Dashboard"],
   endpoints: (builder) => ({
     getDiagnosis: builder.query<MappedDiagnosis, number>({
       query: (diagnosisId) => ({
@@ -35,7 +36,15 @@ export const diagnosisApi = createApi({
       }),
       invalidatesTags: (_result, _err, { diagnosisId }) => [
         { type: "Diagnosis", id: diagnosisId },
+        "Dashboard",
       ],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+          dispatch(dashboardApi.util.invalidateTags(["Dashboard"]));
+        } catch {
+        }
+      },
     }),
   }),
 });

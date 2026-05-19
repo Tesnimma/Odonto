@@ -7,11 +7,12 @@ import type {
 } from "../../types/patient.types";
 import type { PatientFormData } from "../../features/patients/schemas/patient.schema";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
+import { dashboardApi } from "./dashboardApi";
 
 export const patientApi = createApi({
   reducerPath: "patientApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Patient"],
+  tagTypes: ["Patient", "Dashboard"],
   endpoints: (builder) => ({
     getPatients: builder.query<PaginatedPatients, PatientFilters>({
       query: (filters) => ({
@@ -37,7 +38,15 @@ export const patientApi = createApi({
         body: payload,
       }),
       transformResponse: (response: { data: Patient }) => response.data,
-      invalidatesTags: ["Patient"],
+      invalidatesTags: ["Patient", "Dashboard"],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+          dispatch(dashboardApi.util.invalidateTags(["Dashboard"]));
+        } catch {
+          /* swallow */
+        }
+      },
     }),
 
     updatePatient: builder.mutation<
@@ -58,7 +67,15 @@ export const patientApi = createApi({
         url: ENDPOINTS.PATIENTS.DELETE(id),
         method: "DELETE",
       }),
-      invalidatesTags: ["Patient"],
+      invalidatesTags: ["Patient", "Dashboard"],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+          dispatch(dashboardApi.util.invalidateTags(["Dashboard"]));
+        } catch {
+          /* swallow */
+        }
+      },
     }),
   }),
 });

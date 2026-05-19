@@ -7,6 +7,7 @@ import availabilityReducer from "./slices/availabilitySlice";
 import { diagnosisApi } from "./api/diagnosisApi";
 import { notificationApi } from "./api/notificationApi";
 import { notificationPreferenceApi } from "./api/notificationPreferenceApi";
+import { dashboardApi } from "./api/dashboardApi";
 
 export const store = configureStore({
   reducer: {
@@ -18,6 +19,7 @@ export const store = configureStore({
     [diagnosisApi.reducerPath]: diagnosisApi.reducer,
     [notificationApi.reducerPath]: notificationApi.reducer,
     [notificationPreferenceApi.reducerPath]: notificationPreferenceApi.reducer,
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
@@ -27,7 +29,8 @@ export const store = configureStore({
       .concat(radiographApi.middleware)
       .concat(diagnosisApi.middleware)
       .concat(notificationApi.middleware)
-      .concat(notificationPreferenceApi.middleware),
+      .concat(notificationPreferenceApi.middleware)
+      .concat(dashboardApi.middleware),
 });
     
 

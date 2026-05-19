@@ -88,11 +88,60 @@
     "dashboard": "Dashboard",
     "patients": "Patients",
     "appointments": "Appointments",
-    "radiographs": "Radiographs",
-    "diagnoses": "Diagnoses",
-    "reports": "Reports",
-    "analytics": "Analytics",
-    "settings": "Settings"
+    "settings": "Settings",
+    "title": "Dashboard",
+    "subtitle": "Overview of your clinic's activity at a glance",
+    "stats": {
+      "totalPatients": "Total Patients",
+      "appointmentsThisMonth": "Appointments This Month",
+      "avgDiagnosisAccuracy": "Average Diagnosis Accuracy",
+      "pendingValidations": "Pending Validations"
+    },
+    "charts": {
+      "diagnosesTitle": "Diagnoses by Type",
+      "diagnosesSubtitle": "Distribution of AI-detected conditions",
+      "patientsAgeTitle": "Patients by Age Range",
+      "patientsAgeSubtitle": "Demographic breakdown of your patient base",
+      "weeklyAppointmentsTitle": "Appointments This Week",
+      "weeklyAppointmentsSubtitle": "Daily appointment count",
+      "empty": "No data available yet"
+    },
+    "diagnosisTypes": {
+      "Caries": "Caries",
+      "Impacted Tooth": "Impacted Tooth",
+      "Periapical Lesion": "Periapical Lesion",
+      "Root Canal Treatment": "Root Canal",
+      "Other": "Other"
+    },
+    "ageRanges": {
+      "kids": "Kids",
+      "teens": "Teens",
+      "youngAdults": "Young Adults",
+      "adults": "Adults",
+      "seniors": "Seniors"
+    },
+    "todaySchedule": {
+      "title": "Today's Schedule",
+      "viewAll": "View all",
+      "empty": "No appointments scheduled for today"
+    },
+    "pendingDiagnoses": {
+      "title": "Latest Pending Diagnoses",
+      "empty": "No pending diagnoses",
+      "patient": "Patient",
+      "createdAt": "Created",
+      "confidence": "Confidence"
+    },
+    "diagnoses": {
+      "daysAgo": "{{count}} days ago",
+      "action": "Check"
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "addPatient": "Add New Patient",
+      "scheduleAppointment": "Schedule Appointment",
+      "uploadRadiograph": "Upload Radiograph"
+    }
   },
   "register": {
     "title": "Create your account",
