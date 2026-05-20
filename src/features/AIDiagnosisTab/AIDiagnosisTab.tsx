@@ -173,7 +173,6 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
           ? []
           : findings;
 
-    // Aggregate by class_name
     const aggregated: Record<
       string,
       {
@@ -199,7 +198,6 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
       );
     }
 
-    // Add manual annotations drawn by the doctor
     const manualAnnotations = feedbackAnnotations.filter(
       (a) => a.type === "manual",
     );
@@ -224,7 +222,6 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
       });
       setShowReport(true);
     } catch {
-      // error is exposed via the hook's `error` state
     }
   };
 
@@ -397,7 +394,7 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
           >
             {t("diagnosis.report.generateButton.label")}
           </CustomButton>
-          {reportError && (
+          {!!reportError && (
             <GenerateReportError role="alert">
               {t("diagnosis.report.generateButton.error")}
             </GenerateReportError>

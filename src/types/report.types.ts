@@ -25,9 +25,6 @@ export interface ReportData {
   detections: ReportDetection[];
 }
 
-// Shape returned by GET /reports?patient_id={id}. It omits the derived
-// `patient` / `dentist` fields and uses `id` + a nested `radiographs` array,
-// so the consumer must build a full ReportData before rendering.
 export interface RawReport {
   id: number;
   report_text: string;

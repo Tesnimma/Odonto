@@ -1,4 +1,11 @@
-import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { Download, Pencil, Save, X } from "lucide-react";
 import jsPDF from "jspdf";
@@ -38,6 +45,11 @@ import {
   Toolbar,
   ToolbarButton,
 } from "./DentalReport.styles";
+import {
+  formatDate,
+  formatDateTime,
+  parseReportText,
+} from "../../utils/parseReportText";
 
 interface DentalReportProps {
   data: ReportData;
@@ -47,18 +59,17 @@ interface DentalReportProps {
 
 type Severity = "high" | "moderate" | "info";
 
-const HIGH_SEVERITY_CLASSES = new Set(["Periapical lesion", "Bone Loss"]);
-const MODERATE_SEVERITY_CLASSES = new Set([
-  "Caries",
-  "impacted tooth",
-  "Missing teeth",
-  "Root Piece",
-]);
+const SEVERITY_MAP: Record<string, Severity> = {
+  "Periapical lesion": "high",
+  "Bone Loss": "high",
+  "Caries": "moderate",
+  "impacted tooth": "moderate",
+  "Missing teeth": "moderate",
+  "Root Piece": "moderate",
+};
 
 function getSeverity(className: string): Severity {
-  if (HIGH_SEVERITY_CLASSES.has(className)) return "high";
-  if (MODERATE_SEVERITY_CLASSES.has(className)) return "moderate";
-  return "info";
+  return SEVERITY_MAP[className] ?? "info";
 }
 
 const SEVERITY_RANK: Record<Severity, number> = {
@@ -67,127 +78,11 @@ const SEVERITY_RANK: Record<Severity, number> = {
   info: 2,
 };
 
-interface ReportSections {
-  examination: string;
-  findings: {
-    high?: string;
-    moderate?: string;
-    informational?: string;
-  };
-  impression: string;
-  recommendations: string[];
-  disclaimer: string;
-}
-
-const SECTION_KEYS = [
-  "EXAMINATION TYPE",
-  "CLINICAL FINDINGS",
-  "IMPRESSION",
-  "RECOMMENDATIONS",
-  "DISCLAIMER",
-] as const;
-
-function parseReportText(text: string): ReportSections {
-  const result: ReportSections = {
-    examination: "",
-    findings: {},
-    impression: "",
-    recommendations: [],
-    disclaimer: "",
-  };
-
-  if (!text) return result;
-
-  const normalized = text.replace(/\r\n/g, "\n");
-  const lines = normalized.split("\n");
-
-  const sections: Record<string, string[]> = {};
-  let current: string | null = null;
-
-  for (const rawLine of lines) {
-    const line = rawLine.trimEnd();
-    const heading = (SECTION_KEYS as readonly string[]).find(
-      (key) => line.trim().toUpperCase() === key,
-    );
-    if (heading) {
-      current = heading;
-      sections[current] = [];
-      continue;
-    }
-    if (current) {
-      sections[current].push(line);
-    }
-  }
-
-  const joinTrim = (arr?: string[]) =>
-    (arr ?? []).join("\n").replace(/^\s+|\s+$/g, "");
-
-  result.examination = joinTrim(sections["EXAMINATION TYPE"]);
-
-  const findingsBody = joinTrim(sections["CLINICAL FINDINGS"]);
-  if (findingsBody) {
-    const highMatch = findingsBody.match(
-      /a\)\s*HIGH SEVERITY\s*[—\-–:]\s*([\s\S]*?)(?=\n\s*b\)|\n\s*c\)|$)/i,
-    );
-    const modMatch = findingsBody.match(
-      /b\)\s*MODERATE SEVERITY\s*[—\-–:]\s*([\s\S]*?)(?=\n\s*c\)|$)/i,
-    );
-    const infoMatch = findingsBody.match(
-      /c\)\s*INFORMATIONAL\s*[—\-–:]\s*([\s\S]*?)$/i,
-    );
-    if (highMatch) result.findings.high = highMatch[1].trim();
-    if (modMatch) result.findings.moderate = modMatch[1].trim();
-    if (infoMatch) result.findings.informational = infoMatch[1].trim();
-  }
-
-  result.impression = joinTrim(sections["IMPRESSION"]);
-
-  const recsBody = joinTrim(sections["RECOMMENDATIONS"]);
-  if (recsBody) {
-    result.recommendations = recsBody
-      .split(/\n+/)
-      .map((line) => line.replace(/^\s*\d+\.\s*/, "").trim())
-      .filter(Boolean);
-  }
-
-  result.disclaimer = joinTrim(sections["DISCLAIMER"]);
-
-  return result;
-}
-
-function formatDateTime(iso: string, locale?: string): string {
-  if (!iso) return "";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString(locale || undefined, {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-function formatDate(iso?: string, locale?: string): string | undefined {
-  if (!iso) return undefined;
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleDateString(locale || undefined, {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-  });
-}
-
 const waitForPaint = () =>
   new Promise<void>((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
   });
 
-// Finds a page-break height that lands on a fully blank (white) pixel row so a
-// break never cuts through a line of text. Scans the bottom ~38% of the
-// candidate slice from the bottom up; falls back to the full height if the
-// band has no blank row (e.g. a tainted canvas or wall-to-wall content).
 function findBlankCut(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -255,7 +150,7 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
   const generatedAt = formatDateTime(report.generated_at, locale);
   const reportDate = formatDate(report.generated_at, locale) ?? generatedAt;
 
-  const handleDownloadPDF = async () => {
+  const handleDownloadPDF = useCallback(async () => {
     if (isGeneratingPDF) return;
     setIsGeneratingPDF(true);
 
@@ -280,13 +175,11 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
       const pageHeightPx = pageHeight * pxPerMm;
       const ctx = canvas.getContext("2d");
 
-      // Whitespace added above content on every page after the first, so a
-      // continued page doesn't start flush against the sheet's top edge.
+
       const continuationTopMarginMm = 14;
       const continuationTopMarginPx = continuationTopMarginMm * pxPerMm;
 
-      // Whitespace reserved below content on every page that is followed by a
-      // page break, so content doesn't run into the sheet's bottom edge.
+  
       const bottomMarginMm = 14;
       const bottomMarginPx = bottomMarginMm * pxPerMm;
 
@@ -302,8 +195,7 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
           remaining,
         );
 
-        // For non-final pages, pull the cut up to the nearest blank row so a
-        // page break never lands in the middle of a line of text.
+        
         if (sliceHeight < remaining && ctx) {
           sliceHeight = findBlankCut(ctx, canvas.width, offset, sliceHeight);
         }
@@ -350,7 +242,7 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
     } finally {
       setIsGeneratingPDF(false);
     }
-  };
+  }, [isGeneratingPDF, report]);
 
   const autoDownloadDone = useRef(false);
   useEffect(() => {
@@ -360,8 +252,7 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
       await handleDownloadPDF();
       onClose?.();
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoDownload]);
+  }, [autoDownload, handleDownloadPDF, onClose]);
 
   const handleStartEdit = () => {
     setDraftText(report.report_text);
@@ -380,8 +271,8 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
       }).unwrap();
       setReport((prev) => ({ ...prev, ...updated, report_text: draftText }));
       setIsEditing(false);
-    } catch {
-      // failure surfaced via saveError
+    } catch (err) {
+      console.error("Failed to save report changes", err);
     }
   };
 
@@ -579,8 +470,8 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
                   {t("diagnosis.report.document.sections.recommendations")}
                 </SectionHeading>
                 <RecList>
-                  {parsed.recommendations.map((rec, idx) => (
-                    <li key={idx}>{rec}</li>
+                  {parsed.recommendations.map((rec) => (
+                    <li key={rec}>{rec}</li>
                   ))}
                 </RecList>
               </Section>
@@ -640,47 +531,6 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
       </Sheet>
     </Page>
   );
-}
-
-const DEMO_DATA: ReportData = {
-  report_id: 1,
-  report_text: `EXAMINATION TYPE
-The patient, John Doe, underwent a panoramic radiographic examination on May 19, 2026, as referred by Dr. Tesnim Mansour. This imaging modality was utilized to provide a comprehensive overview of the dental and maxillofacial region, allowing for the assessment of various dental structures and the detection of potential pathological conditions.
-
-CLINICAL FINDINGS
-a) HIGH SEVERITY — Two periapical radiolucencies consistent with apical periodontitis are identified at the apices of the affected teeth, indicating active infectious processes requiring urgent intervention.
-b) MODERATE SEVERITY — Three teeth present with radiolucencies within the coronal tooth structure consistent with dental caries. One impacted tooth with incomplete eruption is observed in the posterior region. A retained root fragment is identified and may serve as a potential source of infection.
-c) INFORMATIONAL — Five existing restorative fillings are noted and require monitoring. One previously endodontically treated tooth is stable.
-
-IMPRESSION
-The panoramic radiographic examination of John Doe reveals a complex clinical picture with multiple findings of varying severity. The presence of periapical lesions represents the most urgent clinical concern, while the carious lesions, impacted tooth, and retained root fragment require timely intervention. The cumulative diagnostic weight of these findings indicates a need for prompt clinical attention.
-
-RECOMMENDATIONS
-1. Urgent endodontic evaluation or retreatment for teeth with periapical radiolucencies.
-2. Restorative treatment for the three teeth affected by dental caries.
-3. Surgical evaluation for the impacted tooth and assessment for follicular cyst formation.
-4. Surgical extraction of the retained root fragment to prevent infectious sequelae.
-5. Routine monitoring of existing restorations at the next scheduled visit.
-
-DISCLAIMER
-The findings reported herein must be correlated with a comprehensive clinical examination and complete patient history by a licensed professional. This report was generated by the Dental Radiology Reporting System.`,
-  generated_at: new Date().toISOString(),
-  model_used: "llama-3.3-70b-versatile",
-  radiograph_ids: [15],
-  patient: { name: "John Doe", dob: "1985-03-22", id: "PT-00421" },
-  dentist: { name: "Tesnim Mansour" },
-  detections: [
-    { class_name: "Periapical lesion", confidence: 0.81, count: 2 },
-    { class_name: "Caries", confidence: 0.74, count: 3 },
-    { class_name: "impacted tooth", confidence: 0.95, count: 1 },
-    { class_name: "Root Piece", confidence: 0.88, count: 1 },
-    { class_name: "Filling", confidence: 0.89, count: 5 },
-    { class_name: "Root Canal Treatment", confidence: 0.91, count: 1 },
-  ],
-};
-
-export function DentalReportDemo() {
-  return <DentalReport data={DEMO_DATA} />;
 }
 
 export default DentalReport;
