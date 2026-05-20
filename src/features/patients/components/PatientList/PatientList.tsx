@@ -56,13 +56,10 @@ function PatientList() {
     undefined,
   );
   const [initialTab, setInitialTab] = useState<DetailTab | undefined>(undefined);
-
-  // Notifications link here as /patients?patientId=X&tab=diagnosis. Fetch the patient
-  // by id and auto-open the detail modal on the requested tab, then clear the params so
-  // navigating away and back doesn't re-open the modal.
   const [searchParams, setSearchParams] = useSearchParams();
   const deepLinkPatientId = searchParams.get("patientId");
   const deepLinkTab = searchParams.get("tab") as DetailTab | null;
+  const deepLinkNew = searchParams.get("new") === "true";
   const { data: deepLinkPatient } = useGetPatientQuery(
     Number(deepLinkPatientId),
     { skip: !deepLinkPatientId },
@@ -75,6 +72,13 @@ function PatientList() {
     setModalMode("view");
     setSearchParams({}, { replace: true });
   }, [deepLinkPatient, deepLinkTab, setSearchParams]);
+
+  useEffect(() => {
+    if (!deepLinkNew) return;
+    setSelectedPatient(undefined);
+    setModalMode("create");
+    setSearchParams({}, { replace: true });
+  }, [deepLinkNew, setSearchParams]);
 
   const {
     patients,

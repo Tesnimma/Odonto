@@ -88,13 +88,6 @@
     "dashboard": "Dashboard",
     "patients": "Patients",
     "appointments": "Appointments",
-<<<<<<< Updated upstream
-    "radiographs": "Radiographs",
-    "diagnoses": "Diagnoses",
-    "reports": "Reports",
-    "analytics": "Analytics",
-    "settings": "Settings"
-=======
     "settings": "Settings",
     "title": "Dashboard",
     "subtitle": "Overview of your clinic's activity at a glance",
@@ -149,7 +142,6 @@
       "scheduleAppointment": "Schedule Appointment",
       "uploadRadiograph": "Upload Radiograph"
     }
->>>>>>> Stashed changes
   },
   "register": {
     "title": "Create your account",

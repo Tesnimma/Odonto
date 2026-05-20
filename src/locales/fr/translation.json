@@ -86,13 +86,6 @@
     "dashboard": "Tableau de bord",
     "patients": "Patients",
     "appointments": "Rendez-vous",
-<<<<<<< Updated upstream
-    "radiographs": "Radiographies",
-    "diagnoses": "Diagnostics",
-    "reports": "Rapports",
-    "analytics": "Analyses",
-    "settings": "Paramètres"
-=======
     "settings": "Paramètres",
     "title": "Tableau de bord",
     "subtitle": "Vue d'ensemble de l'activité de votre cabinet",
@@ -147,7 +140,6 @@
       "scheduleAppointment": "Planifier un rendez-vous",
       "uploadRadiograph": "Ajouter une radiographie"
     }
->>>>>>> Stashed changes
   },
   "register": {
     "title": "Créer votre compte",

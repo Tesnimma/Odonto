@@ -10,9 +10,5 @@ export const DASHBOARD_ROUTES = {
   HOME:         'overview',
   PATIENTS:     'patients',
   APPOINTMENTS: 'appointments',
-  RADIOGRAPHS:  'radiographs',
-  DIAGNOSES:    'diagnoses',
-  REPORTS:      'reports',
-  ANALYTICS:    'analytics',
   SETTINGS:     'settings',
 } as const;

@@ -55,4 +55,5 @@ export const ENDPOINTS = {
     GET: "/notification-preferences",
     UPDATE: "/notification-preferences",
   },
+  DASHBOARD: "/dashboard",
 } as const;

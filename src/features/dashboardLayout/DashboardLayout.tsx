@@ -3,7 +3,6 @@ import {
   LayoutDashboard,
   Users,
   CalendarDays,
-  BarChart2,
   Settings,
 } from "lucide-react";
 
@@ -55,11 +54,6 @@ function DashboardLayout() {
       label: t("dashboard.appointments"),
       path: `${BASE}/${DASHBOARD_ROUTES.APPOINTMENTS}`,
       icon: <CalendarDays size={22} />,
-    },
-    {
-      label: t("dashboard.analytics"),
-      path: `${BASE}/${DASHBOARD_ROUTES.ANALYTICS}`,
-      icon: <BarChart2 size={18} />,
     },
     {
       label: t("dashboard.settings"),

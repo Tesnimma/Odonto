@@ -15,11 +15,12 @@ import {
   type RawPaginatedAppointments,
 } from "./mappers/appointment.mapper";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
+import { dashboardApi } from "./dashboardApi";
 
 export const appointmentApi = createApi({
   reducerPath: "appointmentApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Appointment"],
+  tagTypes: ["Appointment", "Dashboard"],
   endpoints: (builder) => ({
     getAppointmentsByDate: builder.query<Appointment[], string>({
       query: (date) => ({
@@ -50,7 +51,14 @@ export const appointmentApi = createApi({
       }),
       transformResponse: (response: { data: RawAppointment }) =>
         mapAppointment(response.data),
-      invalidatesTags: ["Appointment"],
+      invalidatesTags: ["Appointment", "Dashboard"],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+          dispatch(dashboardApi.util.invalidateTags(["Dashboard"]));
+        } catch {
+        }
+      },
     }),
 
     updateAppointment: builder.mutation<
@@ -82,7 +90,14 @@ export const appointmentApi = createApi({
         url: ENDPOINTS.APPOINTMENTS.DELETE(id),
         method: "DELETE",
       }),
-      invalidatesTags: ["Appointment"],
+      invalidatesTags: ["Appointment", "Dashboard"],
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+          dispatch(dashboardApi.util.invalidateTags(["Dashboard"]));
+        } catch {
+        }
+      },
     }),
   }),
 });

@@ -16,8 +16,6 @@ import { useGetUserQuery } from "../redux/api/authApi";
 import { useGetNotificationPreferencesQuery } from "../redux/api/notificationPreferenceApi";
 import type { AppDispatch } from "../redux/store";
 
-// Laravel overwrites the `type` field in broadcast payloads with the notification's
-// FQCN. Match against these constants instead of the short keys from toDatabase().
 const NOTIFICATION_TYPES = {
   DIAGNOSIS_READY: "App\\Notifications\\DiagnosisReadyNotification",
   APPOINTMENT_REMINDER: "App\\Notifications\\AppointmentReminderNotification",
@@ -44,6 +42,23 @@ const createEcho = (token: string): Echo<"reverb"> => {
   });
 };
 
+const cleanupEcho = (echo: Echo<"reverb"> | null, channelName?: string) => {
+  if (!echo) return;
+
+  const state = (echo as any)?.connector?.pusher?.connection?.state;
+
+  if (channelName && state === "connected") {
+    echo.leave(channelName);
+    window.setTimeout(() => echo.disconnect(), 0);
+    return;
+  }
+
+  echo.disconnect();
+  if (channelName) {
+    echo.leave(channelName);
+  }
+};
+
 export const useNotifications = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { data: user } = useGetUserQuery();
@@ -53,6 +68,8 @@ export const useNotifications = () => {
   const [markAllAsRead] = useMarkAllAsReadMutation();
   const [deleteNotification] = useDeleteNotificationMutation();
 
+  const echoRef = useRef<Echo<"reverb"> | null>(null);
+  const channelNameRef = useRef<string | undefined>(undefined);
   const preferencesRef = useRef(preferences);
   useEffect(() => {
     preferencesRef.current = preferences;
@@ -69,12 +86,18 @@ export const useNotifications = () => {
     const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
     if (!token) return;
 
-    let echo: Echo<"reverb"> | null = createEcho(token);
+    const channelName = `user.${user.id}`;
+    cleanupEcho(echoRef.current, channelNameRef.current);
+    echoRef.current = null;
+    channelNameRef.current = undefined;
 
-    echo.private(`user.${user.id}`).notification((notification: any) => {
+    const echo = createEcho(token);
+    echoRef.current = echo;
+    channelNameRef.current = channelName;
+
+    echo.private(channelName).notification((notification: any) => {
       const prefs = preferencesRef.current;
 
-      // Respect user preferences — match on FQCN since Laravel overwrites `type`.
       if (
         notification.type === NOTIFICATION_TYPES.DIAGNOSIS_READY &&
         !prefs?.diagnosis_ready
@@ -87,7 +110,6 @@ export const useNotifications = () => {
       )
         return;
 
-      // Insert into the notifications cache so the panel updates in real time.
       dispatch(
         notificationApi.util.updateQueryData(
           "getNotifications",
@@ -113,16 +135,6 @@ export const useNotifications = () => {
           },
         ),
       );
-
-      // When the AI diagnosis completes, the backend flips the radiograph row from
-      // status="pending"/diagnosisId=null to status="analyzed"/diagnosisId=<id>.
-      // AIDiagnosisTab receives `diagnosisId` from PatientDetail via the Radiograph
-      // list cache, so until that cache refetches the tab is passed null and the
-      // diagnosis query is skipped. Invalidate Radiograph so the list refetches and
-      // the tab finally subscribes to getDiagnosis. Gate on `diagnosis_id` presence
-      // rather than the FQCN string — Laravel's broadcast `type` field is not always
-      // the FQCN (it can be overridden in toArray()/databaseType()), and we don't
-      // want a subtle string mismatch to silently skip the refetch.
       if (notification.diagnosis_id != null) {
         dispatch(radiographApi.util.invalidateTags(["Radiograph"]));
         dispatch(
@@ -134,15 +146,11 @@ export const useNotifications = () => {
     });
 
     return () => {
-      // Read state from the underlying Pusher connector before tearing down to avoid
-      // "WebSocket is already in CLOSING or CLOSED state" warnings when React StrictMode
-      // double-mounts the effect in dev.
-      const state = (echo as any)?.connector?.pusher?.connection?.state;
-      if (state && state !== "disconnected" && state !== "disconnecting") {
-        echo?.leave(`user.${user.id}`);
-        echo?.disconnect();
+      cleanupEcho(echo, channelName);
+      if (echoRef.current === echo) {
+        echoRef.current = null;
+        channelNameRef.current = undefined;
       }
-      echo = null;
     };
   }, [user?.id, dispatch]);
 
