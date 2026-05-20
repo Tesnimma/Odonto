@@ -8,7 +8,11 @@ import {
   LogoSubtitle,
 } from "./Logo.styles";
 
-function Logo() {
+interface LogoProps {
+  compact?: boolean;
+}
+
+function Logo({ compact = false }: LogoProps) {
   const { t } = useTranslation();
 
   return (
@@ -16,10 +20,12 @@ function Logo() {
       <LogoIcon>
         <img src={logo} alt="Odonto logo" />
       </LogoIcon>
-      <LogoTextWrapper>
-        <LogoTitle>{t("app.name")}</LogoTitle>
-        <LogoSubtitle>{t("app.tagline")}</LogoSubtitle>
-      </LogoTextWrapper>
+      {!compact && (
+        <LogoTextWrapper>
+          <LogoTitle>{t("app.name")}</LogoTitle>
+          <LogoSubtitle>{t("app.tagline")}</LogoSubtitle>
+        </LogoTextWrapper>
+      )}
     </LogoWrapper>
   );
 }

@@ -86,11 +86,68 @@
     "dashboard": "Tableau de bord",
     "patients": "Patients",
     "appointments": "Rendez-vous",
+<<<<<<< Updated upstream
     "radiographs": "Radiographies",
     "diagnoses": "Diagnostics",
     "reports": "Rapports",
     "analytics": "Analyses",
     "settings": "Paramètres"
+=======
+    "settings": "Paramètres",
+    "title": "Tableau de bord",
+    "subtitle": "Vue d'ensemble de l'activité de votre cabinet",
+    "stats": {
+      "totalPatients": "Patients au total",
+      "appointmentsThisMonth": "Rendez-vous ce mois-ci",
+      "avgDiagnosisAccuracy": "Précision moyenne du diagnostic",
+      "pendingValidations": "Validations en attente"
+    },
+    "charts": {
+      "diagnosesTitle": "Diagnostics par type",
+      "diagnosesSubtitle": "Répartition des conditions détectées par l'IA",
+      "patientsAgeTitle": "Patients par tranche d'âge",
+      "patientsAgeSubtitle": "Répartition démographique de vos patients",
+      "weeklyAppointmentsTitle": "Rendez-vous cette semaine",
+      "weeklyAppointmentsSubtitle": "Nombre de rendez-vous par jour",
+      "empty": "Aucune donnée disponible"
+    },
+    "diagnosisTypes": {
+      "Caries": "Caries",
+      "Impacted Tooth": "Dent incluse",
+      "Periapical Lesion": "Lésion périapicale",
+      "Root Canal Treatment": "Canal radiculaire",
+      "Other": "Autre"
+    },
+    "ageRanges": {
+      "kids": "Enfants",
+      "teens": "Adolescents",
+      "youngAdults": "Jeunes adultes",
+      "adults": "Adultes",
+      "seniors": "Seniors"
+    },
+    "todaySchedule": {
+      "title": "Planning du jour",
+      "viewAll": "Voir tout",
+      "empty": "Aucun rendez-vous prévu aujourd'hui"
+    },
+    "pendingDiagnoses": {
+      "title": "Diagnostics en attente",
+      "empty": "Aucun diagnostic en attente",
+      "patient": "Patient",
+      "createdAt": "Créé",
+      "confidence": "Confiance"
+    },
+    "diagnoses": {
+      "daysAgo": "il y a {{count}} jours",
+      "action": "Vérifier"
+    },
+    "quickActions": {
+      "title": "Actions rapides",
+      "addPatient": "Ajouter un patient",
+      "scheduleAppointment": "Planifier un rendez-vous",
+      "uploadRadiograph": "Ajouter une radiographie"
+    }
+>>>>>>> Stashed changes
   },
   "register": {
     "title": "Créer votre compte",
@@ -170,7 +227,12 @@
       "actions": "Actions",
       "editPatient": "Modifier {{name}}",
       "deletePatient": "Supprimer {{name}}",
-      "report": "Rapport"
+      "report": "Rapport",
+      "viewReport": "Voir le rapport de {{name}}",
+      "downloadReport": "Télécharger le rapport de {{name}}",
+      "noReport": "Aucun rapport n'a encore été généré pour {{name}}.",
+      "reportError": "Impossible de charger le rapport. Veuillez réessayer.",
+      "dismiss": "Fermer"
     },
     "detail": {
       "tabOverview": "Aperçu",
@@ -500,12 +562,67 @@
         "generate": "Générer le rapport",
         "download": "Télécharger le rapport PDF"
       },
+      "generateButton": {
+        "label": "Générer le rapport",
+        "loading": "Génération du rapport...",
+        "error": "Échec de la génération du rapport. Veuillez réessayer."
+      },
       "sections": {
         "confirmed": "Résultats confirmés",
         "rejected": "Résultats rejetés"
       },
       "confidence": "{{value}} % de confiance",
-      "downloadingMessage": "Téléchargement du rapport PDF..."
+      "downloadingMessage": "Téléchargement du rapport PDF...",
+      "document": {
+        "title": "Rapport de radiologie dentaire",
+        "reportId": "ID du rapport : #{{id}}",
+        "labels": {
+          "patient": "Patient",
+          "referringDentist": "Dentiste référent",
+          "dob": "Date de naissance",
+          "reportDate": "Date du rapport",
+          "patientId": "ID patient",
+          "radiographs": "Radiographie"
+        },
+        "toolbar": {
+          "saving": "Enregistrement...",
+          "saveChanges": "Enregistrer les modifications",
+          "cancel": "Annuler",
+          "generating": "Génération...",
+          "downloading": "Téléchargement...",
+          "downloadPdf": "Télécharger le PDF",
+          "editReport": "Modifier le rapport",
+          "close": "Fermer"
+        },
+        "edit": {
+          "saveError": "Échec de l'enregistrement du rapport. Veuillez réessayer.",
+          "ariaLabel": "Texte du rapport"
+        },
+        "sections": {
+          "examinationType": "Type d'examen",
+          "clinicalFindings": "Constatations cliniques",
+          "highSeverity": "Gravité élevée",
+          "moderateSeverity": "Gravité modérée",
+          "informational": "Informationnel",
+          "impression": "Conclusion",
+          "recommendations": "Recommandations",
+          "disclaimer": "Clause de non-responsabilité"
+        },
+        "data": {
+          "title": "Données de détection IA",
+          "noDetections": "Aucune détection retournée.",
+          "finding": "Résultat",
+          "severity": "Gravité",
+          "count": "Nombre",
+          "confidence": "Confiance",
+          "severityLabels": {
+            "high": "Élevée",
+            "moderate": "Modérée",
+            "info": "Informationnelle"
+          }
+        },
+        "footer": "Rapport #{{id}} · {{date}}"
+      }
     },
     "findings": {
       "Caries": {
@@ -569,6 +686,9 @@
         "hint": "Faites glisser les coins pour ajuster, ou glissez l'intérieur pour déplacer la zone.",
         "continue": "Continuer",
         "cancel": "Annuler"
+      },
+      "annotation": {
+        "remove": "Supprimer l'annotation"
       },
       "classPicker": {
         "title": "Étiqueter ce résultat",

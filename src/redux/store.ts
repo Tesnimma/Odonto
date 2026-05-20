@@ -7,6 +7,11 @@ import availabilityReducer from "./slices/availabilitySlice";
 import { diagnosisApi } from "./api/diagnosisApi";
 import { notificationApi } from "./api/notificationApi";
 import { notificationPreferenceApi } from "./api/notificationPreferenceApi";
+<<<<<<< Updated upstream
+=======
+import { dashboardApi } from "./api/dashboardApi";
+import { reportApi } from "./api/reportApi";
+>>>>>>> Stashed changes
 
 export const store = configureStore({
   reducer: {
@@ -18,6 +23,11 @@ export const store = configureStore({
     [diagnosisApi.reducerPath]: diagnosisApi.reducer,
     [notificationApi.reducerPath]: notificationApi.reducer,
     [notificationPreferenceApi.reducerPath]: notificationPreferenceApi.reducer,
+<<<<<<< Updated upstream
+=======
+    [dashboardApi.reducerPath]: dashboardApi.reducer,
+    [reportApi.reducerPath]: reportApi.reducer,
+>>>>>>> Stashed changes
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
@@ -27,7 +37,13 @@ export const store = configureStore({
       .concat(radiographApi.middleware)
       .concat(diagnosisApi.middleware)
       .concat(notificationApi.middleware)
+<<<<<<< Updated upstream
       .concat(notificationPreferenceApi.middleware),
+=======
+      .concat(notificationPreferenceApi.middleware)
+      .concat(dashboardApi.middleware)
+      .concat(reportApi.middleware),
+>>>>>>> Stashed changes
 });
     
 

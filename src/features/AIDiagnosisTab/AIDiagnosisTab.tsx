@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import DiagnosisBanner from "./components/DiagnosisBanner/DiagnosisBanner";
 import XRayViewer from "./components/XRayViewer/XRayViewer";
 import FindingsList from "./components/FindingsList/FindingsList";
-import ReportCard from "./components/ReportCard/ReportCard";
 import FeedbackToolbar from "./components/FeedbackToolbar/FeedbackToolbar";
 import ClassPickerModal from "./components/ClassPickerModal/ClassPickerModal";
+import CustomButton from "../../components/CustomButton/CustomButton";
+import DentalReport from "../../components/Report/DentalReport";
+import useGenerateReport from "../../hooks/useGenerateReport";
 import type { FindingValidation } from "../../types/diagnosis.types";
 import type { FeedbackAnnotation } from "../../types/feedback.types";
 import {
@@ -16,6 +19,7 @@ import {
   ContentWrapper,
   FindingsSection,
   ReportSection,
+  GenerateReportError,
 } from "./AIDiagnosisTab.styles";
 import {
   useGetDiagnosisQuery,
@@ -55,7 +59,20 @@ interface PendingBbox {
   height: number;
 }
 
+const FINDING_KEY_TO_YOLO_CLASS: Record<string, string> = {
+  Caries: "Caries",
+  Crown: "Crown",
+  Filling: "Filling",
+  Implant: "Implant",
+  MissingTeeth: "Missing teeth",
+  PeriapicalLesion: "Periapical lesion",
+  RootCanalTreatment: "Root Canal Treatment",
+  RootPiece: "Root Piece",
+  ImpactedTooth: "impacted tooth",
+};
+
 function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
+  const { t, i18n } = useTranslation();
   const { data: diagnosis, isLoading } = useGetDiagnosisQuery(diagnosisId!, {
     skip: !diagnosisId,
   });
@@ -122,6 +139,94 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
 
   const [submitFeedback, { isLoading: isSubmitting }] =
     useSubmitDiagnosisFeedbackMutation();
+
+  const {
+    generate,
+    data: reportData,
+    loading: isGeneratingReport,
+    error: reportError,
+    reset: resetReport,
+  } = useGenerateReport();
+  const [showReport, setShowReport] = useState(false);
+  const hasFindings = findings.length > 0;
+  const hasManualAnnotations = feedbackAnnotations.some(
+    (a) => a.type === "manual",
+  );
+  const allFindingsRejected =
+    hasFindings && findings.every((f) => validations[f.id]?.rejected === true);
+  const canGenerateReport =
+    Boolean(diagnosis?.radiographId) &&
+    (hasManualAnnotations || (hasFindings && !allFindingsRejected));
+
+  const handleGenerateReport = async () => {
+    if (!canGenerateReport || !diagnosis?.radiographId) return;
+
+    const confirmedFindings = findings.filter(
+      (f) => validations[f.id]?.confirmed === true,
+    );
+
+    // If nothing confirmed yet, use all findings
+    const findingsToReport =
+      confirmedFindings.length > 0
+        ? confirmedFindings
+        : allFindingsRejected && hasManualAnnotations
+          ? []
+          : findings;
+
+    // Aggregate by class_name
+    const aggregated: Record<
+      string,
+      {
+        class_name: string;
+        confidence: number;
+        count: number;
+      }
+    > = {};
+
+    for (const f of findingsToReport) {
+      const className = FINDING_KEY_TO_YOLO_CLASS[f.findingKey] ?? f.findingKey;
+      if (!aggregated[className]) {
+        aggregated[className] = {
+          class_name: className,
+          confidence: f.confidence,
+          count: 0,
+        };
+      }
+      aggregated[className].count++;
+      aggregated[className].confidence = Math.max(
+        aggregated[className].confidence,
+        f.confidence,
+      );
+    }
+
+    // Add manual annotations drawn by the doctor
+    const manualAnnotations = feedbackAnnotations.filter(
+      (a) => a.type === "manual",
+    );
+    for (const annotation of manualAnnotations) {
+      const className = annotation.className;
+      if (!aggregated[className]) {
+        aggregated[className] = {
+          class_name: className,
+          confidence: 1.0,
+          count: 0,
+        };
+      }
+      aggregated[className].count++;
+    }
+
+    try {
+      console.log("Generating report with language:", i18n.language);
+      await generate({
+        radiograph_ids: [diagnosis.radiographId],
+        language: i18n.language,
+        detections: Object.values(aggregated),
+      });
+      setShowReport(true);
+    } catch {
+      // error is exposed via the hook's `error` state
+    }
+  };
 
   const handleConfirm = (findingId: number) => {
     const finding = findings.find((f) => f.id === findingId);
@@ -234,6 +339,15 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
     [feedbackAnnotations],
   );
 
+  const handleRemoveManualAnnotation = (annotationId: string) => {
+    setFeedbackAnnotations((prev) =>
+      prev.filter(
+        (annotation) =>
+          annotation.type !== "manual" || annotation.tempId !== annotationId,
+      ),
+    );
+  };
+
   return (
     <TabContainer>
       <DiagnosisBanner
@@ -259,6 +373,7 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
           onBoxDrawn={handleBoxDrawn}
           manualAnnotations={manualAnnotations}
           feedbackAnnotations={feedbackAnnotations}
+          onRemoveManualAnnotation={handleRemoveManualAnnotation}
         />
         <FindingsSection>
           <FindingsList
@@ -271,7 +386,22 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
           />
         </FindingsSection>
         <ReportSection>
-          <ReportCard findings={findings} validations={validations} />
+          <CustomButton
+            variant="primary"
+            size="md"
+            fullWidth
+            onClick={handleGenerateReport}
+            loading={isGeneratingReport}
+            loadingText={t("diagnosis.report.generateButton.loading")}
+            disabled={!canGenerateReport}
+          >
+            {t("diagnosis.report.generateButton.label")}
+          </CustomButton>
+          {reportError && (
+            <GenerateReportError role="alert">
+              {t("diagnosis.report.generateButton.error")}
+            </GenerateReportError>
+          )}
         </ReportSection>
       </ContentWrapper>
       <ClassPickerModal
@@ -279,6 +409,15 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
         onConfirm={handleClassConfirm}
         onCancel={handleClassCancel}
       />
+      {showReport && reportData && (
+        <DentalReport
+          data={reportData}
+          onClose={() => {
+            setShowReport(false);
+            resetReport();
+          }}
+        />
+      )}
     </TabContainer>
   );
 }

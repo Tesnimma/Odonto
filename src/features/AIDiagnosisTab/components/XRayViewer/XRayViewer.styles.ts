@@ -138,6 +138,10 @@ export const ManualAnnotationRect = styled.rect`
   vector-effect: non-scaling-stroke;
 `;
 
+export const ManualAnnotationGroup = styled.g`
+  pointer-events: auto;
+`;
+
 export const ManualLabelBackground = styled.rect`
   fill: ${colors.white};
   fill-opacity: 0.95;
@@ -152,6 +156,24 @@ export const ManualLabelText = styled.text`
   font-weight: ${typography.fontWeight.semibold};
   fill: ${colors.primary};
   pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+`;
+
+export const ManualRemoveCircle = styled.circle`
+  fill: ${colors.error};
+  stroke: ${colors.white};
+  stroke-width: 1;
+  cursor: pointer;
+  pointer-events: auto;
+`;
+
+export const ManualRemoveText = styled.text`
+  font-size: ${typography.fontSize.lg};
+  font-weight: ${typography.fontWeight.bold};
+  fill: ${colors.white};
+  cursor: pointer;
+  pointer-events: auto;
   -webkit-user-select: none;
   user-select: none;
 `;

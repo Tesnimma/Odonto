@@ -62,6 +62,7 @@ export const radiographApi = createApi({
 
 export const {
   useGetRadiographsQuery,
+  useLazyGetRadiographsQuery,
   useUploadRadiographMutation,
   useDeleteRadiographMutation,
 } = radiographApi;
