@@ -5,6 +5,7 @@ import XRayViewer from "./components/XRayViewer/XRayViewer";
 import FindingsList from "./components/FindingsList/FindingsList";
 import FeedbackToolbar from "./components/FeedbackToolbar/FeedbackToolbar";
 import ClassPickerModal from "./components/ClassPickerModal/ClassPickerModal";
+import ExplainPanel from "./components/ExplainPanel/ExplainPanel";
 import CustomButton from "../../components/CustomButton/CustomButton";
 import DentalReport from "../../components/Report/DentalReport";
 import useGenerateReport from "../../hooks/useGenerateReport";
@@ -101,6 +102,8 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
   const [selectedFindingId, setSelectedFindingId] = useState<number | null>(
     null,
   );
+
+  const [explainPanelOpen, setExplainPanelOpen] = useState(false);
   const [validations, setValidations] = useState<FindingValidation>({});
   const [drawLightboxOpen, setDrawLightboxOpen] = useState(false);
   const [feedbackAnnotations, setFeedbackAnnotations] = useState<
@@ -345,6 +348,14 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
     );
   };
 
+  const handleSelectFindingFromViewer = (findingId: number) => {
+    setSelectedFindingId(findingId);
+    setExplainPanelOpen(true);
+  };
+
+  const selectedFinding =
+    findings.find((f) => f.id === selectedFindingId) ?? null;
+
   return (
     <TabContainer>
       <DiagnosisBanner
@@ -362,7 +373,7 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
         <XRayViewer
           findings={findings}
           selectedFindingId={selectedFindingId}
-          onSelectFinding={setSelectedFindingId}
+          onSelectFinding={handleSelectFindingFromViewer}
           imageUrl={imageUrl}
           onImageLoad={(width, height) => setImageDims({ width, height })}
           drawMode={drawLightboxOpen}
@@ -415,6 +426,14 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
           }}
         />
       )}
+      <ExplainPanel
+        finding={explainPanelOpen ? selectedFinding : null}
+        imageUrl={imageUrl}
+        onClose={() => {
+          setSelectedFindingId(null);
+          setExplainPanelOpen(false);
+        }}
+      />
     </TabContainer>
   );
 }

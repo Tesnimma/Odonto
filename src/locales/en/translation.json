@@ -578,6 +578,28 @@
         "watch": "Watch severity"
       }
     },
+    "explain": {
+      "title": "Detection explanation",
+      "confidence": "Model confidence",
+      "loading": "Generating heatmap...",
+      "heatmapAlt": "EigenCAM heatmap highlighting influential pixels",
+      "caption": "Areas in red/yellow indicate the pixels that most influenced this detection",
+      "whatThisMeans": "What this means",
+      "error": "Couldn't generate the explanation.",
+      "retry": "Retry",
+      "close": "Close explanation panel",
+      "explanations": {
+        "Caries": "Dark, demineralised area in the tooth structure indicating decay that may need a filling.",
+        "Crown": "Radiopaque cap restoring a damaged tooth to its normal shape and function.",
+        "Filling": "Restorative material placed in a previously prepared cavity.",
+        "Implant": "Titanium fixture anchored in the jawbone that replaces a missing tooth root.",
+        "MissingTeeth": "A gap in the dental arch where a tooth is absent.",
+        "PeriapicalLesion": "Radiolucency around the root apex suggesting infection or cyst formation.",
+        "RootCanalTreatment": "Filled root canal space following endodontic treatment of the tooth.",
+        "RootPiece": "A retained root fragment left in the bone after the crown of the tooth was lost.",
+        "ImpactedTooth": "A tooth that has failed to erupt and remains embedded in bone or soft tissue."
+      }
+    },
     "report": {
       "title": "Diagnostic Report",
       "status": {

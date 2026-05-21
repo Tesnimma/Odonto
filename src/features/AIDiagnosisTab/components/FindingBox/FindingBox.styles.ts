@@ -10,6 +10,7 @@ const severityColors = {
 
 export const BoxGroup = styled.g`
   cursor: pointer;
+  pointer-events: auto;
 `;
 
 export const BoxRect = styled.rect<{
