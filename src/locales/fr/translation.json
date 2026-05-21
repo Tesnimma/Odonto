@@ -535,6 +535,28 @@
         "watch": "Gravité à surveiller"
       }
     },
+    "explain": {
+      "title": "Explication de la détection",
+      "confidence": "Confiance du modèle",
+      "loading": "Génération de la carte thermique...",
+      "heatmapAlt": "Carte thermique EigenCAM mettant en évidence les pixels influents",
+      "caption": "Les zones en rouge/jaune indiquent les pixels qui ont le plus influencé cette détection",
+      "whatThisMeans": "Signification",
+      "error": "Impossible de générer l'explication.",
+      "retry": "Réessayer",
+      "close": "Fermer le panneau d'explication",
+      "explanations": {
+        "Caries": "Zone sombre et déminéralisée de la structure dentaire indiquant une carie pouvant nécessiter une obturation.",
+        "Crown": "Coiffe radio-opaque restaurant une dent endommagée dans sa forme et sa fonction normales.",
+        "Filling": "Matériau de restauration placé dans une cavité préalablement préparée.",
+        "Implant": "Vis en titane ancrée dans l'os de la mâchoire qui remplace la racine d'une dent manquante.",
+        "MissingTeeth": "Un espace dans l'arcade dentaire où une dent est absente.",
+        "PeriapicalLesion": "Radioclarté autour de l'apex de la racine évoquant une infection ou la formation d'un kyste.",
+        "RootCanalTreatment": "Canal radiculaire obturé à la suite d'un traitement endodontique de la dent.",
+        "RootPiece": "Un fragment de racine resté dans l'os après la perte de la couronne de la dent.",
+        "ImpactedTooth": "Une dent qui n'a pas réussi à faire éruption et reste incluse dans l'os ou les tissus mous."
+      }
+    },
     "report": {
       "title": "Rapport diagnostique",
       "status": {
