@@ -1,6 +1,11 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+import { Loader2 } from "lucide-react";
 import { colors } from "../../../../config/constants/colors";
 import { typography } from "../../../../config/constants/typography";
+
+const spin = keyframes`
+  to { transform: rotate(360deg); }
+`;
 
 export const TableWrapper = styled.div`
   background: ${colors.white};
@@ -77,8 +82,38 @@ export const NotesText = styled.span`
 export const ReportIconGroup = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: ${colors.primary};
+  gap: 8px;
+  color: ${colors.secondary};
+`;
+
+export const SpinnerIcon = styled(Loader2)`
+  animation: ${spin} 0.7s linear infinite;
+`;
+
+export const ReportErrorBanner = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: ${colors.bgRed};
+  color: ${colors.error};
+  font-size: ${typography.fontSize.sm};
+  font-family: ${typography.fontFamily.primary};
+`;
+
+export const ReportErrorDismiss = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: ${colors.error};
+  cursor: pointer;
+  padding: 2px;
+  flex-shrink: 0;
 `;
 
 export const Actions = styled.div`
@@ -87,20 +122,29 @@ export const Actions = styled.div`
   gap: 8px;
 `;
 
-export const IconButton = styled.button<{ $danger?: boolean }>`
+export const IconButton = styled.button<{ $danger?: boolean; $secondary?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid ${({ $danger }) => ($danger ? colors.error : colors.gray200)};
+  border: 1px solid
+    ${({ $danger, $secondary }) =>
+      $danger ? colors.error : $secondary ? colors.light : colors.gray200};
   background: ${colors.white};
-  color: ${({ $danger }) => ($danger ? colors.error : colors.textGray)};
+  color: ${({ $danger, $secondary }) =>
+    $danger ? colors.error : $secondary ? colors.secondary : colors.textGray};
   cursor: pointer;
   transition: all 0.15s ease;
 
-  &:hover {
-    background: ${({ $danger }) => ($danger ? colors.bgRed : colors.bgMain)};
+  &:hover:not(:disabled) {
+    background: ${({ $danger, $secondary }) =>
+      $danger ? colors.bgRed : $secondary ? colors.bgBlue : colors.bgMain};
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 `;

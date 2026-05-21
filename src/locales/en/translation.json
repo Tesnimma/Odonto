@@ -222,7 +222,12 @@
       "actions": "Actions",
       "editPatient": "Edit {{name}}",
       "deletePatient": "Delete {{name}}",
-      "report": "Report"
+      "report": "Report",
+      "viewReport": "View report for {{name}}",
+      "downloadReport": "Download report for {{name}}",
+      "noReport": "No report has been generated for {{name}} yet.",
+      "reportError": "Could not load the report. Please try again.",
+      "dismiss": "Dismiss"
     },
     "detail": {
       "tabOverview": "Overview",
@@ -592,12 +597,67 @@
         "generate": "Generate Report",
         "download": "Download PDF Report"
       },
+      "generateButton": {
+        "label": "Generate Report",
+        "loading": "Generating Report...",
+        "error": "Failed to generate report. Please try again."
+      },
       "sections": {
         "confirmed": "Confirmed Findings",
         "rejected": "Rejected Findings"
       },
       "confidence": "{{value}}% confidence",
-      "downloadingMessage": "Downloading PDF report..."
+      "downloadingMessage": "Downloading PDF report...",
+      "document": {
+        "title": "Dental Radiology Report",
+        "reportId": "Report ID: #{{id}}",
+        "labels": {
+          "patient": "Patient",
+          "referringDentist": "Referring Dentist",
+          "dob": "DOB",
+          "reportDate": "Report Date",
+          "patientId": "Patient ID",
+          "radiographs": "Radiograph"
+        },
+        "toolbar": {
+          "saving": "Saving...",
+          "saveChanges": "Save Changes",
+          "cancel": "Cancel",
+          "generating": "Generating...",
+          "downloading": "Downloading...",
+          "downloadPdf": "Download PDF",
+          "editReport": "Edit Report",
+          "close": "Close"
+        },
+        "edit": {
+          "saveError": "Failed to save the report. Please try again.",
+          "ariaLabel": "Report text"
+        },
+        "sections": {
+          "examinationType": "Examination Type",
+          "clinicalFindings": "Clinical Findings",
+          "highSeverity": "High Severity",
+          "moderateSeverity": "Moderate Severity",
+          "informational": "Informational",
+          "impression": "Impression",
+          "recommendations": "Recommendations",
+          "disclaimer": "Disclaimer"
+        },
+        "data": {
+          "title": "AI Detection Data",
+          "noDetections": "No detections returned.",
+          "finding": "Finding",
+          "severity": "Severity",
+          "count": "Count",
+          "confidence": "Confidence",
+          "severityLabels": {
+            "high": "High",
+            "moderate": "Moderate",
+            "info": "Informational"
+          }
+        },
+        "footer": "Report #{{id}} · {{date}}"
+      }
     },
     "feedback": {
       "toolbar": {
@@ -614,6 +674,9 @@
         "hint": "Drag the corners to adjust, or drag inside the box to move it.",
         "continue": "Continue",
         "cancel": "Cancel"
+      },
+      "annotation": {
+        "remove": "Remove annotation"
       },
       "classPicker": {
         "title": "Label this finding",

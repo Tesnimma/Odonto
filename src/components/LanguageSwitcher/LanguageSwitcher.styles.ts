@@ -6,19 +6,20 @@ export const Wrapper = styled.div`
   display: inline-flex;
   background: ${colors.gray100};
   border-radius: 9999px;
-  padding: 3px;
+  padding: 2px;
+  gap: 2px;
 `;
 
 export const Button = styled.button<{ $active: boolean }>`
   border: none;
   background: ${({ $active }) => ($active ? colors.secondary : "transparent")};
   color: ${({ $active }) => ($active ? "white" : colors.gray800)};
-  padding: 5px 6px;
+  padding: 4px 0;
+  width: 24px;
   border-radius: 9999px;
   cursor: pointer;
   font-weight: ${typography.fontWeight.semibold};
-
-  &:not(:last-child) {
-    margin-right: 4px;
-  }
+  font-size: ${typography.fontSize.xs};
+  line-height: 1;
+  text-align: center;
 `;

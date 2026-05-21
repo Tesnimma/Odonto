@@ -17,36 +17,48 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { ROUTES, DASHBOARD_ROUTES } from "../../config/constants/routes";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const BASE = ROUTES.DASHBOARD;
+const SIDEBAR_COLLAPSED_STORAGE_KEY = "sidebar-collapsed";
 
 function DashboardLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === "true";
+  });
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      SIDEBAR_COLLAPSED_STORAGE_KEY,
+      String(sidebarCollapsed),
+    );
+  }, [sidebarCollapsed]);
 
   const NAV_ITEMS = [
     {
       label: t("dashboard.dashboard"),
       path: `${BASE}/${DASHBOARD_ROUTES.HOME}`,
-      icon: <LayoutDashboard size={18} />,
+      icon: <LayoutDashboard size={22} />,
     },
     {
       label: t("dashboard.patients"),
       path: `${BASE}/${DASHBOARD_ROUTES.PATIENTS}`,
-      icon: <Users size={18} />,
+      icon: <Users size={22} />,
     },
     {
       label: t("dashboard.appointments"),
       path: `${BASE}/${DASHBOARD_ROUTES.APPOINTMENTS}`,
-      icon: <CalendarDays size={18} />,
+      icon: <CalendarDays size={22} />,
     },
     {
       label: t("dashboard.settings"),
       path: `${BASE}/${DASHBOARD_ROUTES.SETTINGS}`,
-      icon: <Settings size={18} />,
+      icon: <Settings size={22} />,
     },
   ];
 
@@ -62,10 +74,12 @@ function DashboardLayout() {
       <Sidebar
         navItems={NAV_ITEMS}
         isOpen={sidebarOpen}
+        isCollapsed={sidebarCollapsed}
         onClose={() => setSidebarOpen(false)}
+        onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
       />
 
-      <MainArea>
+      <MainArea $isCollapsed={sidebarCollapsed}>
         <Header
           firstName={user?.firstName}
           lastName={user?.lastName}

@@ -1,8 +1,11 @@
 import styled from "styled-components";
 import colors from "../../config/constants/colors";
 import typography from "../../config/constants/typography";
+import {
+  SIDEBAR_WIDTH_EXPANDED,
+  SIDEBAR_WIDTH_COLLAPSED,
+} from "./components/Sidebar/Sidebar.styles";
 
-const SIDEBAR_WIDTH = "260px";
 const BREAKPOINT = "768px";
 
 export const ShellWrapper = styled.div`
@@ -12,13 +15,14 @@ export const ShellWrapper = styled.div`
   font-family: ${typography.fontFamily.primary};
 `;
 
-export const MainArea = styled.div`
+export const MainArea = styled.div<{ $isCollapsed: boolean }>`
   flex: 1;
-  margin-left: ${SIDEBAR_WIDTH};
+  margin-left: ${({ $isCollapsed }) =>
+    $isCollapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH_EXPANDED};
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  transition: margin-left 0.3s ease;
+  transition: margin-left 0.25s ease;
 
   @media (max-width: ${BREAKPOINT}) {
     margin-left: 0;

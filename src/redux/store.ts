@@ -8,6 +8,7 @@ import { diagnosisApi } from "./api/diagnosisApi";
 import { notificationApi } from "./api/notificationApi";
 import { notificationPreferenceApi } from "./api/notificationPreferenceApi";
 import { dashboardApi } from "./api/dashboardApi";
+import { reportApi } from "./api/reportApi";
 
 export const store = configureStore({
   reducer: {
@@ -20,6 +21,7 @@ export const store = configureStore({
     [notificationApi.reducerPath]: notificationApi.reducer,
     [notificationPreferenceApi.reducerPath]: notificationPreferenceApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
+    [reportApi.reducerPath]: reportApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
@@ -30,9 +32,10 @@ export const store = configureStore({
       .concat(diagnosisApi.middleware)
       .concat(notificationApi.middleware)
       .concat(notificationPreferenceApi.middleware)
-      .concat(dashboardApi.middleware),
+      .concat(dashboardApi.middleware)
+      .concat(reportApi.middleware),
 });
-    
+
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

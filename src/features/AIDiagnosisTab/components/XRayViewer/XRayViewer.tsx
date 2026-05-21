@@ -19,9 +19,12 @@ import {
   SvgOverlay,
   XrayImage,
   DrawPreviewRect,
+  ManualAnnotationGroup,
   ManualAnnotationRect,
   ManualLabelBackground,
   ManualLabelText,
+  ManualRemoveCircle,
+  ManualRemoveText,
   FeedbackOverlayRect,
   CropRect,
   CropHandle,
@@ -55,6 +58,7 @@ interface XRayViewerProps {
   onBoxDrawn?: (bbox: NormalizedBox) => void;
   manualAnnotations?: FeedbackAnnotation[];
   feedbackAnnotations?: FeedbackAnnotation[];
+  onRemoveManualAnnotation?: (annotationId: string) => void;
 }
 
 type DragKind = "draw" | "move" | "nw" | "ne" | "sw" | "se";
@@ -78,6 +82,7 @@ function XRayViewer({
   onBoxDrawn,
   manualAnnotations = [],
   feedbackAnnotations = [],
+  onRemoveManualAnnotation,
 }: XRayViewerProps) {
   const { t } = useTranslation();
   const [viewBox, setViewBox] = useState("0 0 450 350");
@@ -382,8 +387,10 @@ function XRayViewer({
       const labelY = Math.max(10, y - labelHeight - 4);
       const textX = labelX + labelWidth / 2;
       const textY = labelY + labelHeight / 2 + 7;
+      const removeX = labelX + labelWidth - 6;
+      const removeY = labelY + 6;
       return (
-        <g key={annotation.tempId}>
+        <ManualAnnotationGroup key={annotation.tempId}>
           <ManualLabelBackground
             x={labelX}
             y={labelY}
@@ -395,7 +402,35 @@ function XRayViewer({
             {translated}
           </ManualLabelText>
           <ManualAnnotationRect x={x} y={y} width={width} height={height} rx={2} />
-        </g>
+          {onRemoveManualAnnotation && (
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label={t("diagnosis.feedback.annotation.remove")}
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={(event) => {
+                event.stopPropagation();
+                onRemoveManualAnnotation(annotation.tempId);
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                event.stopPropagation();
+                onRemoveManualAnnotation(annotation.tempId);
+              }}
+            >
+              <title>{t("diagnosis.feedback.annotation.remove")}</title>
+              <ManualRemoveCircle cx={removeX} cy={removeY} r={15} />
+              <ManualRemoveText
+                x={removeX}
+                y={removeY + 5}
+                textAnchor="middle"
+              >
+                x
+              </ManualRemoveText>
+            </g>
+          )}
+        </ManualAnnotationGroup>
       );
     });
 

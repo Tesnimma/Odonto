@@ -1,9 +1,13 @@
-import { Pencil, Trash2, FileText, Download } from "lucide-react";
+import { Pencil, Trash2, FileText, Download, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import ConfirmModal from "../../../../components/ConfirmModal/ConfirmModal";
+import DentalReport from "../../../../components/Report/DentalReport";
+import { useAuth } from "../../../../context/AuthContext";
 import { useDeletePatientMutation } from "../../../../redux/api/patientApi";
+import { useLazyGetReportsByPatientQuery } from "../../../../redux/api/reportApi";
 import type { Patient } from "../../../../types/patient.types";
+import type { ReportData } from "../../../../types/report.types";
 import { getAgeFromDateOfBirth } from "../../../../utils/helpers/date";
 import { getLocale, truncate } from "../../../../utils/strings";
 import {
@@ -11,8 +15,11 @@ import {
   IconButton,
   NotesText,
   PrimaryText,
+  ReportErrorBanner,
+  ReportErrorDismiss,
   ReportIconGroup,
   SecondaryText,
+  SpinnerIcon,
   Table,
   TableWrapper,
   TBody,
@@ -22,6 +29,8 @@ import {
   TTitle,
 } from "./PatientTable.styles";
 
+type ReportMode = "view" | "download";
+
 interface PatientTableProps {
   patients: Patient[];
   onView: (patient: Patient) => void;
@@ -30,8 +39,19 @@ interface PatientTableProps {
 
 function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
   const { t, i18n } = useTranslation();
+  const { user: currentUser } = useAuth();
   const [patientToDelete, setPatientToDelete] = useState<Patient | null>(null);
   const [deletePatient, { isLoading }] = useDeletePatientMutation();
+
+  const [triggerReports] = useLazyGetReportsByPatientQuery();
+  const [busy, setBusy] = useState<{ id: number; mode: ReportMode } | null>(
+    null,
+  );
+  const [activeReport, setActiveReport] = useState<{
+    data: ReportData;
+    autoDownload: boolean;
+  } | null>(null);
+  const [reportError, setReportError] = useState<string | null>(null);
 
   function formatDate(dateStr: string) {
     return new Date(dateStr).toLocaleDateString(getLocale(i18n.language), {
@@ -48,8 +68,65 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
     setPatientToDelete(null);
   }
 
+  async function handleOpenReport(patient: Patient, mode: ReportMode) {
+    if (busy) return;
+    setReportError(null);
+    setBusy({ id: patient.id, mode });
+    try {
+      const reports = await triggerReports(patient.id).unwrap();
+      const latest = [...reports].sort(
+        (a, b) =>
+          new Date(b.generated_at).getTime() -
+          new Date(a.generated_at).getTime(),
+      )[0];
+      if (!latest) {
+        setReportError(
+          t("patients.table.noReport", { name: patient.fullName }),
+        );
+        return;
+      }
+
+      // GET /reports omits the derived patient/dentist fields, so rebuild a
+      // full ReportData from the table's patient row and the logged-in user.
+      const reportData = {
+        ...latest,
+        report_id: latest.id,
+        radiograph_ids: latest.radiographs?.map((r) => r.id) ?? [],
+        detections: latest.detections ?? [],
+        patient: {
+          name: patient.fullName,
+          dob: patient.dateOfBirth,
+          id: `PT-${String(patient.id).padStart(5, "0")}`,
+        },
+        dentist: {
+          name: currentUser
+            ? `${currentUser.firstName} ${currentUser.lastName}`
+            : "",
+        },
+      };
+
+      setActiveReport({ data: reportData, autoDownload: mode === "download" });
+    } catch {
+      setReportError(t("patients.table.reportError"));
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <>
+      {reportError && (
+        <ReportErrorBanner role="alert">
+          <span>{reportError}</span>
+          <ReportErrorDismiss
+            aria-label={t("patients.table.dismiss")}
+            onClick={() => setReportError(null)}
+          >
+            <X size={16} />
+          </ReportErrorDismiss>
+        </ReportErrorBanner>
+      )}
+
       <TableWrapper>
         <Table>
           <THead>
@@ -87,9 +164,40 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
                     <NotesText>{truncate(allergiesText, 48) || "—"}</NotesText>
                   </TRow>
                   <TRow>
-                    <ReportIconGroup>
-                      <FileText size={16} />
-                      <Download size={16} />
+                    <ReportIconGroup
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      <IconButton
+                        $secondary
+                        aria-label={t("patients.table.viewReport", {
+                          name: patient.fullName,
+                        })}
+                        disabled={busy !== null}
+                        onClick={() => handleOpenReport(patient, "view")}
+                      >
+                        {busy?.id === patient.id && busy.mode === "view" ? (
+                          <SpinnerIcon size={14} />
+                        ) : (
+                          <FileText size={14} />
+                        )}
+                      </IconButton>
+                      <IconButton
+                        $secondary
+                        aria-label={t("patients.table.downloadReport", {
+                          name: patient.fullName,
+                        })}
+                        disabled={busy !== null}
+                        onClick={() =>
+                          handleOpenReport(patient, "download")
+                        }
+                      >
+                        {busy?.id === patient.id &&
+                        busy.mode === "download" ? (
+                          <SpinnerIcon size={14} />
+                        ) : (
+                          <Download size={14} />
+                        )}
+                      </IconButton>
                     </ReportIconGroup>
                   </TRow>
                   <TRow>
@@ -132,6 +240,14 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
         onConfirm={handleConfirmDelete}
         onCancel={() => setPatientToDelete(null)}
       />
+
+      {activeReport && (
+        <DentalReport
+          data={activeReport.data}
+          autoDownload={activeReport.autoDownload}
+          onClose={() => setActiveReport(null)}
+        />
+      )}
     </>
   );
 }
