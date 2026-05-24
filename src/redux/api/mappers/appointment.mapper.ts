@@ -46,7 +46,7 @@ export interface RawAppointmentFilters {
 export interface RawAppointmentPayload {
   patient_id: number;
   appointmentDate: string;
-  status: AppointmentPayload["status"];
+  status?: AppointmentPayload["status"];
   notes?: string;
 }
 

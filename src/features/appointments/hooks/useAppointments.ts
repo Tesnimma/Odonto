@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useGetAppointmentsQuery } from "../../../redux/api/appointmentApi";
 import type { AppointmentStatus } from "../../../config/enums/appointment.enums";
 import useDebounce from "../../../hooks/useDebounce";
@@ -37,13 +37,8 @@ function useAppointments({ perPage = 15 }: UseAppointmentsOptions = {}) {
     setPage(1);
   };
 
-  const sortedAppointments = useMemo(
-    () => [...(data?.data ?? [])].sort((a, b) => b.id - a.id),
-    [data?.data],
-  );
-
   return {
-    appointments: sortedAppointments,
+    appointments: data?.data ?? [],
     loading: isLoading,
     error: isError,
     total: data?.total ?? 0,

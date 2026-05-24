@@ -14,6 +14,7 @@ import { diagnosisApi } from "../redux/api/diagnosisApi";
 import { radiographApi } from "../redux/api/radiographApi";
 import { useGetUserQuery } from "../redux/api/authApi";
 import { useGetNotificationPreferencesQuery } from "../redux/api/notificationPreferenceApi";
+import { useRole } from "./useRole";
 import type { AppDispatch } from "../redux/store";
 
 const NOTIFICATION_TYPES = {
@@ -61,9 +62,12 @@ const cleanupEcho = (echo: Echo<"reverb"> | null, channelName?: string) => {
 
 export const useNotifications = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const { isDentist } = useRole();
   const { data: user } = useGetUserQuery();
   const { data, isLoading } = useGetNotificationsQuery();
-  const { data: preferences } = useGetNotificationPreferencesQuery();
+  const { data: preferences } = useGetNotificationPreferencesQuery(undefined, {
+    skip: !isDentist,
+  });
   const [markAsRead] = useMarkAsReadMutation();
   const [markAllAsRead] = useMarkAllAsReadMutation();
   const [deleteNotification] = useDeleteNotificationMutation();

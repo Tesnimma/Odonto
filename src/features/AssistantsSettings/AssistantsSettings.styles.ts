@@ -118,7 +118,7 @@ export const EmptyState = styled.div`
   justify-content: center;
   min-height: 180px;
   color: ${colors.textGray};
-  font-size: ${typography.fontSize.base};
+  font-size: ${typography.fontSize.sm};
   text-align: center;
   padding: 16px;
 `;

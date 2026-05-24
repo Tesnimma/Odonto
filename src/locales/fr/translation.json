@@ -734,5 +734,10 @@
       "title": "Rendez-vous à venir",
       "body": "{{patientName}} à {{time}}"
     }
+  },
+  "forbidden": {
+    "title": "Accès refusé",
+    "message": "Vous n'avez pas l'autorisation d'afficher cette page. Cette section est réservée aux comptes dentistes.",
+    "backToDashboard": "Retour au tableau de bord"
   }
 }

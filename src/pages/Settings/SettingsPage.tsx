@@ -6,6 +6,7 @@ import NotificationSettings from "../../features/NotificationSettings/Notificati
 import ClinicSettings from "../../components/ClinicSettings/ClinicSettings";
 import ProfileSettings from "../../components/ProfileSettings/ProfileSettings";
 import useAvailabilityDraft from "../../hooks/useAvailabilityDraft";
+import { useRole } from "../../hooks/useRole";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import {
   ContentCard,
@@ -18,6 +19,7 @@ type SettingsTab = "profile" | "clinic" | "notifications" | "assistants";
 
 function SettingsPage() {
   const { t } = useTranslation();
+  const { isDentist } = useRole();
   const availabilityDraft = useAvailabilityDraft();
   const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
 
@@ -31,18 +33,21 @@ function SettingsPage() {
       key: "clinic" as const,
       label: t("settings.tabs.clinic"),
       icon: <Building2 size={18} />,
+      dentistOnly: true,
     },
     {
       key: "notifications" as const,
       label: t("settings.tabs.notifications"),
       icon: <Bell size={18} />,
+      dentistOnly: true,
     },
     {
       key: "assistants" as const,
       label: t("settings.tabs.assistants"),
       icon: <Users size={18} />,
+      dentistOnly: true,
     },
-  ];
+  ].filter((tab) => isDentist || !tab.dentistOnly);
 
   return (
     <PageWrapper>

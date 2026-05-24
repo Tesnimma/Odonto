@@ -247,7 +247,7 @@ function AppointmentForm({
       patient_id: appointment?.patientId,
       appointmentDate: existingDate,
       appointmentTime: existingTime,
-      status: appointment?.status ?? "pending",
+      status: appointment?.status,
       notes: appointment?.notes ?? "",
     },
   });
@@ -276,7 +276,7 @@ function AppointmentForm({
       const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
         patientId: data.patient_id,
         appointmentDate,
-        status: data.status,
+        ...(appointment ? { status: data.status } : {}),
         notes: normalizedNotes,
       });
 
@@ -364,19 +364,20 @@ function AppointmentForm({
           </FormField>
         </Row>
 
-        {/* Status */}
-        <FormField
-          as="select"
-          label={t("appointments.form.status")}
-          error={errors.status?.message}
-          {...register("status")}
-        >
-          {APPOINTMENT_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {t(`appointments.status.${s}`)}
-            </option>
-          ))}
-        </FormField>
+        {isEditing && (
+          <FormField
+            as="select"
+            label={t("appointments.form.status")}
+            error={errors.status?.message}
+            {...register("status")}
+          >
+            {APPOINTMENT_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {t(`appointments.status.${s}`)}
+              </option>
+            ))}
+          </FormField>
+        )}
 
         {/* Notes */}
         <TextareaWrapper>

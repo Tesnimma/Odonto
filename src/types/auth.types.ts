@@ -4,6 +4,7 @@ export interface User {
   lastName: string;
   email: string;
   role: "dentist" | "assistant";
+  dentist_id: number | null;
 }
 
 export interface AssistantRegistrationData {

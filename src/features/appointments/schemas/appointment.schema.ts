@@ -39,7 +39,7 @@ export function createAppointmentSchema({
         .string()
         .min(1, messages.timeRequired),
 
-      status: z.enum(APPOINTMENT_STATUSES),
+      status: z.enum(APPOINTMENT_STATUSES).optional(),
 
       notes: z
         .string()

@@ -38,6 +38,6 @@ export interface PaginatedAppointments {
 export interface AppointmentPayload {
   patientId: number;
   appointmentDate: string;
-  status: AppointmentStatus;
+  status?: AppointmentStatus;
   notes?: string;
 }

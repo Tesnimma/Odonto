@@ -731,5 +731,10 @@
       "title": "Upcoming Appointment",
       "body": "{{patientName}} at {{time}}"
     }
+  },
+  "forbidden": {
+    "title": "Access denied",
+    "message": "You don't have permission to view this page. This area is available to dentist accounts only.",
+    "backToDashboard": "Back to dashboard"
   }
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useGetRadiographsQuery } from "../../../../redux/api/radiographApi";
+import { useClinicRadiographSync } from "../../../../hooks/useClinicRadiographSync";
 import RadiographCard from "../RadiographCard/RadiographCard";
 import RadiographUploadForm from "../RadiographUploadForm/RadiographUploadForm";
 import Modal from "../../../../components/Modal/Modal";
@@ -34,6 +35,8 @@ function RadiographGallery({
   const { t } = useTranslation();
   const [uploadOpen, setUploadOpen] = useState(false);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
+
+  useClinicRadiographSync();
 
   const { data, refetch } = useGetRadiographsQuery({
     patientId: patientId,
