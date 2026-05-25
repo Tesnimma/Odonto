@@ -22,10 +22,6 @@ import {
   Form,
   Section,
   Row,
-  TextareaWrapper,
-  TextareaLabel,
-  Textarea,
-  ErrorText,
   Footer,
   ErrorBanner,
 } from "./AppointmentForm.styles";
@@ -83,10 +79,6 @@ function getLocalTimeInputValue(dateString?: string) {
     padDateSegment(date.getHours()),
     padDateSegment(date.getMinutes()),
   ].join(":");
-}
-
-function normalizeNotesValue(notes?: string | null) {
-  return notes?.trim() ?? "";
 }
 
 function AppointmentForm({
@@ -202,7 +194,6 @@ function AppointmentForm({
           dateRequired: t("appointments.validation.dateRequired"),
           unavailableDay: t("appointments.validation.unavailableDay"),
           timeRequired: t("appointments.validation.timeRequired"),
-          notesMaxLength: t("appointments.validation.notesMaxLength"),
           unavailableTime: t("appointments.validation.unavailableTime"),
         },
         isDateBookable: (date) => {
@@ -247,8 +238,7 @@ function AppointmentForm({
       patient_id: appointment?.patientId,
       appointmentDate: existingDate,
       appointmentTime: existingTime,
-      status: appointment?.status ?? "pending",
-      notes: appointment?.notes ?? "",
+      status: appointment?.status,
     },
   });
 
@@ -272,12 +262,10 @@ function AppointmentForm({
     setServerError(null);
     try {
       const appointmentDate = `${data.appointmentDate} ${data.appointmentTime}:00`;
-      const normalizedNotes = normalizeNotesValue(data.notes);
       const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
         patientId: data.patient_id,
         appointmentDate,
-        status: data.status,
-        notes: normalizedNotes,
+        ...(appointment ? { status: data.status } : {}),
       });
 
       if (appointment) {
@@ -364,30 +352,21 @@ function AppointmentForm({
           </FormField>
         </Row>
 
-        {/* Status */}
-        <FormField
-          as="select"
-          label={t("appointments.form.status")}
-          error={errors.status?.message}
-          {...register("status")}
-        >
-          {APPOINTMENT_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {t(`appointments.status.${s}`)}
-            </option>
-          ))}
-        </FormField>
+        {isEditing && (
+          <FormField
+            as="select"
+            label={t("appointments.form.status")}
+            error={errors.status?.message}
+            {...register("status")}
+          >
+            {APPOINTMENT_STATUSES.map((s) => (
+              <option key={s} value={s}>
+                {t(`appointments.status.${s}`)}
+              </option>
+            ))}
+          </FormField>
+        )}
 
-        {/* Notes */}
-        <TextareaWrapper>
-          <TextareaLabel>{t("appointments.form.notes")}</TextareaLabel>
-          <Textarea
-            placeholder={t("appointments.form.notesPlaceholder")}
-            $hasError={!!errors.notes}
-            {...register("notes")}
-          />
-          {errors.notes && <ErrorText>{errors.notes.message}</ErrorText>}
-        </TextareaWrapper>
       </Section>
 
       <Footer>

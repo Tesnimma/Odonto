@@ -9,7 +9,7 @@ export const LogoWrapper = styled.div`
 `;
 
 export const LogoIcon = styled.div`
-  height: 38px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -436,7 +436,9 @@
       "patient": "Patient",
       "dateTime": "Date & Time",
       "status": "Status",
-      "notes": "Notes",
+      "summary": "Summary",
+      "viewSummary": "View visit summary",
+      "noSummary": "No summary available",
       "actions": "Actions"
     },
     "detail": {
@@ -447,7 +449,23 @@
       "phone": "Phone",
       "email": "Email",
       "notes": "Notes",
-      "edit": "Edit"
+      "edit": "Edit",
+      "start_recording": "Start recording",
+      "stop_recording": "Stop recording",
+      "processing_transcript": "Processing transcript..."
+    },
+    "summary": {
+      "title": "Visit Summary",
+      "loading": "Loading summary...",
+      "chief_complaint": "Chief Complaint",
+      "clinical_examination": "Clinical Examination",
+      "diagnosis": "Diagnosis",
+      "treatment_performed": "Treatment Performed",
+      "treatment_plan": "Treatment Plan",
+      "prescriptions": "Prescriptions",
+      "follow_up": "Follow-up",
+      "patient_instructions": "Patient Instructions",
+      "empty": "No data"
     },
     "form": {
       "createTitle": "New Appointment",
@@ -682,6 +700,7 @@
       }
     },
     "feedback": {
+      "success": "Feedback submitted successfully",
       "toolbar": {
         "drawMode": "Draw Mode",
         "submit": "Submit Feedback",
@@ -730,6 +749,16 @@
     "appointment_reminder": {
       "title": "Upcoming Appointment",
       "body": "{{patientName}} at {{time}}"
+    },
+
+    "appointment_note_ready": {
+      "title": "Appointment Note Ready",
+      "body": "The transcribed note for {{patientName}} is ready."
     }
+  },
+  "forbidden": {
+    "title": "Access denied",
+    "message": "You don't have permission to view this page. This area is available to dentist accounts only.",
+    "backToDashboard": "Back to dashboard"
   }
 }

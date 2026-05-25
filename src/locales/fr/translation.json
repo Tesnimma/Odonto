@@ -440,7 +440,9 @@
       "patient": "Patient",
       "dateTime": "Date & Heure",
       "status": "Statut",
-      "notes": "Notes",
+      "summary": "Résumé",
+      "viewSummary": "Voir le résumé de la consultation",
+      "noSummary": "Aucun résumé disponible",
       "actions": "Actions"
     },
     "detail": {
@@ -451,7 +453,23 @@
       "phone": "Téléphone",
       "notes": "Notes",
       "email": "Email",
-      "edit": "Modifier le rendez-vous"
+      "edit": "Modifier le rendez-vous",
+      "start_recording": "Démarrer l'enregistrement",
+      "stop_recording": "Arrêter l'enregistrement",
+      "processing_transcript": "Traitement de la transcription..."
+    },
+    "summary": {
+      "title": "Résumé de la consultation",
+      "loading": "Chargement du résumé...",
+      "chief_complaint": "Motif de consultation",
+      "clinical_examination": "Examen clinique",
+      "diagnosis": "Diagnostic",
+      "treatment_performed": "Traitement réalisé",
+      "treatment_plan": "Plan de traitement",
+      "prescriptions": "Prescriptions",
+      "follow_up": "Suivi",
+      "patient_instructions": "Instructions au patient",
+      "empty": "Aucune donnée"
     },
     "form": {
       "createTitle": "Nouveau Rendez-vous",
@@ -686,6 +704,7 @@
       }
     },
     "feedback": {
+      "success": "Retour envoyé avec succès",
       "toolbar": {
         "drawMode": "Mode dessin",
         "submit": "Envoyer le retour",
@@ -733,6 +752,15 @@
     "appointment_reminder": {
       "title": "Rendez-vous à venir",
       "body": "{{patientName}} à {{time}}"
+    },
+    "appointment_note_ready": {
+      "title": "Note de rendez-vous prête",
+      "body": "La note transcrite pour {{patientName}} est prête."
     }
+  },
+  "forbidden": {
+    "title": "Accès refusé",
+    "message": "Vous n'avez pas l'autorisation d'afficher cette page. Cette section est réservée aux comptes dentistes.",
+    "backToDashboard": "Retour au tableau de bord"
   }
 }

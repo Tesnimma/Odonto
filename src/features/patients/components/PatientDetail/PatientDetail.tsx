@@ -25,6 +25,7 @@ import { getLocale } from "../../../../utils/strings";
 import { getAgeFromDateOfBirth } from "../../../../utils/helpers/date";
 import type { Radiograph } from "../../../../types/radiograph.types";
 import { useGetRadiographsQuery } from "../../../../redux/api/radiographApi";
+import { useRole } from "../../../../hooks/useRole";
 
 interface PatientDetailProps {
   patient: Patient;
@@ -34,7 +35,18 @@ interface PatientDetailProps {
 
 function PatientDetail({ patient, onEdit, initialTab }: PatientDetailProps) {
   const { t, i18n } = useTranslation();
-  const [activeTab, setActiveTab] = useState<DetailTab>(initialTab ?? "overview");
+  const { isDentist } = useRole();
+  const tabs: { id: DetailTab; label: string }[] = [
+    { id: "overview", label: t("patients.detail.tabOverview") },
+    { id: "radiographs", label: t("patients.detail.tabRadiographs") },
+    ...(isDentist
+      ? [{ id: "diagnosis" as DetailTab, label: t("patients.detail.tabDiagnosis") }]
+      : []),
+  ];
+  const [activeTab, setActiveTab] = useState<DetailTab>(() => {
+    const requested = initialTab ?? "overview";
+    return tabs.some((tab) => tab.id === requested) ? requested : "overview";
+  });
   const [selectedRadiograph, setSelectedRadiograph] =
     useState<Radiograph | null>(null);
   const { data: radiographsData, isLoading: isRadiographsLoading } =
@@ -51,7 +63,7 @@ function PatientDetail({ patient, onEdit, initialTab }: PatientDetailProps) {
   const age = getAgeFromDateOfBirth(patient.dateOfBirth);
   const handleSelectRadiograph = (radiograph: Radiograph) => {
     setSelectedRadiograph(radiograph);
-    setActiveTab("diagnosis");
+    if (isDentist) setActiveTab("diagnosis");
   };
 
   const formattedDob = patient.dateOfBirth
@@ -67,24 +79,15 @@ function PatientDetail({ patient, onEdit, initialTab }: PatientDetailProps) {
   return (
     <Wrapper>
       <Tabs>
-        <Tab
-          $active={activeTab === "overview"}
-          onClick={() => setActiveTab("overview")}
-        >
-          {t("patients.detail.tabOverview")}
-        </Tab>
-        <Tab
-          $active={activeTab === "radiographs"}
-          onClick={() => setActiveTab("radiographs")}
-        >
-          {t("patients.detail.tabRadiographs")}
-        </Tab>
-        <Tab
-          $active={activeTab === "diagnosis"}
-          onClick={() => setActiveTab("diagnosis")}
-        >
-          {t("patients.detail.tabDiagnosis")}
-        </Tab>
+        {tabs.map((tab) => (
+          <Tab
+            key={tab.id}
+            $active={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+          </Tab>
+        ))}
       </Tabs>
 
       {activeTab === "overview" && (

@@ -6,7 +6,6 @@ interface AppointmentSchemaMessages {
   dateRequired: string;
   unavailableDay: string;
   timeRequired: string;
-  notesMaxLength: string;
   unavailableTime: string;
 }
 
@@ -39,12 +38,7 @@ export function createAppointmentSchema({
         .string()
         .min(1, messages.timeRequired),
 
-      status: z.enum(APPOINTMENT_STATUSES),
-
-      notes: z
-        .string()
-        .max(1000, messages.notesMaxLength)
-        .optional(),
+      status: z.enum(APPOINTMENT_STATUSES).optional(),
     })
     .refine(
       (data) =>

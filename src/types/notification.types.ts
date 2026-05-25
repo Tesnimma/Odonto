@@ -1,6 +1,7 @@
 export type NotificationType =
   | "diagnosis_ready"
-  | "appointment_reminder";
+  | "appointment_reminder"
+  | "appointment_note_ready";
 
 export interface NotificationData {
   type: string;

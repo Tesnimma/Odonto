@@ -26,6 +26,7 @@ export const ENDPOINTS = {
     AVAILABLE_SLOTS: "/appointments/available-slots",
     UPDATE: (id: number) => `/appointments/${id}`,
     DELETE: (id: number) => `/appointments/${id}`,
+    NOTES: (id: number) => `/appointments/${id}/notes`,
   },
   RADIOGRAPHS: {
     LIST: "/radiographs",
@@ -40,10 +41,10 @@ export const ENDPOINTS = {
     UPDATE: (id: number) => `/reports/${id}`,
   },
   ASSISTANTS: {
-    CREATE: "/auth/assistants",
-    LIST: "/auth/assistants",
-    DELETE: (id: string) => `/auth/assistants/${id}`,
-    UPDATE: (id: string) => `/auth/assistants/${id}`,
+    CREATE: "/assistants",
+    LIST: "/assistants",
+    DELETE: (id: string) => `/assistants/${id}`,
+    UPDATE: (id: string) => `/assistants/${id}`,
   },
   NOTIFICATIONS: {
     LIST: "/notifications",

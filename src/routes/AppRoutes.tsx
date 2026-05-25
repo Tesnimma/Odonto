@@ -9,6 +9,7 @@ import PatientsPage from "../pages/Patients/PatientsPage";
 import AppointmentsPage from "../pages/Appointments/AppointmentsPage";
 
 import SettingsPage from "../pages/Settings/SettingsPage";
+import ForbiddenPage from "../pages/Forbidden/ForbiddenPage";
 import ProtectedRoute from "./ProtectedRoute";
 import { ROUTES, DASHBOARD_ROUTES } from "../config/constants/routes";
 
@@ -19,6 +20,9 @@ const AppRoutes = () => (
     <Route path={ROUTES.REGISTER} element={<Register />} />
     <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
     <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
+
+    {/* ── Access denied ── */}
+    <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
 
     <Route
       path={`${ROUTES.DASHBOARD}/*`}

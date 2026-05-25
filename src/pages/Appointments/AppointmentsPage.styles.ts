@@ -1,6 +1,11 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+import { Loader2 } from "lucide-react";
 import { colors } from "../../config/constants/colors";
 import typography from "../../config/constants/typography";
+
+const spin = keyframes`
+  to { transform: rotate(360deg); }
+`;
 
 export const PageWrapper = styled.div`
   display: flex;
@@ -39,4 +44,20 @@ export const ToggleBtn = styled.button<{ $active: boolean }>`
   &:hover {
     background: ${({ $active }) => ($active ? colors.primary : colors.bgMain)};
   }
+`;
+
+export const SummaryLoading = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 16px;
+  font-family: ${typography.fontFamily.primary};
+  font-size: ${typography.fontSize.sm};
+  color: ${colors.textGray};
+`;
+
+export const SummarySpinner = styled(Loader2)`
+  animation: ${spin} 0.7s linear infinite;
+  color: ${colors.primary};
 `;

@@ -1,6 +1,7 @@
 import type {
   Appointment,
   AppointmentFilters,
+  AppointmentNoteStatus,
   AppointmentPayload,
   PaginatedAppointments,
 } from "../../../types/appointment.types";
@@ -19,6 +20,7 @@ export interface RawAppointment {
   appointmentDate: string;
   status: Appointment["status"];
   notes: string | null;
+  latest_note_status?: AppointmentNoteStatus | null;
   created_at: string;
   updated_at: string;
   patient?: RawAppointmentPatient;
@@ -46,7 +48,7 @@ export interface RawAppointmentFilters {
 export interface RawAppointmentPayload {
   patient_id: number;
   appointmentDate: string;
-  status: AppointmentPayload["status"];
+  status?: AppointmentPayload["status"];
   notes?: string;
 }
 
@@ -58,6 +60,7 @@ export function mapAppointment(raw: RawAppointment): Appointment {
     appointmentDate: raw.appointmentDate,
     status: raw.status,
     notes: raw.notes,
+    latestNoteStatus: raw.latest_note_status ?? null,
     createdAt: raw.created_at,
     updatedAt: raw.updated_at,
     patient: raw.patient,

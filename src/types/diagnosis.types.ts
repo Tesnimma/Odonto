@@ -35,6 +35,11 @@ export interface Finding {
 
 export type DiagnosisStatus = "processing" | "pending_review" | "done";
 
+export type BackendDiagnosisStatus =
+  | "pending_review"
+  | "validated"
+  | "rejected";
+
 export interface RawAiFinding {
   class_id: number;
   class_name: string;
@@ -54,7 +59,7 @@ export interface RawDiagnosis {
   id: number;
   radiograph_id: number;
   ai_diagnosis: RawAiFinding[];
-  status: string;
+  status: BackendDiagnosisStatus;
   dentist_notes: string | null;
   created_at: string;
   updated_at: string;

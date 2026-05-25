@@ -12,6 +12,7 @@ import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { colors } from "../../config/constants/colors";
 import { useUpdateReportMutation } from "../../redux/api/reportApi";
+import { useRole } from "../../hooks/useRole";
 import type { ReportData } from "../../types/report.types";
 import {
   ButtonSpinner,
@@ -118,6 +119,7 @@ function findBlankCut(
 
 function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
   const { t, i18n } = useTranslation();
+  const { isDentist } = useRole();
   const locale = i18n.resolvedLanguage ?? i18n.language;
   const [report, setReport] = useState<ReportData>(data);
   useEffect(() => {
@@ -327,13 +329,15 @@ function DentalReport({ data, onClose, autoDownload }: DentalReportProps) {
                   </>
                 )}
               </ToolbarButton>
-              <ToolbarButton
-                onClick={handleStartEdit}
-                disabled={isGeneratingPDF}
-              >
-                <Pencil size={16} />
-                {t("diagnosis.report.document.toolbar.editReport")}
-              </ToolbarButton>
+              {isDentist && (
+                <ToolbarButton
+                  onClick={handleStartEdit}
+                  disabled={isGeneratingPDF}
+                >
+                  <Pencil size={16} />
+                  {t("diagnosis.report.document.toolbar.editReport")}
+                </ToolbarButton>
+              )}
               {onClose && (
                 <ToolbarButton onClick={onClose} disabled={isGeneratingPDF}>
                   <X size={16} />
