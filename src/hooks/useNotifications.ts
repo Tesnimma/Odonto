@@ -12,6 +12,7 @@ import {
 } from "../redux/api/notificationApi";
 import { diagnosisApi } from "../redux/api/diagnosisApi";
 import { radiographApi } from "../redux/api/radiographApi";
+import { appointmentApi } from "../redux/api/appointmentApi";
 import { useGetUserQuery } from "../redux/api/authApi";
 import { useGetNotificationPreferencesQuery } from "../redux/api/notificationPreferenceApi";
 import { useRole } from "./useRole";
@@ -20,7 +21,13 @@ import type { AppDispatch } from "../redux/store";
 const NOTIFICATION_TYPES = {
   DIAGNOSIS_READY: "App\\Notifications\\DiagnosisReadyNotification",
   APPOINTMENT_REMINDER: "App\\Notifications\\AppointmentReminderNotification",
+  APPOINTMENT_NOTE_READY: "App\\Notifications\\AppointmentNoteReadyNotification",
 } as const;
+
+const isAppointmentNoteReady = (type: string | undefined) =>
+  type === NOTIFICATION_TYPES.APPOINTMENT_NOTE_READY ||
+  type === "appointment_note_ready" ||
+  (typeof type === "string" && type.includes("AppointmentNote"));
 
 const createEcho = (token: string): Echo<"reverb"> => {
   (window as any).Pusher = Pusher;
@@ -146,6 +153,20 @@ export const useNotifications = () => {
             { type: "Diagnosis", id: Number(notification.diagnosis_id) },
           ]),
         );
+      }
+
+      if (isAppointmentNoteReady(notification.type)) {
+        dispatch(appointmentApi.util.invalidateTags(["Appointment"]));
+        if (notification.appointment_id != null) {
+          dispatch(
+            appointmentApi.util.invalidateTags([
+              {
+                type: "AppointmentNote",
+                id: Number(notification.appointment_id),
+              },
+            ]),
+          );
+        }
       }
     });
 

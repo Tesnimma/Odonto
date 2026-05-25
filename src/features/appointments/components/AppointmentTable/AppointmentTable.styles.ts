@@ -1,6 +1,11 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+import { Loader2 } from "lucide-react";
 import colors from "../../../../config/constants/colors";
 import typography from "../../../../config/constants/typography";
+
+const spin = keyframes`
+  to { transform: rotate(360deg); }
+`;
 
 export const TableWrapper = styled.div`
   background: ${colors.white};
@@ -72,31 +77,42 @@ export const TimeText = styled.span`
   margin-top: 2px;
 `;
 
-export const NotesText = styled.span`
-  color: ${colors.textGray};
-  font-size: ${typography.fontSize.xs};
-`;
-
 export const Actions = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
 `;
 
-export const IconButton = styled.button<{ $danger?: boolean }>`
+export const SpinnerIcon = styled(Loader2)`
+  animation: ${spin} 0.7s linear infinite;
+`;
+
+export const IconButton = styled.button<{
+  $danger?: boolean;
+  $secondary?: boolean;
+}>`
   display: flex;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  border: 1px solid ${({ $danger }) => ($danger ? colors.error : colors.gray200)};
+  border: 1px solid
+    ${({ $danger, $secondary }) =>
+      $danger ? colors.error : $secondary ? colors.light : colors.gray200};
   background: ${colors.white};
-  color: ${({ $danger }) => ($danger ? colors.error : colors.textGray)};
+  color: ${({ $danger, $secondary }) =>
+    $danger ? colors.error : $secondary ? colors.secondary : colors.textGray};
   cursor: pointer;
   transition: all 0.15s ease;
 
-  &:hover {
-    background: ${({ $danger }) => ($danger ? colors.bgRed : colors.bgMain)};
+  &:hover:not(:disabled) {
+    background: ${({ $danger, $secondary }) =>
+      $danger ? colors.bgRed : $secondary ? colors.bgBlue : colors.bgMain};
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 `;

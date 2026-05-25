@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { CalendarClock, Bell } from "lucide-react";
+import { CalendarClock, Bell, ClipboardList, type LucideIcon } from "lucide-react";
 import type { Notification } from "../../../../types/notification.types";
 import { ROUTES, DASHBOARD_ROUTES } from "../../../../config/constants/routes";
 import {
@@ -25,9 +25,27 @@ interface NotificationPanelProps {
   onClose: () => void;
 }
 
-const NOTIFICATION_ICONS: Record<string, React.ReactNode> = {
-  diagnosis_ready: <Bell size={18} />,
-  appointment_reminder: <CalendarClock size={18} />,
+const NOTIFICATION_ICONS: Record<string, LucideIcon> = {
+  diagnosis_ready: Bell,
+  appointment_reminder: CalendarClock,
+  appointment_note_ready: ClipboardList,
+};
+
+const resolveNotificationIcon = (type: string | undefined): LucideIcon => {
+  if (!type) return Bell;
+  if (NOTIFICATION_ICONS[type]) return NOTIFICATION_ICONS[type];
+  if (type.includes("AppointmentNote")) return ClipboardList;
+  if (type.includes("AppointmentReminder")) return CalendarClock;
+  if (type.includes("Diagnosis")) return Bell;
+  return Bell;
+};
+
+const normalizeNotificationType = (type: string | undefined): string => {
+  if (!type) return "";
+  if (type.includes("AppointmentNote")) return "appointment_note_ready";
+  if (type.includes("AppointmentReminder")) return "appointment_reminder";
+  if (type.includes("Diagnosis")) return "diagnosis_ready";
+  return type;
 };
 
 const formatTime = (dateStr: string) => {
@@ -50,12 +68,16 @@ function NotificationPanel({
   const { t } = useTranslation();
 
   const routeFor = (notif: Notification): string => {
-    // All notifications open the same patient-detail modal; the kind determines which
-    // tab is preselected. We match on either the short key or the Laravel FQCN since
-    // both shapes can appear in the WS payload depending on backend overrides.
-    // Note: we intentionally do NOT trust notif.data.action_url — the backend currently
-    // sends paths like "/diagnoses/20" that don't exist in this SPA's route table.
+    
     const type = notif.data.type ?? notif.type;
+
+    
+    const isAppointmentNote =
+      type?.includes("AppointmentNote") || type === "appointment_note_ready";
+    if (isAppointmentNote && notif.data.appointment_id) {
+      return `${ROUTES.DASHBOARD}/${DASHBOARD_ROUTES.APPOINTMENTS}?summaryFor=${notif.data.appointment_id}`;
+    }
+
     const patientId = notif.data.patient_id;
     const base = `${ROUTES.DASHBOARD}/${DASHBOARD_ROUTES.PATIENTS}`;
     if (!patientId) return base;
@@ -96,8 +118,15 @@ function NotificationPanel({
               $unread={!notif.read_at}
               onClick={() => handleClick(notif)}
             >
-              <NotificationIcon $type={notif.data.type}>
-                {NOTIFICATION_ICONS[notif.data.type] ?? <Bell size={18} />}
+              <NotificationIcon
+                $type={normalizeNotificationType(notif.data.type ?? notif.type)}
+              >
+                {(() => {
+                  const Icon = resolveNotificationIcon(
+                    notif.data.type ?? notif.type,
+                  );
+                  return <Icon size={18} />;
+                })()}
               </NotificationIcon>
               <NotificationContent>
                 <NotificationTitle>

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Mic, MicOff } from "lucide-react";
 import type { Appointment } from "../../../../types/appointment.types";
 import Badge from "../../../../components/Badge/Badge";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
@@ -11,11 +13,14 @@ import {
   InfoValue,
   NotesBox,
   Footer,
+  MicButton,
+  RecordingArea,
+  RecordingStatus,
+  RecordingError,
 } from "./AppointmentDetail.styles";
 import { APPOINTMENT_STATUS_VARIANT } from "../../../../config/enums/appointment.enums";
-
-
-
+import useAudioRecorder from "../../../../hooks/useAudioRecorder";
+import { useCreateAppointmentNoteMutation } from "../../../../redux/api/appointmentApi";
 
 interface AppointmentDetailProps {
   appointment: Appointment;
@@ -23,22 +28,55 @@ interface AppointmentDetailProps {
 }
 
 function AppointmentDetail({ appointment, onEdit }: AppointmentDetailProps) {
-  const { t, i18n} = useTranslation();
-  function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString(i18n.language, {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
+  const { t, i18n } = useTranslation();
+  const { isRecording, startRecording, stopRecording, error } =
+    useAudioRecorder();
+  const [createAppointmentNote, { isLoading: isUploading }] =
+    useCreateAppointmentNoteMutation();
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
-function formatTime(dateStr: string) {
-  return new Date(dateStr).toLocaleTimeString(i18n.language, {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
+  function formatDate(dateStr: string) {
+    return new Date(dateStr).toLocaleDateString(i18n.language, {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  }
+
+  function formatTime(dateStr: string) {
+    return new Date(dateStr).toLocaleTimeString(i18n.language, {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  const handleMicClick = async () => {
+    if (isUploading) return;
+
+    if (isRecording) {
+      const blob = await stopRecording();
+      if (!blob) return;
+      setUploadError(null);
+      try {
+        await createAppointmentNote({
+          id: appointment.id,
+          audio: blob,
+          language: i18n.language,
+        }).unwrap();
+      } catch {
+        setUploadError(t("errors.default"));
+      }
+      return;
+    }
+
+    setUploadError(null);
+    await startRecording();
+  };
+
+  const micLabel = isRecording
+    ? t("appointments.detail.stop_recording")
+    : t("appointments.detail.start_recording");
 
   return (
     <Wrapper>
@@ -84,6 +122,33 @@ function formatTime(dateStr: string) {
       )}
 
       <Footer>
+        <RecordingArea>
+          <MicButton
+            type="button"
+            onClick={handleMicClick}
+            disabled={isUploading}
+            $isRecording={isRecording}
+            $isProcessing={isUploading}
+            aria-label={micLabel}
+            title={micLabel}
+          >
+            {isRecording ? <MicOff size={20} /> : <Mic size={20} />}
+          </MicButton>
+          {isUploading && (
+            <RecordingStatus>
+              {t("appointments.detail.processing_transcript")}
+            </RecordingStatus>
+          )}
+          {!isUploading && isRecording && (
+            <RecordingStatus>
+              {t("appointments.detail.stop_recording")}
+            </RecordingStatus>
+          )}
+          {(error || uploadError) && (
+            <RecordingError>{uploadError ?? t("errors.default")}</RecordingError>
+          )}
+        </RecordingArea>
+
         <CustomButton
           variant="primary"
           size="md"

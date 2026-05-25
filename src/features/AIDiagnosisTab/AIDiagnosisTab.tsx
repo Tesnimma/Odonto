@@ -9,7 +9,10 @@ import ExplainPanel from "./components/ExplainPanel/ExplainPanel";
 import CustomButton from "../../components/CustomButton/CustomButton";
 import DentalReport from "../../components/Report/DentalReport";
 import useGenerateReport from "../../hooks/useGenerateReport";
-import type { FindingValidation } from "../../types/diagnosis.types";
+import type {
+  DiagnosisStatus,
+  FindingValidation,
+} from "../../types/diagnosis.types";
 import type { FeedbackAnnotation } from "../../types/feedback.types";
 import {
   FINDING_KEY_TO_CLASS,
@@ -21,6 +24,7 @@ import {
   FindingsSection,
   ReportSection,
   GenerateReportError,
+  FeedbackSuccess,
 } from "./AIDiagnosisTab.styles";
 import {
   useGetDiagnosisQuery,
@@ -93,11 +97,8 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
     [diagnosis?.findings, imageDims],
   );
 
-  const status = isLoading
-    ? "processing"
-    : diagnosis?.status === "pending_review"
-      ? "done"
-      : "processing";
+  const status: DiagnosisStatus =
+    isLoading || !diagnosis ? "processing" : "done";
 
   const [selectedFindingId, setSelectedFindingId] = useState<number | null>(
     null,
@@ -142,6 +143,13 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
 
   const [submitFeedback, { isLoading: isSubmitting }] =
     useSubmitDiagnosisFeedbackMutation();
+  const [feedbackSuccess, setFeedbackSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!feedbackSuccess) return;
+    const id = setTimeout(() => setFeedbackSuccess(false), 3000);
+    return () => clearTimeout(id);
+  }, [feedbackSuccess]);
 
   const {
     generate,
@@ -330,7 +338,7 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
         annotations: normalizedAnnotations,
       }).unwrap();
       setFeedbackAnnotations([]);
-      setValidations({});
+      setFeedbackSuccess(true);
     } catch {}
   };
 
@@ -370,6 +378,11 @@ function AIDiagnosisTab({ diagnosisId, imageUrl }: AIDiagnosisTabProps) {
           onSubmit={handleSubmitFeedback}
           isSubmitting={isSubmitting}
         />
+        {feedbackSuccess && (
+          <FeedbackSuccess role="status">
+            {t("diagnosis.feedback.success")}
+          </FeedbackSuccess>
+        )}
         <XRayViewer
           findings={findings}
           selectedFindingId={selectedFindingId}

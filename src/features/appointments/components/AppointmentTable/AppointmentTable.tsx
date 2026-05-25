@@ -1,8 +1,7 @@
-import { Pencil, Trash2 } from "lucide-react";
+import { ClipboardList, Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Appointment } from "../../../../types/appointment.types";
 import Badge from "../../../../components/Badge/Badge";
-import { decodeNotes, truncate } from "../../../../utils/strings";
 import {
   TableWrapper,
   Table,
@@ -12,9 +11,9 @@ import {
   PatientName,
   DateText,
   TimeText,
-  NotesText,
   Actions,
   IconButton,
+  SpinnerIcon,
   TTitle,
   TLine,
 } from "./AppointmentTable.styles";
@@ -25,6 +24,8 @@ interface AppointmentTableProps {
   onView: (appointment: Appointment) => void;
   onEdit: (appointment: Appointment) => void;
   onDelete: (appointment: Appointment) => void;
+  onOpenSummary: (appointment: Appointment) => void;
+  busyNoteId?: number | null;
 }
 
 function AppointmentTable({
@@ -32,8 +33,11 @@ function AppointmentTable({
   onView,
   onEdit,
   onDelete,
+  onOpenSummary,
+  busyNoteId,
 }: AppointmentTableProps) {
   const { t, i18n } = useTranslation();
+
   function formatDate(dateStr: string) {
     const date = new Date(dateStr);
     return date.toLocaleDateString(i18n.language, {
@@ -59,52 +63,75 @@ function AppointmentTable({
             <TTitle>{t("appointments.table.patient")}</TTitle>
             <TTitle>{t("appointments.table.dateTime")}</TTitle>
             <TTitle>{t("appointments.table.status")}</TTitle>
-            <TTitle>{t("appointments.table.notes")}</TTitle>
+            <TTitle>{t("appointments.table.summary")}</TTitle>
             <TTitle>{t("appointments.table.actions")}</TTitle>
           </tr>
         </THead>
         <TBody>
-          {appointments.map((appointment) => (
-            <TLine key={appointment.id} onClick={() => onView(appointment)}>
-              <TRow>
-                <PatientName>
-                  {appointment.patient?.fullName ?? "—"}
-                </PatientName>
-              </TRow>
-              <TRow>
-                <DateText>{formatDate(appointment.appointmentDate)}</DateText>
-                <TimeText>{formatTime(appointment.appointmentDate)}</TimeText>
-              </TRow>
-              <TRow>
-                <Badge
-                  label={t(`appointments.status.${appointment.status}`)}
-                  variant={APPOINTMENT_STATUS_VARIANT[appointment.status]}
-                />
-              </TRow>
-              <TRow>
-                <NotesText>
-                  {truncate(decodeNotes(appointment.notes), 40) || "—"}
-                </NotesText>
-              </TRow>
-              <TRow>
-                <Actions onClick={(e) => e.stopPropagation()}>
-                  <IconButton
-                    onClick={() => onEdit(appointment)}
-                    aria-label="Edit appointment"
-                  >
-                    <Pencil size={14} />
-                  </IconButton>
-                  <IconButton
-                    $danger
-                    aria-label="Delete appointment"
-                    onClick={() => onDelete(appointment)}
-                  >
-                    <Trash2 size={14} />
-                  </IconButton>
-                </Actions>
-              </TRow>
-            </TLine>
-          ))}
+          {appointments.map((appointment) => {
+            const summaryReady = appointment.latestNoteStatus === "completed";
+            return (
+              <TLine key={appointment.id} onClick={() => onView(appointment)}>
+                <TRow>
+                  <PatientName>
+                    {appointment.patient?.fullName ?? "—"}
+                  </PatientName>
+                </TRow>
+                <TRow>
+                  <DateText>{formatDate(appointment.appointmentDate)}</DateText>
+                  <TimeText>{formatTime(appointment.appointmentDate)}</TimeText>
+                </TRow>
+                <TRow>
+                  <Badge
+                    label={t(`appointments.status.${appointment.status}`)}
+                    variant={APPOINTMENT_STATUS_VARIANT[appointment.status]}
+                  />
+                </TRow>
+                <TRow>
+                  <Actions onClick={(e) => e.stopPropagation()}>
+                    <IconButton
+                      $secondary={summaryReady}
+                      disabled={!summaryReady || busyNoteId != null}
+                      aria-label={
+                        summaryReady
+                          ? t("appointments.table.viewSummary")
+                          : t("appointments.table.noSummary")
+                      }
+                      title={
+                        summaryReady
+                          ? t("appointments.table.viewSummary")
+                          : t("appointments.table.noSummary")
+                      }
+                      onClick={() => onOpenSummary(appointment)}
+                    >
+                      {busyNoteId === appointment.id ? (
+                        <SpinnerIcon size={14} />
+                      ) : (
+                        <ClipboardList size={14} />
+                      )}
+                    </IconButton>
+                  </Actions>
+                </TRow>
+                <TRow>
+                  <Actions onClick={(e) => e.stopPropagation()}>
+                    <IconButton
+                      onClick={() => onEdit(appointment)}
+                      aria-label="Edit appointment"
+                    >
+                      <Pencil size={14} />
+                    </IconButton>
+                    <IconButton
+                      $danger
+                      aria-label="Delete appointment"
+                      onClick={() => onDelete(appointment)}
+                    >
+                      <Trash2 size={14} />
+                    </IconButton>
+                  </Actions>
+                </TRow>
+              </TLine>
+            );
+          })}
         </TBody>
       </Table>
     </TableWrapper>

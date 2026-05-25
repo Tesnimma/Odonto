@@ -82,6 +82,8 @@ export const NotificationIcon = styled.div<{ $type: string }>`
     switch ($type) {
       case "diagnosis_ready":
       case "appointment":
+      case "appointment_reminder":
+      case "appointment_note_ready":
         return colors.bgBlue;
       default:
         return colors.gray100;

@@ -22,10 +22,6 @@ import {
   Form,
   Section,
   Row,
-  TextareaWrapper,
-  TextareaLabel,
-  Textarea,
-  ErrorText,
   Footer,
   ErrorBanner,
 } from "./AppointmentForm.styles";
@@ -83,10 +79,6 @@ function getLocalTimeInputValue(dateString?: string) {
     padDateSegment(date.getHours()),
     padDateSegment(date.getMinutes()),
   ].join(":");
-}
-
-function normalizeNotesValue(notes?: string | null) {
-  return notes?.trim() ?? "";
 }
 
 function AppointmentForm({
@@ -202,7 +194,6 @@ function AppointmentForm({
           dateRequired: t("appointments.validation.dateRequired"),
           unavailableDay: t("appointments.validation.unavailableDay"),
           timeRequired: t("appointments.validation.timeRequired"),
-          notesMaxLength: t("appointments.validation.notesMaxLength"),
           unavailableTime: t("appointments.validation.unavailableTime"),
         },
         isDateBookable: (date) => {
@@ -248,7 +239,6 @@ function AppointmentForm({
       appointmentDate: existingDate,
       appointmentTime: existingTime,
       status: appointment?.status,
-      notes: appointment?.notes ?? "",
     },
   });
 
@@ -272,12 +262,10 @@ function AppointmentForm({
     setServerError(null);
     try {
       const appointmentDate = `${data.appointmentDate} ${data.appointmentTime}:00`;
-      const normalizedNotes = normalizeNotesValue(data.notes);
       const appointmentPayload: AppointmentPayload = encodeAppointmentPayload({
         patientId: data.patient_id,
         appointmentDate,
         ...(appointment ? { status: data.status } : {}),
-        notes: normalizedNotes,
       });
 
       if (appointment) {
@@ -379,16 +367,6 @@ function AppointmentForm({
           </FormField>
         )}
 
-        {/* Notes */}
-        <TextareaWrapper>
-          <TextareaLabel>{t("appointments.form.notes")}</TextareaLabel>
-          <Textarea
-            placeholder={t("appointments.form.notesPlaceholder")}
-            $hasError={!!errors.notes}
-            {...register("notes")}
-          />
-          {errors.notes && <ErrorText>{errors.notes.message}</ErrorText>}
-        </TextareaWrapper>
       </Section>
 
       <Footer>

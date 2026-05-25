@@ -3,6 +3,7 @@ import { ENDPOINTS } from "../../config/constants/endpoints";
 import type {
   Appointment,
   AppointmentFilters,
+  AppointmentNote,
   AppointmentPayload,
   PaginatedAppointments,
 } from "../../types/appointment.types";
@@ -20,7 +21,7 @@ import { dashboardApi } from "./dashboardApi";
 export const appointmentApi = createApi({
   reducerPath: "appointmentApi",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Appointment", "Dashboard"],
+  tagTypes: ["Appointment", "AppointmentNote", "Dashboard"],
   endpoints: (builder) => ({
     getAppointmentsByDate: builder.query<Appointment[], string>({
       query: (date) => ({
@@ -99,6 +100,38 @@ export const appointmentApi = createApi({
         }
       },
     }),
+
+    createAppointmentNote: builder.mutation<
+      AppointmentNote,
+      { id: number; audio: Blob; language?: string }
+    >({
+      query: ({ id, audio, language }) => {
+        const formData = new FormData();
+        formData.append("audio", audio, "recording.webm");
+        if (language) formData.append("language", language);
+        return {
+          url: ENDPOINTS.APPOINTMENTS.NOTES(id),
+          method: "POST",
+          body: formData,
+        };
+      },
+      transformResponse: (response: { data: AppointmentNote } | AppointmentNote) =>
+        "data" in response && (response as { data: AppointmentNote }).data
+          ? (response as { data: AppointmentNote }).data
+          : (response as AppointmentNote),
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: "AppointmentNote", id },
+      ],
+    }),
+
+    getAppointmentNote: builder.query<AppointmentNote, number>({
+      query: (id) => ({
+        url: ENDPOINTS.APPOINTMENTS.NOTES(id),
+        method: "GET",
+      }),
+      transformResponse: (response: { data: AppointmentNote }) => response.data,
+      providesTags: (_result, _error, id) => [{ type: "AppointmentNote", id }],
+    }),
   }),
 });
 
@@ -109,4 +142,7 @@ export const {
   useUpdateAppointmentMutation,
   useDeleteAppointmentMutation,
   useGetAvailableSlotsQuery,
+  useCreateAppointmentNoteMutation,
+  useGetAppointmentNoteQuery,
+  useLazyGetAppointmentNoteQuery,
 } = appointmentApi;

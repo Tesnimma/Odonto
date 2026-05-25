@@ -41,3 +41,14 @@ export const GenerateReportError = styled.p`
   font-family: ${typography.fontFamily.primary};
   text-align: center;
 `;
+
+export const FeedbackSuccess = styled.p`
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: ${colors.bgGreen};
+  color: ${colors.success};
+  font-size: ${typography.fontSize.sm};
+  font-family: ${typography.fontFamily.primary};
+  text-align: center;
+`;

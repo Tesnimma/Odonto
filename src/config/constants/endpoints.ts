@@ -26,6 +26,7 @@ export const ENDPOINTS = {
     AVAILABLE_SLOTS: "/appointments/available-slots",
     UPDATE: (id: number) => `/appointments/${id}`,
     DELETE: (id: number) => `/appointments/${id}`,
+    NOTES: (id: number) => `/appointments/${id}/notes`,
   },
   RADIOGRAPHS: {
     LIST: "/radiographs",

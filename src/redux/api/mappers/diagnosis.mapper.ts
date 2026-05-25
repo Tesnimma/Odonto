@@ -1,4 +1,5 @@
 import type {
+  BackendDiagnosisStatus,
   DiagnosisFindingKey,
   Finding,
   RawAiFinding,
@@ -51,7 +52,7 @@ export function mapDiagnosis(raw: RawDiagnosis) {
   return {
     id: raw.id,
     radiographId: raw.radiograph_id,
-    status: raw.status as "pending_review" | "done",
+    status: raw.status as BackendDiagnosisStatus,
     dentistNotes: raw.dentist_notes,
     createdAt: raw.created_at,
     findings: (Array.isArray(raw.ai_diagnosis) ? raw.ai_diagnosis : []).map(

@@ -15,9 +15,16 @@ import AppointmentTable from "../../features/appointments/components/Appointment
 import AppointmentCalendar from "../../features/appointments/components/AppointmentCalendar/AppointmentCalendar";
 import AppointmentDetail from "../../features/appointments/components/AppointmentDetail/AppointmentDetail";
 import AppointmentForm from "../../features/appointments/components/AppointmentForm/AppointmentForm";
+import AppointmentSummary from "../../features/appointments/components/AppointmentSummary/AppointmentSummary";
 import useAppointments from "../../features/appointments/hooks/useAppointments";
-import { useDeleteAppointmentMutation } from "../../redux/api/appointmentApi";
-import type { Appointment } from "../../types/appointment.types";
+import {
+  useDeleteAppointmentMutation,
+  useLazyGetAppointmentNoteQuery,
+} from "../../redux/api/appointmentApi";
+import type {
+  Appointment,
+  AppointmentNote,
+} from "../../types/appointment.types";
 
 import type { ModalMode } from "../../types/ui.types";
 import {
@@ -28,6 +35,8 @@ import {
 } from "../../features/patients/components/PatientList/PatientList.styles";
 import {
   PageWrapper,
+  SummaryLoading,
+  SummarySpinner,
   ToggleBtn,
   TopBar,
   ViewToggle,
@@ -88,8 +97,18 @@ function AppointmentsPage() {
   const [deleteAppointment, { isLoading: isDeleting }] =
     useDeleteAppointmentMutation();
 
+  const [triggerNote] = useLazyGetAppointmentNoteQuery();
+  const [summaryAppointmentId, setSummaryAppointmentId] = useState<
+    number | null
+  >(null);
+  const [activeNote, setActiveNote] = useState<AppointmentNote | null>(null);
+  const isLoadingNote =
+    summaryAppointmentId !== null && activeNote === null;
+  const busyNoteId = isLoadingNote ? summaryAppointmentId : null;
+
   const [searchParams, setSearchParams] = useSearchParams();
   const deepLinkNew = searchParams.get("new") === "true";
+  const deepLinkSummaryFor = searchParams.get("summaryFor");
 
   useEffect(() => {
     if (!deepLinkNew) return;
@@ -97,6 +116,41 @@ function AppointmentsPage() {
     setModalMode("create");
     setSearchParams({}, { replace: true });
   }, [deepLinkNew, setSearchParams]);
+
+  const openSummary = async (appointmentId: number) => {
+    if (isLoadingNote) return;
+    setSummaryAppointmentId(appointmentId);
+    setActiveNote(null);
+    const start = Date.now();
+    const MIN_LOADING_MS = 600;
+    try {
+      const note = await triggerNote(appointmentId).unwrap();
+      const elapsed = Date.now() - start;
+      if (elapsed < MIN_LOADING_MS) {
+        await new Promise((resolve) =>
+          setTimeout(resolve, MIN_LOADING_MS - elapsed),
+        );
+      }
+      setActiveNote(note);
+    } catch {
+      setSummaryAppointmentId(null);
+    }
+  };
+
+  const closeSummary = () => {
+    setSummaryAppointmentId(null);
+    setActiveNote(null);
+  };
+
+  useEffect(() => {
+    if (!deepLinkSummaryFor) return;
+    const id = Number(deepLinkSummaryFor);
+    if (Number.isFinite(id)) {
+      setView("list");
+      void openSummary(id);
+    }
+    setSearchParams({}, { replace: true });
+  }, [deepLinkSummaryFor]);
 
   const openCreateModal = () => {
     setSelectedAppointment(undefined);
@@ -173,6 +227,8 @@ function AppointmentsPage() {
           onView={openViewModal}
           onEdit={openEditModal}
           onDelete={(a) => setDeleteTarget(a)}
+          onOpenSummary={(a) => openSummary(a.id)}
+          busyNoteId={busyNoteId}
         />
         <Pagination
           currentPage={currentPage}
@@ -227,7 +283,6 @@ function AppointmentsPage() {
 
       {renderContent()}
 
-      {/* Detail / Edit / Create modal */}
       <Modal
         isOpen={modalMode !== null}
         onClose={handleClose}
@@ -247,6 +302,21 @@ function AppointmentsPage() {
               modalMode === "edit" ? () => setModalMode("view") : handleClose
             }
           />
+        )}
+      </Modal>
+
+      <Modal
+        isOpen={summaryAppointmentId !== null}
+        title={t("appointments.summary.title")}
+        onClose={closeSummary}
+      >
+        {isLoadingNote ? (
+          <SummaryLoading>
+            <SummarySpinner size={18} />
+            <span>{t("appointments.summary.loading")}</span>
+          </SummaryLoading>
+        ) : (
+          activeNote && <AppointmentSummary summary={activeNote.summary} />
         )}
       </Modal>
 
