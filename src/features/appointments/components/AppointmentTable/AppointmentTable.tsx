@@ -18,6 +18,7 @@ import {
   TLine,
 } from "./AppointmentTable.styles";
 import { APPOINTMENT_STATUS_VARIANT } from "../../../../config/enums/appointment.enums";
+import { useRole } from "../../../../hooks/useRole";
 
 interface AppointmentTableProps {
   appointments: Appointment[];
@@ -37,6 +38,7 @@ function AppointmentTable({
   busyNoteId,
 }: AppointmentTableProps) {
   const { t, i18n } = useTranslation();
+  const { isAssistant } = useRole();
 
   function formatDate(dateStr: string) {
     const date = new Date(dateStr);
@@ -63,7 +65,9 @@ function AppointmentTable({
             <TTitle>{t("appointments.table.patient")}</TTitle>
             <TTitle>{t("appointments.table.dateTime")}</TTitle>
             <TTitle>{t("appointments.table.status")}</TTitle>
-            <TTitle>{t("appointments.table.summary")}</TTitle>
+            {!isAssistant && (
+              <TTitle>{t("appointments.table.summary")}</TTitle>
+            )}
             <TTitle>{t("appointments.table.actions")}</TTitle>
           </tr>
         </THead>
@@ -87,31 +91,33 @@ function AppointmentTable({
                     variant={APPOINTMENT_STATUS_VARIANT[appointment.status]}
                   />
                 </TRow>
-                <TRow>
-                  <Actions onClick={(e) => e.stopPropagation()}>
-                    <IconButton
-                      $secondary={summaryReady}
-                      disabled={!summaryReady || busyNoteId != null}
-                      aria-label={
-                        summaryReady
-                          ? t("appointments.table.viewSummary")
-                          : t("appointments.table.noSummary")
-                      }
-                      title={
-                        summaryReady
-                          ? t("appointments.table.viewSummary")
-                          : t("appointments.table.noSummary")
-                      }
-                      onClick={() => onOpenSummary(appointment)}
-                    >
-                      {busyNoteId === appointment.id ? (
-                        <SpinnerIcon size={14} />
-                      ) : (
-                        <ClipboardList size={14} />
-                      )}
-                    </IconButton>
-                  </Actions>
-                </TRow>
+                {!isAssistant && (
+                  <TRow>
+                    <Actions onClick={(e) => e.stopPropagation()}>
+                      <IconButton
+                        $secondary={summaryReady}
+                        disabled={!summaryReady || busyNoteId != null}
+                        aria-label={
+                          summaryReady
+                            ? t("appointments.table.viewSummary")
+                            : t("appointments.table.noSummary")
+                        }
+                        title={
+                          summaryReady
+                            ? t("appointments.table.viewSummary")
+                            : t("appointments.table.noSummary")
+                        }
+                        onClick={() => onOpenSummary(appointment)}
+                      >
+                        {busyNoteId === appointment.id ? (
+                          <SpinnerIcon size={14} />
+                        ) : (
+                          <ClipboardList size={14} />
+                        )}
+                      </IconButton>
+                    </Actions>
+                  </TRow>
+                )}
                 <TRow>
                   <Actions onClick={(e) => e.stopPropagation()}>
                     <IconButton

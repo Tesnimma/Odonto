@@ -21,6 +21,7 @@ import {
 import { APPOINTMENT_STATUS_VARIANT } from "../../../../config/enums/appointment.enums";
 import useAudioRecorder from "../../../../hooks/useAudioRecorder";
 import { useCreateAppointmentNoteMutation } from "../../../../redux/api/appointmentApi";
+import { useRole } from "../../../../hooks/useRole";
 
 interface AppointmentDetailProps {
   appointment: Appointment;
@@ -29,6 +30,7 @@ interface AppointmentDetailProps {
 
 function AppointmentDetail({ appointment, onEdit }: AppointmentDetailProps) {
   const { t, i18n } = useTranslation();
+  const { isDentist } = useRole();
   const { isRecording, startRecording, stopRecording, error } =
     useAudioRecorder();
   const [createAppointmentNote, { isLoading: isUploading }] =
@@ -122,32 +124,36 @@ function AppointmentDetail({ appointment, onEdit }: AppointmentDetailProps) {
       )}
 
       <Footer>
-        <RecordingArea>
-          <MicButton
-            type="button"
-            onClick={handleMicClick}
-            disabled={isUploading}
-            $isRecording={isRecording}
-            $isProcessing={isUploading}
-            aria-label={micLabel}
-            title={micLabel}
-          >
-            {isRecording ? <MicOff size={20} /> : <Mic size={20} />}
-          </MicButton>
-          {isUploading && (
-            <RecordingStatus>
-              {t("appointments.detail.processing_transcript")}
-            </RecordingStatus>
-          )}
-          {!isUploading && isRecording && (
-            <RecordingStatus>
-              {t("appointments.detail.stop_recording")}
-            </RecordingStatus>
-          )}
-          {(error || uploadError) && (
-            <RecordingError>{uploadError ?? t("errors.default")}</RecordingError>
-          )}
-        </RecordingArea>
+        {isDentist && (
+          <RecordingArea>
+            <MicButton
+              type="button"
+              onClick={handleMicClick}
+              disabled={isUploading}
+              $isRecording={isRecording}
+              $isProcessing={isUploading}
+              aria-label={micLabel}
+              title={micLabel}
+            >
+              {isRecording ? <MicOff size={20} /> : <Mic size={20} />}
+            </MicButton>
+            {isUploading && (
+              <RecordingStatus>
+                {t("appointments.detail.processing_transcript")}
+              </RecordingStatus>
+            )}
+            {!isUploading && isRecording && (
+              <RecordingStatus>
+                {t("appointments.detail.stop_recording")}
+              </RecordingStatus>
+            )}
+            {(error || uploadError) && (
+              <RecordingError>
+                {uploadError ?? t("errors.default")}
+              </RecordingError>
+            )}
+          </RecordingArea>
+        )}
 
         <CustomButton
           variant="primary"
