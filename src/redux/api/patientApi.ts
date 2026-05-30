@@ -9,6 +9,20 @@ import type { PatientFormData } from "../../features/patients/schemas/patient.sc
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
 import { dashboardApi } from "./dashboardApi";
 
+type RawPatient = Omit<Patient, "hasReport"> & {
+  hasReport?: boolean;
+  has_report?: boolean;
+  reports_count?: number;
+};
+
+function normalizePatient(raw: RawPatient): Patient {
+  const hasReport =
+    raw.hasReport === true ||
+    raw.has_report === true ||
+    (typeof raw.reports_count === "number" && raw.reports_count > 0);
+  return { ...raw, hasReport };
+}
+
 export const patientApi = createApi({
   reducerPath: "patientApi",
   baseQuery: baseQueryWithReauth,
@@ -20,14 +34,19 @@ export const patientApi = createApi({
         method: "GET",
         params: filters,
       }),
-      transformResponse: (response: { data: PaginatedPatients }) =>
-        response.data,
+      transformResponse: (response: {
+        data: Omit<PaginatedPatients, "data"> & { data: RawPatient[] };
+      }): PaginatedPatients => ({
+        ...response.data,
+        data: response.data.data.map(normalizePatient),
+      }),
       providesTags: ["Patient"],
     }),
 
     getPatient: builder.query<Patient, number>({
       query: (id) => ({ url: ENDPOINTS.PATIENTS.GET(id), method: "GET" }),
-      transformResponse: (response: { data: Patient }) => response.data,
+      transformResponse: (response: { data: RawPatient }) =>
+        normalizePatient(response.data),
       providesTags: (_result, _error, id) => [{ type: "Patient", id }],
     }),
 
@@ -73,7 +92,6 @@ export const patientApi = createApi({
           await queryFulfilled;
           dispatch(dashboardApi.util.invalidateTags(["Dashboard"]));
         } catch {
-          /* swallow */
         }
       },
     }),

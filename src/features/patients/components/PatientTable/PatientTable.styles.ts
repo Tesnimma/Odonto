@@ -122,7 +122,11 @@ export const Actions = styled.div`
   gap: 8px;
 `;
 
-export const IconButton = styled.button<{ $danger?: boolean; $secondary?: boolean }>`
+export const IconButton = styled.button<{
+  $danger?: boolean;
+  $secondary?: boolean;
+  $muted?: boolean;
+}>`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -130,11 +134,23 @@ export const IconButton = styled.button<{ $danger?: boolean; $secondary?: boolea
   height: 32px;
   border-radius: 8px;
   border: 1px solid
-    ${({ $danger, $secondary }) =>
-      $danger ? colors.error : $secondary ? colors.light : colors.gray200};
+    ${({ $danger, $secondary, $muted }) =>
+      $muted
+        ? colors.gray200
+        : $danger
+          ? colors.error
+          : $secondary
+            ? colors.light
+            : colors.gray200};
   background: ${colors.white};
-  color: ${({ $danger, $secondary }) =>
-    $danger ? colors.error : $secondary ? colors.secondary : colors.textGray};
+  color: ${({ $danger, $secondary, $muted }) =>
+    $muted
+      ? colors.gray400
+      : $danger
+        ? colors.error
+        : $secondary
+          ? colors.secondary
+          : colors.textGray};
   cursor: pointer;
   transition: all 0.15s ease;
 
