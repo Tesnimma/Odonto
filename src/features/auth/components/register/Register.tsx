@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuth } from "../../../../context/AuthContext";
@@ -26,9 +26,8 @@ import {
   Row,
   FormCard,
   SectionTitle,
-  SectionHint,
-  PaymentSection,
-  TextButton,
+  PlanSection,
+  BackButton,
 } from "./Register.styles";
 import { ROUTES } from "../../../../config/constants/routes";
 import { toTitleCase } from "../../../../utils/strings";
@@ -38,13 +37,16 @@ import {
   type RegisterFormData,
 } from "../../schemas/register.schema";
 
+type Step = 1 | 2;
+
 function Register() {
   const [serverError, setServerError] = useState<string>("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [showPayment, setShowPayment] = useState(false);
+  const [step, setStep] = useState<Step>(1);
 
   const { register: registerUser } = useAuth();
+  const navigate = useNavigate();
   const { t } = useTranslation();
 
   const {
@@ -61,10 +63,12 @@ function Register() {
       email: "",
       password: "",
       password_confirmation: "",
+      plan: "monthly",
     },
   });
 
-  const handleContinueToPayment = async () => {
+  const handleContinue = async () => {
+    // Validate the account fields before advancing to the plan step.
     const valid = await trigger([
       "firstName",
       "lastName",
@@ -72,22 +76,25 @@ function Register() {
       "password",
       "password_confirmation",
     ]);
-    if (valid) setShowPayment(true);
+    if (valid) {
+      setServerError("");
+      setStep(2);
+    }
   };
 
   const onSubmit = async (data: RegisterFormData) => {
     setServerError("");
     try {
-      const { url } = await registerUser({
+      // Plan selection is presentational only and is not sent to the backend.
+      await registerUser({
         firstName: toTitleCase(data.firstName),
         lastName: toTitleCase(data.lastName),
         email: data.email.trim().toLowerCase(),
         password: data.password,
         password_confirmation: data.password_confirmation,
-        plan: data.plan,
+        role: "dentist",
       });
-      // Hand off to the Konnect hosted checkout — no session is created yet.
-      window.location.assign(url);
+      navigate(ROUTES.DASHBOARD);
     } catch (err) {
       setServerError(t(getErrorMessage(err)));
     }
@@ -107,7 +114,7 @@ function Register() {
           <FormEl onSubmit={handleSubmit(onSubmit)}>
             {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
 
-            {!showPayment && (
+            {step === 1 && (
               <>
                 <Row>
                   <CustomInput
@@ -166,50 +173,40 @@ function Register() {
                   {...register("password_confirmation")}
                 />
 
-                <TextButton type="button" onClick={handleContinueToPayment}>
+                <CustomButton type="button" onClick={handleContinue}>
                   {t("register.continueToPayment")}
-                </TextButton>
+                </CustomButton>
               </>
             )}
 
-            {showPayment && (
-              <PaymentSection>
-                <div>
-                  <SectionTitle>
-                    {t("register.paymentSectionTitle")}
-                  </SectionTitle>
-                  <SectionHint>{t("register.paymentSectionHint")}</SectionHint>
-                </div>
-
-                <Controller
-                  name="plan"
-                  control={control}
-                  render={({ field }) => (
-                    <PlanSelector
-                      value={field.value}
-                      onChange={field.onChange}
-                    />
-                  )}
-                />
-                {errors.plan && (
-                  <ErrorMessage>{t(errors.plan.message ?? "")}</ErrorMessage>
-                )}
+            {step === 2 && (
+              <>
+                <PlanSection>
+                  <SectionTitle>{t("register.planSectionTitle")}</SectionTitle>
+                  <Controller
+                    name="plan"
+                    control={control}
+                    render={({ field }) => (
+                      <PlanSelector
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
+                    )}
+                  />
+                </PlanSection>
 
                 <CustomButton
                   type="submit"
                   loading={isSubmitting}
-                  loadingText={t("register.redirecting")}
+                  loadingText={t("register.creating")}
                 >
-                  {t("register.submitPayment")}
+                  {t("register.submit")}
                 </CustomButton>
 
-                <TextButton
-                  type="button"
-                  onClick={() => setShowPayment(false)}
-                >
-                  {t("register.backToDetails")}
-                </TextButton>
-              </PaymentSection>
+                <BackButton type="button" onClick={() => setStep(1)}>
+                  {t("register.back")}
+                </BackButton>
+              </>
             )}
 
             <LinkText>

@@ -5,12 +5,7 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import type {
-  User,
-  RegisterData,
-  RegisterRedirectResponse,
-  LoginData,
-} from "../types/auth.types";
+import type { User, RegisterData, LoginData } from "../types/auth.types";
 import { STORAGE_KEYS } from "../config/constants/storageKeys";
 import {
   useLoginMutation,
@@ -25,10 +20,7 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   login: (data: LoginData) => Promise<void>;
-  // Registration no longer creates a session — it returns the Konnect checkout
-  // URL to redirect to; the session is established later via setSession on return.
-  register: (userData: RegisterData) => Promise<RegisterRedirectResponse>;
-  setSession: (token: string, user: User) => void;
+  register: (userData: RegisterData) => Promise<User>;
   logout: () => Promise<void>;
 }
 
@@ -57,9 +49,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   useEffect(() => {
     if (!isLoading) {
       if (userData) {
-        const resolved = userData as User;
-        setUser(resolved);
-        localStorage.setItem(STORAGE_KEYS.USER_ROLE, resolved.role);
+        setUser(userData as User);
       }
       setInitialized(true);
     }
@@ -73,21 +63,17 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     dispatch(setAvailabilityUser(user?.id ?? null));
   }, [user?.id, dispatch]);
 
-  const setSession = (token: string, sessionUser: User) => {
-    localStorage.setItem(STORAGE_KEYS.TOKEN, token);
-    localStorage.setItem(STORAGE_KEYS.USER_ROLE, sessionUser.role);
-    setUser(sessionUser);
-  };
-
   const login = async (data: LoginData) => {
     const response = await loginMutation(data).unwrap();
-    setSession(response.data.access_token, response.data.user);
+    localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.access_token);
+    setUser(response.data.user);
   };
 
   const register = async (userData: RegisterData) => {
-    // Returns the Konnect checkout URL; no session is created until the user
-    // returns from payment and setSession is called on /register/success.
-    return registerMutation(userData).unwrap();
+    const response = await registerMutation(userData).unwrap();
+    localStorage.setItem(STORAGE_KEYS.TOKEN, response.data.access_token);
+    setUser(response.data.user);
+    return response.data.user;
   };
 
   const logout = async () => {
@@ -96,13 +82,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch {
     }
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
-    localStorage.removeItem(STORAGE_KEYS.USER_ROLE);
     setUser(null);
   };
 
   return (
     <AuthContext.Provider
-      value={{ user, login, register, setSession, logout, loading: !initialized }}
+      value={{ user, login, register, logout, loading: !initialized }}
     >
       {children}
     </AuthContext.Provider>

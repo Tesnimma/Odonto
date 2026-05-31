@@ -14,9 +14,6 @@ export function getErrorMessage(err: unknown): string {
       return ERROR_KEYS.VALIDATION;
     }
     if (err.status === StatusCodes.UNAUTHORIZED) return ERROR_KEYS.UNAUTHORIZED;
-    if (err.status === StatusCodes.PAYMENT_REQUIRED) {
-      return ERROR_KEYS.PAYMENT_REQUIRED;
-    }
     if (
       typeof err.status === "number" &&
       err.status >= StatusCodes.INTERNAL_SERVER_ERROR

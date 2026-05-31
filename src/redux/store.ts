@@ -9,7 +9,6 @@ import { notificationApi } from "./api/notificationApi";
 import { notificationPreferenceApi } from "./api/notificationPreferenceApi";
 import { dashboardApi } from "./api/dashboardApi";
 import { reportApi } from "./api/reportApi";
-import { billingApi } from "./api/billingApi";
 
 export const store = configureStore({
   reducer: {
@@ -23,7 +22,6 @@ export const store = configureStore({
     [notificationPreferenceApi.reducerPath]: notificationPreferenceApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
     [reportApi.reducerPath]: reportApi.reducer,
-    [billingApi.reducerPath]: billingApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware()
@@ -35,8 +33,7 @@ export const store = configureStore({
       .concat(notificationApi.middleware)
       .concat(notificationPreferenceApi.middleware)
       .concat(dashboardApi.middleware)
-      .concat(reportApi.middleware)
-      .concat(billingApi.middleware),
+      .concat(reportApi.middleware),
 });
 
 

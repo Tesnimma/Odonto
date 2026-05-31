@@ -1,7 +1,6 @@
 export const STORAGE_KEYS = {
   TOKEN: 'token',
   REFRESH_TOKEN: 'refresh_token',
-  USER_ROLE: 'user_role',
   I18N_LANGUAGE: 'i18nextLng',
   AVAILABILITY_SCHEDULE: (userId: number | string) =>
     `availability_schedule:${userId}`,

@@ -1,7 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { useGetPlansQuery } from "../../../../redux/api/billingApi";
-import { getErrorMessage } from "../../../../utils/helpers/errorHandler";
-import type { Plan, PlanKey } from "../../../../types/billing.types";
 import {
   CardsGrid,
   PlanCard,
@@ -10,16 +7,27 @@ import {
   PlanPeriod,
   SaveBadge,
   MonthsFree,
-  StateText,
-  ErrorText,
 } from "./PlanSelector.styles";
+
+export type PlanKey = "monthly" | "yearly";
+
+interface Plan {
+  key: PlanKey;
+  label: string;
+  amount: number; // in millimes (1 TND = 1000 millimes)
+  months: number;
+}
+
+// Presentational only: static plan data, no backend call.
+const PLANS: Plan[] = [
+  { key: "monthly", label: "Monthly", amount: 29000, months: 1 },
+  { key: "yearly", label: "Yearly", amount: 290000, months: 12 },
+];
 
 interface PlanSelectorProps {
   value: PlanKey | undefined;
   onChange: (plan: PlanKey) => void;
 }
-
-const PLAN_ORDER: PlanKey[] = ["monthly", "yearly"];
 
 const formatAmount = (millimes: number) => `${millimes / 1000} TND`;
 
@@ -28,7 +36,7 @@ interface YearlySavings {
   monthsFree: number;
 }
 
-// Derives yearly savings purely from the fetched prices — never hardcoded.
+// Derives yearly savings purely from the static prices.
 function computeYearlySavings(
   monthly: Plan | undefined,
   yearly: Plan | undefined,
@@ -47,32 +55,14 @@ function computeYearlySavings(
 
 export default function PlanSelector({ value, onChange }: PlanSelectorProps) {
   const { t } = useTranslation();
-  const { data: plans, isLoading, error } = useGetPlansQuery();
 
-  if (isLoading) {
-    return <StateText>{t("billing.planSelector.loading")}</StateText>;
-  }
-
-  if (error || !plans) {
-    return <ErrorText>{t(getErrorMessage(error))}</ErrorText>;
-  }
-
-  const byKey = (key: PlanKey) => plans.find((plan) => plan.key === key);
-  const monthly = byKey("monthly");
-  const yearly = byKey("yearly");
+  const monthly = PLANS.find((plan) => plan.key === "monthly");
+  const yearly = PLANS.find((plan) => plan.key === "yearly");
   const savings = computeYearlySavings(monthly, yearly);
-
-  const orderedPlans = PLAN_ORDER.map(byKey).filter(
-    (plan): plan is Plan => Boolean(plan),
-  );
-
-  if (orderedPlans.length === 0) {
-    return <StateText>{t("billing.planSelector.empty")}</StateText>;
-  }
 
   return (
     <CardsGrid>
-      {orderedPlans.map((plan) => {
+      {PLANS.map((plan) => {
         const isYearly = plan.key === "yearly";
         return (
           <PlanCard

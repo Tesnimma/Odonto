@@ -68,15 +68,3 @@ export const MonthsFree = styled.span`
   color: ${colors.success};
   font-weight: ${typography.fontWeight.medium};
 `;
-
-export const StateText = styled.p`
-  font-size: ${typography.fontSize.sm};
-  color: ${colors.textGray};
-  margin: 0;
-`;
-
-export const ErrorText = styled.p`
-  font-size: ${typography.fontSize.sm};
-  color: ${colors.error};
-  margin: 0;
-`;

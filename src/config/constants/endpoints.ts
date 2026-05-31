@@ -4,7 +4,6 @@ export const ENDPOINTS = {
     LOGIN: "/auth/login",
     LOGOUT: "/auth/logout",
     REGISTER: "/auth/register",
-    REGISTER_VERIFY: "/auth/register/verify",
     FORGOT_PASSWORD: "/auth/forgot-password",
     RESET_PASSWORD: "/auth/reset-password",
     CHANGE_PASSWORD: "/auth/change-password",
@@ -58,10 +57,4 @@ export const ENDPOINTS = {
     UPDATE: "/notification-preferences",
   },
   DASHBOARD: "/dashboard",
-  BILLING: {
-    PLANS: "/billing/plans",
-    STATUS: "/billing/status",
-    CHECKOUT: "/billing/checkout",
-    VERIFY: "/billing/verify",
-  },
 } as const;
