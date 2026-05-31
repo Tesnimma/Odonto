@@ -6,6 +6,7 @@ import type {
   ChangePasswordData,
   LoginData,
   RegisterData,
+  RegisterRedirectResponse,
   UpdateProfileData,
   User,
 } from "../../types/auth.types";
@@ -33,12 +34,14 @@ export const authApi = createApi({
         method: "POST",
       }),
     }),
-    register: builder.mutation<AuthResponse, RegisterData>({
+    register: builder.mutation<RegisterRedirectResponse, RegisterData>({
       query: (data) => ({
         url: ENDPOINTS.AUTH.REGISTER,
         method: "POST",
         body: data,
       }),
+      transformResponse: (response: { data: RegisterRedirectResponse }) =>
+        response.data,
     }),
     forgotPassword: builder.mutation<void, { email: string }>({
       query: (data) => ({

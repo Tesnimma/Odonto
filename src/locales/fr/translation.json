@@ -8,6 +8,7 @@
     "network": "Erreur réseau. Veuillez vérifier votre connexion.",
     "validation": "Veuillez vérifier vos informations et réessayer.",
     "unauthorized": "Email ou mot de passe incorrect.",
+    "paymentRequired": "Un abonnement actif est requis pour continuer.",
     "server": "Erreur serveur. Veuillez réessayer plus tard.",
     "default": "Une erreur est survenue. Veuillez réessayer."
   },
@@ -159,6 +160,12 @@
     "no": "Non",
     "creating": "Création du compte...",
     "submit": "S'inscrire",
+    "continueToPayment": "Continuer vers le paiement →",
+    "backToDetails": "← Retour à vos informations",
+    "paymentSectionTitle": "Choisissez votre formule",
+    "paymentSectionHint": "Votre compte est créé une fois le paiement confirmé. Vous serez redirigé vers notre prestataire de paiement sécurisé pour finaliser l'achat.",
+    "submitPayment": "Créer le compte et continuer vers le paiement",
+    "redirecting": "Redirection vers le paiement...",
     "haveAccount": "Vous avez déjà un compte ?",
     "login": "Connexion",
     "passwordsMismatch": "Les mots de passe ne correspondent pas",
@@ -193,7 +200,56 @@
     "passwordRequired": "Le mot de passe est obligatoire",
     "confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
     "passwordMinLength": "Le mot de passe doit avoir au moins 8 caractères",
-    "passwordsMustMatch": "Les mots de passe doivent correspondre"
+    "passwordsMustMatch": "Les mots de passe doivent correspondre",
+    "planRequired": "Veuillez sélectionner une formule"
+  },
+  "billing": {
+    "planSelector": {
+      "loading": "Chargement des formules...",
+      "empty": "Aucune formule disponible pour le moment.",
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "perMonth": "/ mois",
+      "perYear": "/ an",
+      "save": "Économisez {{pct}} %",
+      "monthsFree": "{{count}} mois offert",
+      "monthsFree_other": "{{count}} mois offerts"
+    },
+    "subscribe": {
+      "title": "Activez votre abonnement",
+      "subtitle": "Choisissez une formule pour continuer à utiliser votre espace. Vous serez redirigé vers notre prestataire de paiement sécurisé.",
+      "submit": "Continuer vers le paiement",
+      "redirecting": "Redirection vers le paiement..."
+    },
+    "registerSuccess": {
+      "confirmingTitle": "Confirmation de votre paiement",
+      "confirmingMessage": "Veuillez patienter pendant que nous confirmons votre paiement et créons votre compte. Cela peut prendre quelques secondes.",
+      "failedTitle": "Nous n'avons pas pu confirmer votre paiement",
+      "failedMessage": "Votre paiement prend plus de temps que prévu ou n'a pas pu être confirmé. Vous pouvez réessayer ou revenir à l'inscription.",
+      "retry": "Réessayer",
+      "backToRegister": "Retour à l'inscription"
+    },
+    "registerFail": {
+      "title": "Le paiement n'a pas abouti",
+      "message": "Votre paiement n'a pas été effectué, aucun compte n'a donc été créé. Vous pouvez recommencer l'inscription.",
+      "backToRegister": "Retour à l'inscription"
+    },
+    "billingSuccess": {
+      "confirmingTitle": "Confirmation de votre renouvellement",
+      "confirmingMessage": "Veuillez patienter pendant que nous activons votre abonnement. Cela peut prendre quelques secondes.",
+      "failedTitle": "Nous n'avons pas pu confirmer votre renouvellement",
+      "failedMessage": "L'activation de votre abonnement prend plus de temps que prévu. Si vous avez été débité, veuillez contacter le support, ou réessayez.",
+      "backToSubscribe": "Retour aux formules"
+    },
+    "billingFail": {
+      "title": "Le paiement n'a pas abouti",
+      "message": "Votre paiement de renouvellement n'a pas été effectué. Votre abonnement n'a pas été modifié. Vous pouvez réessayer.",
+      "backToSubscribe": "Retour aux formules"
+    },
+    "locked": {
+      "title": "Abonnement inactif",
+      "message": "L'abonnement de cet espace a expiré. Veuillez demander à votre dentiste de renouveler l'abonnement pour rétablir l'accès."
+    }
   },
   "patients": {
     "title": "Patients",

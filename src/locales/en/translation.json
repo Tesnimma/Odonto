@@ -8,6 +8,7 @@
     "network": "Network error. Please check your connection.",
     "validation": "Please check your input and try again.",
     "unauthorized": "Invalid email or password.",
+    "paymentRequired": "An active subscription is required to continue.",
     "server": "Server error. Please try again later.",
     "default": "Something went wrong. Please try again."
   },
@@ -161,6 +162,12 @@
     "no": "No",
     "creating": "Creating Account...",
     "submit": "Register",
+    "continueToPayment": "Continue to payment →",
+    "backToDetails": "← Back to your details",
+    "paymentSectionTitle": "Choose your plan",
+    "paymentSectionHint": "Your account is created after payment is confirmed. You'll be redirected to our secure payment provider to complete checkout.",
+    "submitPayment": "Create account & continue to payment",
+    "redirecting": "Redirecting to payment...",
     "haveAccount": "Already have an account?",
     "login": "Login",
     "passwordsMismatch": "Passwords do not match",
@@ -196,7 +203,56 @@
     "passwordRequired": "Password is required",
     "confirmPasswordRequired": "Please confirm your password",
     "passwordMinLength": "Password must be at least 8 characters",
-    "passwordsMustMatch": "Passwords must match"
+    "passwordsMustMatch": "Passwords must match",
+    "planRequired": "Please select a plan"
+  },
+  "billing": {
+    "planSelector": {
+      "loading": "Loading plans...",
+      "empty": "No plans available right now.",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "perMonth": "/ month",
+      "perYear": "/ year",
+      "save": "Save {{pct}}%",
+      "monthsFree": "{{count}} month free",
+      "monthsFree_other": "{{count}} months free"
+    },
+    "subscribe": {
+      "title": "Activate your subscription",
+      "subtitle": "Choose a plan to continue using your workspace. You'll be redirected to our secure payment provider.",
+      "submit": "Continue to payment",
+      "redirecting": "Redirecting to payment..."
+    },
+    "registerSuccess": {
+      "confirmingTitle": "Confirming your payment",
+      "confirmingMessage": "Please wait while we confirm your payment and set up your account. This may take a few seconds.",
+      "failedTitle": "We couldn't confirm your payment",
+      "failedMessage": "Your payment is taking longer than expected or could not be confirmed. You can try again or return to registration.",
+      "retry": "Try again",
+      "backToRegister": "Back to registration"
+    },
+    "registerFail": {
+      "title": "Payment was not completed",
+      "message": "Your payment didn't go through, so no account was created. You can start the registration again.",
+      "backToRegister": "Back to registration"
+    },
+    "billingSuccess": {
+      "confirmingTitle": "Confirming your renewal",
+      "confirmingMessage": "Please wait while we activate your subscription. This may take a few seconds.",
+      "failedTitle": "We couldn't confirm your renewal",
+      "failedMessage": "Your subscription is taking longer than expected to activate. If you were charged, please contact support, or try again.",
+      "backToSubscribe": "Back to plans"
+    },
+    "billingFail": {
+      "title": "Payment was not completed",
+      "message": "Your renewal payment didn't go through. Your subscription was not changed. You can try again.",
+      "backToSubscribe": "Back to plans"
+    },
+    "locked": {
+      "title": "Subscription inactive",
+      "message": "This workspace's subscription has lapsed. Please ask your dentist to renew the subscription to regain access."
+    }
   },
   "patients": {
     "title": "Patients",

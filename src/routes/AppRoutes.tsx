@@ -10,6 +10,12 @@ import AppointmentsPage from "../pages/Appointments/AppointmentsPage";
 
 import SettingsPage from "../pages/Settings/SettingsPage";
 import ForbiddenPage from "../pages/Forbidden/ForbiddenPage";
+import RegisterSuccessPage from "../pages/RegisterSuccess";
+import RegisterFailPage from "../pages/RegisterFail";
+import SubscribePage from "../pages/Subscribe";
+import BillingSuccessPage from "../pages/BillingSuccess";
+import BillingFailPage from "../pages/BillingFail";
+import BillingLockedPage from "../pages/BillingLocked";
 import ProtectedRoute from "./ProtectedRoute";
 import { ROUTES, DASHBOARD_ROUTES } from "../config/constants/routes";
 
@@ -20,6 +26,10 @@ const AppRoutes = () => (
     <Route path={ROUTES.REGISTER} element={<Register />} />
     <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
     <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
+
+    {/* ── Registration payment return (public — no token yet) ── */}
+    <Route path={ROUTES.REGISTER_SUCCESS} element={<RegisterSuccessPage />} />
+    <Route path={ROUTES.REGISTER_FAIL} element={<RegisterFailPage />} />
 
     {/* ── Access denied ── */}
     <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
@@ -42,6 +52,40 @@ const AppRoutes = () => (
       />
       <Route path={DASHBOARD_ROUTES.SETTINGS} element={<SettingsPage />} />
     </Route>
+
+    {/* ── Billing (protected — token exists) ── */}
+    <Route
+      path={ROUTES.SUBSCRIBE}
+      element={
+        <ProtectedRoute>
+          <SubscribePage />
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path={ROUTES.BILLING_SUCCESS}
+      element={
+        <ProtectedRoute>
+          <BillingSuccessPage />
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path={ROUTES.BILLING_FAIL}
+      element={
+        <ProtectedRoute>
+          <BillingFailPage />
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path={ROUTES.BILLING_LOCKED}
+      element={
+        <ProtectedRoute>
+          <BillingLockedPage />
+        </ProtectedRoute>
+      }
+    />
 
     <Route path="/" element={<Navigate to={ROUTES.LOGIN} />} />
   </Routes>

@@ -1,3 +1,5 @@
+import type { PlanKey } from "./billing.types";
+
 export interface User {
   id: number;
   firstName: string;
@@ -7,22 +9,19 @@ export interface User {
   dentist_id: number | null;
 }
 
-export interface AssistantRegistrationData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  password_confirmation?: string;
-}
-
 export interface RegisterData {
   firstName: string;
   lastName: string;
   email: string;
   password: string;
   password_confirmation: string;
-  role: "dentist" | "assistant";
-  assistant?: AssistantRegistrationData;
+  plan: PlanKey;
+}
+
+// Registration redirects to the Konnect hosted checkout instead of creating a
+// session up front; the account + JWT are only issued after payment succeeds.
+export interface RegisterRedirectResponse {
+  url: string;
 }
 
 export interface LoginData {
