@@ -159,6 +159,9 @@
     "no": "Non",
     "creating": "Création du compte...",
     "submit": "S'inscrire",
+    "continueToPayment": "Continuer vers le paiement",
+    "back": "← Retour",
+    "planSectionTitle": "Choisissez votre formule",
     "haveAccount": "Vous avez déjà un compte ?",
     "login": "Connexion",
     "passwordsMismatch": "Les mots de passe ne correspondent pas",
@@ -193,7 +196,21 @@
     "passwordRequired": "Le mot de passe est obligatoire",
     "confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
     "passwordMinLength": "Le mot de passe doit avoir au moins 8 caractères",
-    "passwordsMustMatch": "Les mots de passe doivent correspondre"
+    "passwordsMustMatch": "Les mots de passe doivent correspondre",
+    "planRequired": "Veuillez sélectionner une formule"
+  },
+  "billing": {
+    "planSelector": {
+      "loading": "Chargement des formules...",
+      "empty": "Aucune formule disponible pour le moment.",
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "perMonth": "/ mois",
+      "perYear": "/ an",
+      "save": "Économisez {{pct}} %",
+      "monthsFree": "{{count}} mois offert",
+      "monthsFree_other": "{{count}} mois offerts"
+    }
   },
   "patients": {
     "title": "Patients",

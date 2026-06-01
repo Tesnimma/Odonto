@@ -161,6 +161,9 @@
     "no": "No",
     "creating": "Creating Account...",
     "submit": "Register",
+    "continueToPayment": "Continue to payment",
+    "back": "← Back",
+    "planSectionTitle": "Choose your plan",
     "haveAccount": "Already have an account?",
     "login": "Login",
     "passwordsMismatch": "Passwords do not match",
@@ -196,7 +199,19 @@
     "passwordRequired": "Password is required",
     "confirmPasswordRequired": "Please confirm your password",
     "passwordMinLength": "Password must be at least 8 characters",
-    "passwordsMustMatch": "Passwords must match"
+    "passwordsMustMatch": "Passwords must match",
+    "planRequired": "Please select a plan"
+  },
+  "billing": {
+    "planSelector": {
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "perMonth": "/ month",
+      "perYear": "/ year",
+      "save": "Save {{pct}}%",
+      "monthsFree": "{{count}} month free",
+      "monthsFree_other": "{{count}} months free"
+    }
   },
   "patients": {
     "title": "Patients",

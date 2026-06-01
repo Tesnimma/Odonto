@@ -13,6 +13,8 @@ import {
   useRegisterMutation,
   useGetUserQuery,
 } from "../redux/api/authApi";
+import { useAppDispatch } from "../redux/hooks";
+import { setAvailabilityUser } from "../redux/slices/availabilitySlice";
 
 interface AuthContextType {
   user: User | null;
@@ -38,6 +40,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     skip: !token,
   });
 
+  const dispatch = useAppDispatch();
+
   const [loginMutation] = useLoginMutation();
   const [logoutMutation] = useLogoutMutation();
   const [registerMutation] = useRegisterMutation();
@@ -50,6 +54,14 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       setInitialized(true);
     }
   }, [userData, isLoading]);
+
+  // Load availability settings for whichever account is active. Each user's
+  // settings live under their own localStorage key, so switching accounts (or
+  // logging out, when id is null) never leaks one account's days off into
+  // another.
+  useEffect(() => {
+    dispatch(setAvailabilityUser(user?.id ?? null));
+  }, [user?.id, dispatch]);
 
   const login = async (data: LoginData) => {
     const response = await loginMutation(data).unwrap();

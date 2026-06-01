@@ -17,9 +17,32 @@ export const Row = styled.div`
   }
 `;
 
-export const AssistantTitle = styled.h3`
+export const SectionTitle = styled.h3`
   font-size: ${typography.fontSize.base};
   color: ${colors.textDark};
-  margin: 0 0 20px 0;
+  margin: 0 0 12px 0;
   font-weight: ${typography.fontWeight.semibold};
+`;
+
+export const PlanSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0 20px 0;
+`;
+
+export const BackButton = styled.button`
+  align-self: center;
+  margin-top: 16px;
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: ${typography.fontSize.sm};
+  font-weight: ${typography.fontWeight.semibold};
+  color: ${colors.primary};
+
+  &:hover {
+    text-decoration: underline;
+  }
 `;
