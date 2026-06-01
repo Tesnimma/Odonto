@@ -168,11 +168,18 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
                       onClick={(event) => event.stopPropagation()}
                     >
                       <IconButton
-                        $secondary
-                        aria-label={t("patients.table.viewReport", {
-                          name: patient.fullName,
-                        })}
-                        disabled={busy !== null}
+                        $secondary={patient.hasReport}
+                        $muted={!patient.hasReport}
+                        aria-label={
+                          patient.hasReport
+                            ? t("patients.table.viewReport", {
+                                name: patient.fullName,
+                              })
+                            : t("patients.table.noReportShort", {
+                                name: patient.fullName,
+                              })
+                        }
+                        disabled={!patient.hasReport || busy !== null}
                         onClick={() => handleOpenReport(patient, "view")}
                       >
                         {busy?.id === patient.id && busy.mode === "view" ? (
@@ -182,11 +189,18 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
                         )}
                       </IconButton>
                       <IconButton
-                        $secondary
-                        aria-label={t("patients.table.downloadReport", {
-                          name: patient.fullName,
-                        })}
-                        disabled={busy !== null}
+                        $secondary={patient.hasReport}
+                        $muted={!patient.hasReport}
+                        aria-label={
+                          patient.hasReport
+                            ? t("patients.table.downloadReport", {
+                                name: patient.fullName,
+                              })
+                            : t("patients.table.noReportShort", {
+                                name: patient.fullName,
+                              })
+                        }
+                        disabled={!patient.hasReport || busy !== null}
                         onClick={() =>
                           handleOpenReport(patient, "download")
                         }

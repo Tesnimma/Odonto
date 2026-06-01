@@ -223,6 +223,7 @@
       "viewReport": "Voir le rapport de {{name}}",
       "downloadReport": "Télécharger le rapport de {{name}}",
       "noReport": "Aucun rapport n'a encore été généré pour {{name}}.",
+      "noReportShort": "Aucun rapport disponible pour {{name}}",
       "reportError": "Impossible de charger le rapport. Veuillez réessayer.",
       "dismiss": "Fermer"
     },

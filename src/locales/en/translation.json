@@ -226,6 +226,7 @@
       "viewReport": "View report for {{name}}",
       "downloadReport": "Download report for {{name}}",
       "noReport": "No report has been generated for {{name}} yet.",
+      "noReportShort": "No report available for {{name}}",
       "reportError": "Could not load the report. Please try again.",
       "dismiss": "Dismiss"
     },

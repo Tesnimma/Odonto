@@ -14,6 +14,7 @@ export interface Patient {
     medications: string[];
     chronicDiseases: string[];
   };
+  hasReport: boolean;
   created_at: string;
   updated_at: string;
 }

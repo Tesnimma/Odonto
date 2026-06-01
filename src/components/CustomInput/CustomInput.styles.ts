@@ -2,10 +2,14 @@ import styled from "styled-components";
 import colors from "../../config/constants/colors";
 import typography from "../../config/constants/typography";
 
-export const Group = styled.div<{ $hasSuffix?: boolean }>`
-  position: ${(p) => (p.$hasSuffix ? "relative" : "static")};
+export const Group = styled.div`
   margin-bottom: 20px;
   flex: 1;
+`;
+
+export const InputWrapper = styled.div<{ $hasSuffix?: boolean }>`
+  position: ${(p) => (p.$hasSuffix ? "relative" : "static")};
+  width: 100%;
 `;
 
 export const Label = styled.label`
@@ -45,7 +49,7 @@ export const InputEl = styled.input<{ $hasError?: boolean }>`
 export const Suffix = styled.div`
   position: absolute;
   right: 10px;
-  top: 66%;
+  top: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
@@ -53,8 +57,11 @@ export const Suffix = styled.div`
 `;
 
 export const ErrorText = styled.span`
+  display: block;
+  min-height: 16px;
   margin-top: 4px;
   font-size: ${typography.fontSize.xs};
+  line-height: 1.3;
   font-family: ${typography.fontFamily.primary};
   color: ${colors.error};
 `;

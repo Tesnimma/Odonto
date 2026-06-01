@@ -1,5 +1,5 @@
 import React from "react";
-import { Group, InputEl, Label, Suffix, ErrorText } from "./CustomInput.styles";
+import { Group, InputWrapper, InputEl, Label, Suffix, ErrorText } from "./CustomInput.styles";
 
 type Props = {
   label?: React.ReactNode;
@@ -33,25 +33,27 @@ const CustomInput = React.forwardRef<HTMLInputElement, Props>(({
   error,
 }, ref) => {
   return (
-    <Group $hasSuffix={!!suffix}>
+    <Group>
       {label && <Label htmlFor={name}>{label}</Label>}
-      <InputEl
-        id={name}
-        name={name}
-        type={type}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        required={required}
-        minLength={minLength}
-        maxLength={maxLength}
-        disabled={disabled}
-        autoComplete={autoComplete}
-        ref={ref}
-        $hasError={!!error}
-      />
-      {suffix && <Suffix>{suffix}</Suffix>}
-      {error && <ErrorText>{error}</ErrorText>}
+      <InputWrapper $hasSuffix={!!suffix}>
+        <InputEl
+          id={name}
+          name={name}
+          type={type}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          required={required}
+          minLength={minLength}
+          maxLength={maxLength}
+          disabled={disabled}
+          autoComplete={autoComplete}
+          ref={ref}
+          $hasError={!!error}
+        />
+        {suffix && <Suffix>{suffix}</Suffix>}
+      </InputWrapper>
+      <ErrorText>{error}</ErrorText>
     </Group>
   );
 });

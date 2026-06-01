@@ -36,7 +36,7 @@ const FormField = forwardRef<HTMLInputElement | HTMLSelectElement, FormFieldProp
           >
             {children}
           </Select>
-          {error && <ErrorText>{error}</ErrorText>}
+          <ErrorText>{error}</ErrorText>
         </Group>
       );
     }
