@@ -2,6 +2,7 @@ import styled, { keyframes } from "styled-components";
 import { Loader2 } from "lucide-react";
 import { colors } from "../../../../config/constants/colors";
 import { typography } from "../../../../config/constants/typography";
+import { breakpoints } from "../../../../config/constants/breakpoints";
 
 const spin = keyframes`
   to { transform: rotate(360deg); }
@@ -12,6 +13,11 @@ export const TableWrapper = styled.div`
   border-radius: 12px;
   border: 1px solid ${colors.gray200};
   overflow-x: auto;
+  margin-top: -8px;
+
+  @media (max-width: ${breakpoints.mobile}) {
+    display: none;
+  }
 `;
 
 export const Table = styled.table`
@@ -163,4 +169,57 @@ export const IconButton = styled.button<{
     opacity: 0.5;
     cursor: not-allowed;
   }
+`;
+
+export const MobileList = styled.ul`
+  display: none;
+  list-style: none;
+  margin: -8px 0 0;
+  padding: 0;
+  background: ${colors.white};
+  border: 1px solid ${colors.gray200};
+  border-radius: 12px;
+  overflow: hidden;
+
+  @media (max-width: ${breakpoints.mobile}) {
+    display: block;
+  }
+`;
+
+export const MobileItem = styled.li`
+  border-bottom: 1px solid ${colors.gray200};
+
+  &:last-child {
+    border-bottom: none;
+  }
+`;
+
+export const MobileRow = styled.button`
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: ${typography.fontFamily.primary};
+
+  &:active {
+    background: ${colors.bgMain};
+  }
+`;
+
+export const MobileName = styled.span`
+  font-size: ${typography.fontSize.base};
+  font-weight: ${typography.fontWeight.semibold};
+  color: ${colors.textDark};
+`;
+
+export const MobileSub = styled.span`
+  font-size: ${typography.fontSize.xs};
+  color: ${colors.textGray};
 `;

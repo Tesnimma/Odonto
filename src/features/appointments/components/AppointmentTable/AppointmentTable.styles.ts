@@ -12,6 +12,7 @@ export const TableWrapper = styled.div`
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid ${colors.gray200};
+  margin-top: -8px;
 `;
 
 export const Table = styled.table`

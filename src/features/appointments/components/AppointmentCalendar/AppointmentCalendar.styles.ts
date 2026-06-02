@@ -6,7 +6,8 @@ export const CalendarWrapper = styled.div`
   background: ${colors.white};
   border-radius: 12px;
   border: 1px solid ${colors.gray200};
-  padding: 16px;
+  padding: 12px;
+  margin-top: -8px;
 
   /* react-big-calendar overrides */
   .rbc-calendar {
@@ -15,46 +16,13 @@ export const CalendarWrapper = styled.div`
     color: ${colors.textDark};
   }
 
-  .rbc-toolbar {
-    margin-bottom: 16px;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .rbc-toolbar-label {
-    font-weight: ${typography.fontWeight.bold};
-    font-size: ${typography.fontSize.base};
-    color: ${colors.textDark};
-  }
-
-  .rbc-btn-group button {
-    font-family: ${typography.fontFamily.primary};
-    font-size: ${typography.fontSize.sm};
-    color: ${colors.textDark};
-    border: 1.5px solid ${colors.gray200};
-    background: ${colors.white};
-    cursor: pointer;
-    padding: 6px 14px;
-    transition: all 0.15s ease;
-
-    &:hover {
-      background: ${colors.bgMain};
-    }
-
-    &.rbc-active {
-      background: ${colors.primary};
-      color: ${colors.white};
-      border-color: ${colors.primary};
-    }
-  }
-
   .rbc-header {
     font-size: ${typography.fontSize.xs};
     font-weight: ${typography.fontWeight.bold};
     color: ${colors.textGray};
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 8px 0;
+    padding: 4px 0;
     border-bottom: 1px solid ${colors.gray200};
   }
 

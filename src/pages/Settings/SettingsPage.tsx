@@ -7,7 +7,6 @@ import ClinicSettings from "../../components/ClinicSettings/ClinicSettings";
 import ProfileSettings from "../../components/ProfileSettings/ProfileSettings";
 import useAvailabilityDraft from "../../hooks/useAvailabilityDraft";
 import { useRole } from "../../hooks/useRole";
-import PageHeader from "../../components/PageHeader/PageHeader";
 import {
   ContentCard,
   PageWrapper,
@@ -51,11 +50,6 @@ function SettingsPage() {
 
   return (
     <PageWrapper>
-      <PageHeader
-        title={t("settings.title")}
-        subtitle={t("settings.subtitle")}
-      />
-
       <Tabs>
         {tabItems.map((tab) => (
           <TabButton

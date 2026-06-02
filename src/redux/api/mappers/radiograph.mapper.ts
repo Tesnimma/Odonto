@@ -16,6 +16,8 @@ export interface RawRadiograph {
   user_id: number;
   imagePath: string;
   imageUrl: string;
+  imageWidth: number | null;
+  imageHeight: number | null;
   imageType: Radiograph["imageType"];
   status: Radiograph["status"];
   notes: string | null;
@@ -46,6 +48,8 @@ export function mapRadiograph(raw: RawRadiograph): Radiograph {
     userId: raw.user_id,
     imagePath: raw.imagePath,
     imageUrl: raw.imageUrl,
+    imageWidth: raw.imageWidth ?? null,
+    imageHeight: raw.imageHeight ?? null,
     imageType: raw.imageType,
     status: raw.status,
     notes: raw.notes,

@@ -1,11 +1,34 @@
 import styled from "styled-components";
 import { typography } from "../../../../config/constants/typography";
 import { colors } from "../../../../config/constants/colors";
+import { breakpoints } from "../../../../config/constants/breakpoints";
 
 export const PageWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+  margin-top: -18px;
+`;
+
+export const Toolbar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+`;
+
+export const SearchArea = styled.div`
+  flex: 1 1 240px;
+  min-width: 200px;
+
+  @media (max-width: ${breakpoints.mobile}) {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+`;
+
+export const AddAction = styled.div`
+  margin-left: auto;
 `;
 
 export const ErrorMessage = styled.div`

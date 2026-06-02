@@ -38,6 +38,8 @@ import AppointmentDatePicker from "../AppointmentDatePicker/AppointmentDatePicke
 
 interface AppointmentFormProps {
   appointment?: Appointment;
+  initialDate?: string;
+  initialTime?: string;
   onSuccess: () => void;
   onCancel: () => void;
 }
@@ -83,6 +85,8 @@ function getLocalTimeInputValue(dateString?: string) {
 
 function AppointmentForm({
   appointment,
+  initialDate,
+  initialTime,
   onSuccess,
   onCancel,
 }: AppointmentFormProps) {
@@ -101,8 +105,14 @@ function AppointmentForm({
   const [createAppointment] = useCreateAppointmentMutation();
   const [updateAppointment] = useUpdateAppointmentMutation();
 
-  const existingDate = getLocalDateInputValue(appointment?.appointmentDate);
-  const existingTime = getLocalTimeInputValue(appointment?.appointmentDate);
+  // When editing, prefill from the appointment; when creating from a calendar
+  // slot click, prefill from the clicked date/time passed in by the page.
+  const existingDate = appointment
+    ? getLocalDateInputValue(appointment.appointmentDate)
+    : (initialDate ?? "");
+  const existingTime = appointment
+    ? getLocalTimeInputValue(appointment.appointmentDate)
+    : (initialTime ?? "");
 
   const isDateBookable = useMemo(
     () => (date: string) => {

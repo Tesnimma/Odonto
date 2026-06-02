@@ -48,8 +48,8 @@ export const decodeNotes = (str: string | null | undefined): string => {
 };
 
 export const LOCALE_MAP: Record<string, string> = {
-  en: "en-US",
-  fr: "fr-FR",
+  en: "en",
+  fr: "fr",
 };
 
 export function getLocale(language: string): string {
