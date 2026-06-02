@@ -32,7 +32,10 @@ const AppRoutes = () => (
         </ProtectedRoute>
       }
     >
-      <Route index element={<Navigate to={DASHBOARD_ROUTES.HOME} replace />} />
+      <Route
+        index
+        element={<Navigate to={DASHBOARD_ROUTES.APPOINTMENTS} replace />}
+      />
 
       <Route path={DASHBOARD_ROUTES.HOME} element={<DashboardFeature />} />
       <Route path={DASHBOARD_ROUTES.PATIENTS} element={<PatientsPage />} />

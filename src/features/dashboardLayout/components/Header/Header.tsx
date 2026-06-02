@@ -10,6 +10,7 @@ import {
   HeaderLeft,
   HeaderRight,
   WelcomeText,
+  WelcomePrefix,
   IconButton,
   AvatarButton,
   AvatarWrapper,
@@ -84,7 +85,8 @@ function Header({
           <Menu size={22} />
         </MenuButton>
         <WelcomeText>
-          {t("dashboard.welcome")}, {displayName}!
+          <WelcomePrefix>{t("dashboard.welcome")}, </WelcomePrefix>
+          {displayName}!
         </WelcomeText>
         {roleLabel && <Badge label={roleLabel} variant="light" />}
       </HeaderLeft>

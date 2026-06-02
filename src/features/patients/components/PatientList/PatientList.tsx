@@ -5,6 +5,9 @@ import { useSearchParams } from "react-router-dom";
 
 import {
   PageWrapper,
+  Toolbar,
+  SearchArea,
+  AddAction,
   ErrorMessage,
   LoadingTable,
   SkeletonHeader,
@@ -16,7 +19,6 @@ import usePatients from "../../hooks/usePatients";
 import CustomButton from "../../../../components/CustomButton/CustomButton";
 import PatientFilters from "../PatientFilters/PatientFilters";
 import SearchBar from "../../../../components/SearchBar/SearchBar";
-import PageHeader from "../../../../components/PageHeader/PageHeader";
 import EmptyState from "../../../../components/EmptyState/EmptyState";
 import Pagination from "../../../../components/Pagination/Pagination";
 import Modal from "../../../../components/Modal/Modal";
@@ -141,32 +143,39 @@ function PatientList() {
 
   return (
     <PageWrapper>
-      <PageHeader
-        title={t("patients.title")}
-        subtitle={t("patients.subtitle")}
-        action={
-          <CustomButton fullWidth={false} onClick={openCreateModal}>
-            <Plus size={16} /> {t("patients.addNew")}
+      <Toolbar>
+        <SearchArea>
+          <SearchBar
+            value={search}
+            onChange={setSearch}
+            placeholder={t("patients.searchPlaceholder")}
+          />
+        </SearchArea>
+         {!loading && !error && patients.length > 0 && (
+          <TotalCount>
+            {total} {t("patients.results")}
+          </TotalCount>
+        )}
+
+        <PatientFilters
+          sortBy={sortBy}
+          minAge={minAge}
+          maxAge={maxAge}
+          hasActiveFilters={hasActiveFilters}
+          onSortByChange={setSortBy}
+          onMinAgeChange={setMinAge}
+          onMaxAgeChange={setMaxAge}
+          onClearFilters={clearFilters}
+        />
+
+       
+
+        <AddAction>
+          <CustomButton size="sm" fullWidth={false} onClick={openCreateModal}>
+            <Plus size={16} /> {t("patients.new")}
           </CustomButton>
-        }
-      />
-
-      <SearchBar
-        value={search}
-        onChange={setSearch}
-        placeholder={t("patients.searchPlaceholder")}
-      />
-
-      <PatientFilters
-        sortBy={sortBy}
-        minAge={minAge}
-        maxAge={maxAge}
-        hasActiveFilters={hasActiveFilters}
-        onSortByChange={setSortBy}
-        onMinAgeChange={setMinAge}
-        onMaxAgeChange={setMaxAge}
-        onClearFilters={clearFilters}
-      />
+        </AddAction>
+      </Toolbar>
 
       {(() => {
         if (loading) return <PatientListSkeleton />;
@@ -187,10 +196,6 @@ function PatientList() {
 
         return (
           <>
-            <TotalCount>
-              {total} {t("patients.results")}
-            </TotalCount>
-
             <PatientTable
               patients={patients}
               onView={openViewModal}

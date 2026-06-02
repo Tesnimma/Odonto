@@ -216,6 +216,7 @@
     "title": "Patients",
     "subtitle": "Gestion de vos enregistrements de patients et de leurs informations",
     "addNew": "Ajouter un nouveau patient",
+    "new": "Nouveau",
     "searchPlaceholder": "Rechercher des patients...",
     "results": "patients trouvés",
     "bloodType": "Type de sang",
@@ -522,6 +523,14 @@
     },
     "viewList": "Liste",
     "viewCalendar": "Calendrier",
+    "calendar": {
+      "today": "Aujourd'hui",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "day": "Jour",
+      "week": "Semaine",
+      "month": "Mois"
+    },
     "noAppointments": "Aucun rendez-vous pour le moment",
     "noResultsWithFilters": "Aucun rendez-vous ne correspond à vos filtres",
     "errorLoading": "Échec du chargement des rendez-vous",

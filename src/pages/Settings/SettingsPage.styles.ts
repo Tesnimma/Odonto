@@ -6,6 +6,7 @@ export const PageWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 24px;
+  margin-top: -18px;
 `;
 
 export const Tabs = styled.div`

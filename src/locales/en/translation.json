@@ -217,6 +217,7 @@
     "title": "Patients",
     "subtitle": "Manage your patient records and information",
     "addNew": "Add New Patient",
+    "new": "New",
     "searchPlaceholder": "Search patients...",
     "results": "patients found",
     "bloodType": "Blood Type",
@@ -516,6 +517,14 @@
     },
     "viewList": "List",
     "viewCalendar": "Calendar",
+    "calendar": {
+      "today": "Today",
+      "previous": "Previous",
+      "next": "Next",
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    },
     "noAppointments": "No appointments yet",
     "noResultsWithFilters": "No appointments match your filters",
     "errorLoading": "Failed to load appointments",

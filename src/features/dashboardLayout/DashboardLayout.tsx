@@ -1,10 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import {
-  LayoutDashboard,
-  Users,
-  CalendarDays,
-  Settings,
-} from "lucide-react";
+import { LayoutDashboard, Users, CalendarDays } from "lucide-react";
 
 import Sidebar from "./components/Sidebar/Sidebar";
 import Header from "./components/Header/Header";
@@ -41,9 +36,9 @@ function DashboardLayout() {
 
   const NAV_ITEMS = [
     {
-      label: t("dashboard.dashboard"),
-      path: `${BASE}/${DASHBOARD_ROUTES.HOME}`,
-      icon: <LayoutDashboard size={22} />,
+      label: t("dashboard.appointments"),
+      path: `${BASE}/${DASHBOARD_ROUTES.APPOINTMENTS}`,
+      icon: <CalendarDays size={22} />,
     },
     {
       label: t("dashboard.patients"),
@@ -51,14 +46,9 @@ function DashboardLayout() {
       icon: <Users size={22} />,
     },
     {
-      label: t("dashboard.appointments"),
-      path: `${BASE}/${DASHBOARD_ROUTES.APPOINTMENTS}`,
-      icon: <CalendarDays size={22} />,
-    },
-    {
-      label: t("dashboard.settings"),
-      path: `${BASE}/${DASHBOARD_ROUTES.SETTINGS}`,
-      icon: <Settings size={22} />,
+      label: t("dashboard.dashboard"),
+      path: `${BASE}/${DASHBOARD_ROUTES.HOME}`,
+      icon: <LayoutDashboard size={22} />,
     },
   ];
 

@@ -1,3 +1,5 @@
+import type { AppointmentPayload } from "../../types/appointment.types";
+
 export function encodeString(
   value: string | undefined | null,
 ): string | undefined {
@@ -5,9 +7,9 @@ export function encodeString(
   return value.trim();
 }
 
-export function encodeAppointmentPayload<T extends { notes?: string | null }>(
-  payload: T,
-): T {
+export function encodeAppointmentPayload(
+  payload: AppointmentPayload,
+): AppointmentPayload {
   return {
     ...payload,
     notes: encodeString(payload.notes),

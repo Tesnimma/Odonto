@@ -27,6 +27,11 @@ import {
   TLine,
   TRow,
   TTitle,
+  MobileList,
+  MobileItem,
+  MobileRow,
+  MobileName,
+  MobileSub,
 } from "./PatientTable.styles";
 
 type ReportMode = "view" | "download";
@@ -241,6 +246,22 @@ function PatientTable({ patients, onView, onEdit }: PatientTableProps) {
           </TBody>
         </Table>
       </TableWrapper>
+
+      <MobileList>
+        {patients.map((patient) => {
+          const age = getAgeFromDateOfBirth(patient.dateOfBirth);
+          return (
+            <MobileItem key={patient.id}>
+              <MobileRow type="button" onClick={() => onView(patient)}>
+                <MobileName>{patient.fullName}</MobileName>
+                <MobileSub>
+                  {t("patients.table.age")}: {age ?? "—"}
+                </MobileSub>
+              </MobileRow>
+            </MobileItem>
+          );
+        })}
+      </MobileList>
 
       <ConfirmModal
         isOpen={patientToDelete !== null}

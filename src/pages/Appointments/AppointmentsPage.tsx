@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Plus, List, CalendarDays } from "lucide-react";
+import { List, CalendarDays } from "lucide-react";
+import type { View } from "react-big-calendar";
 import { useTranslation } from "react-i18next";
 
-import PageHeader from "../../components/PageHeader/PageHeader";
 import Modal from "../../components/Modal/Modal";
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal";
-import CustomButton from "../../components/CustomButton/CustomButton";
 import EmptyState from "../../components/EmptyState/EmptyState";
 import Pagination from "../../components/Pagination/Pagination";
 
@@ -17,6 +16,9 @@ import AppointmentDetail from "../../features/appointments/components/Appointmen
 import AppointmentForm from "../../features/appointments/components/AppointmentForm/AppointmentForm";
 import AppointmentSummary from "../../features/appointments/components/AppointmentSummary/AppointmentSummary";
 import useAppointments from "../../features/appointments/hooks/useAppointments";
+import useAppointmentView, {
+  type AppointmentView,
+} from "../../features/appointments/hooks/useAppointmentView";
 import {
   useDeleteAppointmentMutation,
   useLazyGetAppointmentNoteQuery,
@@ -35,13 +37,30 @@ import {
 } from "../../features/patients/components/PatientList/PatientList.styles";
 import {
   PageWrapper,
+  SearchArea,
   SummaryLoading,
   SummarySpinner,
   ToggleBtn,
-  TopBar,
+  Toolbar,
   ViewToggle,
 } from "./AppointmentsPage.styles";
 import SearchBar from "../../components/SearchBar/SearchBar";
+
+function padSegment(value: number) {
+  return value.toString().padStart(2, "0");
+}
+
+function toDateValue(date: Date) {
+  return [
+    date.getFullYear(),
+    padSegment(date.getMonth() + 1),
+    padSegment(date.getDate()),
+  ].join("-");
+}
+
+function toTimeValue(date: Date) {
+  return [padSegment(date.getHours()), padSegment(date.getMinutes())].join(":");
+}
 
 function AppointmentsPageSkeleton() {
   return (
@@ -67,11 +86,29 @@ function AppointmentsPageSkeleton() {
 
 function AppointmentsPage() {
   const { t } = useTranslation();
-  const [view, setView] = useState<"list" | "calendar">("calendar");
+  const { view, setView } = useAppointmentView();
+  const isList = view === "list";
+  const [lastCalendarView, setLastCalendarView] = useState<View>("week");
+  const calendarView: View = isList ? lastCalendarView : view;
+
+  const showListView = () => {
+    if (!isList) setLastCalendarView(view);
+    setView("list");
+  };
+
+  const showCalendarView = (nextView: View) => {
+    setLastCalendarView(nextView);
+    setView(nextView as AppointmentView);
+  };
+
   const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [selectedAppointment, setSelectedAppointment] = useState<
     Appointment | undefined
   >(undefined);
+  const [createInitial, setCreateInitial] = useState<{
+    date?: string;
+    time?: string;
+  }>({});
   const [deleteTarget, setDeleteTarget] = useState<Appointment | null>(null);
 
   const {
@@ -92,7 +129,7 @@ function AppointmentsPage() {
     hasActiveFilters,
     clearFilters,
     refetch,
-  } = useAppointments({ perPage: view === "calendar" ? 100 : 15 });
+  } = useAppointments({ perPage: isList ? 15 : 100 });
 
   const [deleteAppointment, { isLoading: isDeleting }] =
     useDeleteAppointmentMutation();
@@ -113,6 +150,7 @@ function AppointmentsPage() {
   useEffect(() => {
     if (!deepLinkNew) return;
     setSelectedAppointment(undefined);
+    setCreateInitial({});
     setModalMode("create");
     setSearchParams({}, { replace: true });
   }, [deepLinkNew, setSearchParams]);
@@ -152,8 +190,13 @@ function AppointmentsPage() {
     setSearchParams({}, { replace: true });
   }, [deepLinkSummaryFor]);
 
-  const openCreateModal = () => {
+  const handleSelectSlot = (start: Date) => {
+    const hasTime = start.getHours() !== 0 || start.getMinutes() !== 0;
     setSelectedAppointment(undefined);
+    setCreateInitial({
+      date: toDateValue(start),
+      time: hasTime ? toTimeValue(start) : undefined,
+    });
     setModalMode("create");
   };
 
@@ -212,11 +255,14 @@ function AppointmentsPage() {
         />
       );
 
-    if (view === "calendar")
+    if (!isList)
       return (
         <AppointmentCalendar
           appointments={appointments}
+          view={calendarView}
+          onViewChange={showCalendarView}
           onSelectAppointment={openViewModal}
+          onSelectSlot={handleSelectSlot}
         />
       );
 
@@ -241,23 +287,15 @@ function AppointmentsPage() {
 
   return (
     <PageWrapper>
-      <PageHeader
-        title={t("appointments.title")}
-        subtitle={t("appointments.subtitle")}
-        action={
-          <CustomButton fullWidth={false} onClick={openCreateModal}>
-            <Plus size={16} /> {t("appointments.addNew")}
-          </CustomButton>
-        }
-      />
+      <Toolbar>
+        <SearchArea>
+          <SearchBar
+            value={search}
+            onChange={setSearch}
+            placeholder={t("appointments.searchPlaceholder")}
+          />
+        </SearchArea>
 
-      <SearchBar
-        value={search}
-        onChange={setSearch}
-        placeholder={t("appointments.searchPlaceholder")}
-      />
-
-      <TopBar>
         <AppointmentFilters
           status={status}
           dateFrom={dateFrom}
@@ -268,18 +306,19 @@ function AppointmentsPage() {
           onDateToChange={setDateTo}
           onClearFilters={clearFilters}
         />
+
         <ViewToggle>
-          <ToggleBtn $active={view === "list"} onClick={() => setView("list")}>
-            <List size={15} /> {t("appointments.viewList")}
+          <ToggleBtn $active={isList} onClick={showListView}>
+            <List size={14} /> {t("appointments.viewList")}
           </ToggleBtn>
           <ToggleBtn
-            $active={view === "calendar"}
-            onClick={() => setView("calendar")}
+            $active={!isList}
+            onClick={() => showCalendarView(lastCalendarView)}
           >
-            <CalendarDays size={15} /> {t("appointments.viewCalendar")}
+            <CalendarDays size={14} /> {t("appointments.viewCalendar")}
           </ToggleBtn>
         </ViewToggle>
-      </TopBar>
+      </Toolbar>
 
       {renderContent()}
 
@@ -297,6 +336,8 @@ function AppointmentsPage() {
         {(modalMode === "edit" || modalMode === "create") && (
           <AppointmentForm
             appointment={modalMode === "edit" ? selectedAppointment : undefined}
+            initialDate={modalMode === "create" ? createInitial.date : undefined}
+            initialTime={modalMode === "create" ? createInitial.time : undefined}
             onSuccess={handleSuccess}
             onCancel={
               modalMode === "edit" ? () => setModalMode("view") : handleClose
